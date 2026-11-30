@@ -404,6 +404,14 @@
         return a;
       }
 
+      /* "AN" before vowel sounds, "A" otherwise; plural words like
+         "Shoes" take no article at all. */
+      function articleFor(word) {
+        var w = word.toLowerCase();
+        if (w === "shoes") return "";
+        return /^[aeiou]/.test(w) ? "AN" : "A";
+      }
+
       function playClip(name) {
         try {
           player.pause();
@@ -511,7 +519,8 @@
           var all = choicesEl.querySelectorAll(".choice");
           all.forEach(function (c) { if (c !== btn) { c.classList.add("dim"); } });
           if (tries === 0) { stars++; starCountEl.textContent = String(stars); }
-          feedbackMsg.innerHTML = 'YES! IT\'S A <span class="word-pop">' + current.word.toUpperCase() + '!</span>';
+          var art = articleFor(current.word);
+          feedbackMsg.innerHTML = 'YES! IT\'S ' + (art ? art + ' ' : '') + '<span class="word-pop">' + current.word.toUpperCase() + '!</span>';
           ding();
           confettiBurst();
           playClip("yes_" + current.id);
