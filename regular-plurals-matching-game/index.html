@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Regular Plurals Matching Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eaf6ff;
+        --dot: rgba(34, 48, 74, 0.07);
+        --card: #ffffff;
+        --ink: #22304a;
+        --ink-soft: #5a6b8a;
+        --coral: #ff6b6b;
+        --coral-dark: #d94f4f;
+        --teal: #12b5a5;
+        --teal-dark: #0a8a7e;
+        --teal-soft: #d9f6f2;
+        --sunny: #ffc53d;
+        --sunny-dark: #e8a100;
+        --green: #3cb54a;
+        --green-soft: #e2f7e4;
+        --wrong-border: #f0a35e;
+        --star-off: #cfdce9;
+        --shadow: 0 10px 24px rgba(34, 48, 74, 0.12);
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16233b;
+          --dot: rgba(255, 255, 255, 0.06);
+          --card: #223354;
+          --ink: #f2f7ff;
+          --ink-soft: #a9bcd9;
+          --teal-soft: #17494a;
+          --green-soft: #1d4630;
+          --star-off: #3c5173;
+          --shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Fredoka", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--dot) 2.2px, transparent 2.4px);
+        background-size: 26px 26px;
+        color: var(--ink);
+        -webkit-tap-highlight-color: transparent;
+      }
+      button { font-family: inherit; cursor: pointer; }
+      button:focus-visible, [tabindex]:focus-visible { outline: 4px solid var(--sunny); outline-offset: 2px; }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+      }
+      .hidden { display: none !important; }
+
+      /* ---------- Start & end screens ---------- */
+      .hero { text-align: center; padding-top: 10px; }
+      .hero-art {
+        display: flex; align-items: flex-end; justify-content: center; gap: 6px;
+        margin: 6px auto 4px; max-width: 430px;
+      }
+      .hero-art .one { width: 34%; }
+      .hero-art .many { width: 52%; }
+      .hero-art svg { width: 100%; height: auto; display: block; }
+      .hero-arrow {
+        align-self: center; font-size: 2rem; font-weight: 700; color: var(--coral);
+        padding-bottom: 26px;
+      }
+      .plus-s {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 54px; height: 54px; border-radius: 50%;
+        background: var(--coral); color: #fff; font-weight: 700; font-size: 1.5rem;
+        align-self: center; margin-bottom: 30px;
+        box-shadow: 0 5px 0 var(--coral-dark);
+      }
+      h1 {
+        font-size: clamp(2.3rem, 9vw, 3.4rem); font-weight: 700; line-height: 1.08;
+        margin: 10px 0 8px; letter-spacing: 0.01em;
+      }
+      h1 .lots { color: var(--coral); }
+      .sub { font-size: 1.2rem; font-weight: 500; color: var(--ink-soft); margin: 0 0 26px; line-height: 1.45; }
+      .btn-big {
+        border: none; border-radius: 22px; min-height: 64px;
+        padding: 16px 40px; font-size: 1.45rem; font-weight: 700; color: #fff;
+        background: var(--coral); box-shadow: 0 6px 0 var(--coral-dark);
+        display: inline-flex; align-items: center; gap: 12px;
+        transition: transform 0.08s ease, box-shadow 0.08s ease;
+      }
+      .btn-big:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--coral-dark); }
+      .btn-big svg { width: 26px; height: 26px; flex: none; }
+      .btn-teal { background: var(--teal); box-shadow: 0 6px 0 var(--teal-dark); }
+      .btn-teal:active { box-shadow: 0 2px 0 var(--teal-dark); }
+
+      .end-stars { display: flex; justify-content: center; gap: 8px; margin: 14px 0 4px; }
+      .end-stars svg { width: 74px; height: 74px; animation: floaty 2.2s ease-in-out infinite; }
+      .end-stars svg:nth-child(2) { width: 96px; height: 96px; animation-delay: 0.25s; }
+      .end-stars svg:nth-child(3) { animation-delay: 0.5s; }
+      @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+      .end-count { font-size: 1.35rem; font-weight: 600; margin: 6px 0 28px; }
+      .end-count .num { color: var(--sunny-dark); font-size: 1.7rem; font-weight: 700; }
+
+      /* ---------- Game screen ---------- */
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+      .round-pill {
+        background: var(--card); border-radius: 999px; padding: 8px 16px;
+        font-weight: 600; font-size: 1.05rem; box-shadow: var(--shadow);
+      }
+      .btn-quiet {
+        border: none; background: transparent; color: var(--ink-soft);
+        font-size: 1rem; font-weight: 600; min-height: 44px; padding: 8px 10px; border-radius: 12px;
+      }
+      .stars-row { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-bottom: 14px; }
+      .stars-row svg { width: 27px; height: 27px; }
+      .stars-row .st path { fill: var(--star-off); }
+      .stars-row .st.on path { fill: var(--sunny); stroke: var(--sunny-dark); stroke-width: 1.4; }
+      .stars-row .st.pop { animation: pop 0.45s ease; }
+      @keyframes pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.45); } 100% { transform: scale(1); } }
+
+      .prompt-card {
+        background: var(--card); border-radius: 28px; box-shadow: var(--shadow);
+        padding: 16px 16px 14px; text-align: center; position: relative;
+      }
+      .prompt-art { height: 178px; display: flex; align-items: center; justify-content: center; }
+      .prompt-art svg { height: 100%; width: auto; max-width: 100%; animation: bounce-in 0.35s ease; }
+      @keyframes bounce-in { 0% { transform: scale(0.85); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+      .prompt-word { font-size: 1.65rem; font-weight: 600; margin-top: 2px; }
+      .prompt-word .one-word { color: var(--coral); }
+      .btn-listen {
+        position: absolute; top: 12px; right: 12px;
+        width: 52px; height: 52px; border-radius: 50%; border: none;
+        background: var(--teal-soft); color: var(--teal-dark);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .btn-listen svg { width: 27px; height: 27px; }
+      @media (prefers-color-scheme: dark) { .btn-listen { color: #7fe6da; } }
+
+      .say-panel {
+        margin-top: 14px; background: var(--teal-soft); border-radius: 24px;
+        padding: 16px; text-align: center;
+      }
+      .say-top { display: flex; align-items: center; justify-content: center; gap: 12px; }
+      .mic-badge {
+        width: 58px; height: 58px; border-radius: 50%; flex: none;
+        background: var(--teal); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        animation: mic-pulse 1.6s ease-in-out infinite;
+      }
+      .mic-badge svg { width: 30px; height: 30px; }
+      @keyframes mic-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+      .say-label { font-size: 1.3rem; font-weight: 700; text-align: left; line-height: 1.2; }
+      .phrase { font-size: 2rem; font-weight: 700; margin: 10px 0 14px; letter-spacing: 0.01em; }
+      .phrase .ess {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 44px; height: 44px; border-radius: 50%; vertical-align: -8px;
+        background: var(--coral); color: #fff; font-size: 1.7rem; margin: 0 2px;
+      }
+      .phrase .op { color: var(--ink-soft); font-weight: 600; }
+      .find-label { font-size: 1.45rem; font-weight: 700; padding: 8px 0 4px; }
+      .find-label .target { color: var(--coral); }
+
+      .choices {
+        margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      }
+      .choice {
+        background: var(--card); border: 4px solid transparent; border-radius: 22px;
+        box-shadow: var(--shadow); padding: 10px 4px 12px; min-height: 150px;
+        display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+        color: var(--ink); transition: transform 0.12s ease, border-color 0.12s ease, opacity 0.2s ease;
+      }
+      .choice .art { height: 92px; width: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+      .choice .art svg { height: 100%; width: auto; max-width: 100%; }
+      .choice .word { font-size: 1.35rem; font-weight: 600; margin-top: 6px; pointer-events: none; }
+      .choices.locked .choice { opacity: 0.45; filter: saturate(0.35); pointer-events: none; }
+      .choice:not(:disabled):active { transform: scale(0.96); }
+      .choice.correct { border-color: var(--green); background: var(--green-soft); animation: pop 0.45s ease; }
+      .choice.wrong { border-color: var(--wrong-border); opacity: 0.45; animation: shake 0.4s ease; }
+      @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+
+      .feedback {
+        min-height: 2.4rem; margin-top: 14px; text-align: center;
+        font-size: 1.45rem; font-weight: 700; line-height: 1.25;
+      }
+      .feedback.good { color: var(--green); }
+      .feedback.oops { color: #c26a1b; }
+      @media (prefers-color-scheme: dark) { .feedback.oops { color: #f5b26b; } }
+
+      @media (max-width: 380px) {
+        .choice .word { font-size: 1.15rem; }
+        .choice .art { height: 78px; }
+        .choice { min-height: 132px; }
+        .phrase { font-size: 1.65rem; }
+        .prompt-art { height: 150px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  <link rel="icon" href="icon.png" />
+<link rel="apple-touch-icon" href="icon.png" />
+</head>
+  <body>
+    <main class="wrap">
+
+      <!-- ================= START ================= -->
+      <section id="screenStart" class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <div class="one" id="heroOne"></div>
+          <div class="plus-s">+s</div>
+          <div class="many" id="heroMany"></div>
+        </div>
+        <h1>One or <span class="lots">Lots?</span></h1>
+        <p class="sub">See one thing. Say its name with an <strong>s</strong>.<br />Then find the picture with lots of them!</p>
+        <button class="btn-big" id="btnPlay" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z" fill="#fff"/></svg>
+          Play
+        </button>
+      </section>
+
+      <!-- ================= GAME ================= -->
+      <section id="screenGame" class="hidden">
+        <div class="topbar">
+          <div class="round-pill" id="roundLabel">Round 1 of 12</div>
+          <button class="btn-quiet" id="btnRestart" type="button">&#8635; Start over</button>
+        </div>
+        <div class="stars-row" id="starsRow" aria-hidden="true"></div>
+
+        <div class="prompt-card">
+          <button class="btn-listen" id="btnListen" type="button" aria-label="Hear the word">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5z" fill="currentColor"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.8a8 8 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="prompt-art" id="promptArt"></div>
+          <div class="prompt-word">one <span class="one-word" id="promptWord">cat</span></div>
+        </div>
+
+        <div class="say-panel" id="sayPanel">
+          <div id="sayBox">
+            <div class="say-top">
+              <div class="mic-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z" fill="#fff"/><path d="M18.5 10.5v1.5a6.5 6.5 0 0 1-13 0v-1.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M12 18.5V22M8.5 22h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+              </div>
+              <div class="say-label">Say it<br />out loud!</div>
+            </div>
+            <div class="phrase"><span id="phOne">cat</span> <span class="op">+</span><span class="ess">s</span> <span class="op">=</span> <span id="phMany">cats</span></div>
+            <button class="btn-big btn-teal" id="btnSaid" type="button">I said it!</button>
+          </div>
+          <div id="findBox" class="hidden">
+            <div class="find-label">Now tap the <span class="target" id="findWord">cats</span>!</div>
+          </div>
+        </div>
+
+        <div class="choices locked" id="choices"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </section>
+
+      <!-- ================= END ================= -->
+      <section id="screenEnd" class="hero hidden">
+        <div class="end-stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.6 3.8L7 14.4l-5.6-5 7.5-.7z" fill="#ffc53d" stroke="#e8a100" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.6 3.8L7 14.4l-5.6-5 7.5-.7z" fill="#ffc53d" stroke="#e8a100" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.6 3.8L7 14.4l-5.6-5 7.5-.7z" fill="#ffc53d" stroke="#e8a100" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+        <h1>Great job!</h1>
+        <p class="end-count">You got <span class="num">12 stars</span>!<br />One cat, lots of cats — you did it!</p>
+        <button class="btn-big" id="btnAgain" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8L6.8 6 12 10.2V7a5 5 0 1 1-5 5H4.5A7.5 7.5 0 1 0 12 5z" fill="#fff"/></svg>
+          Play again
+        </button>
+      </section>
+
+    </main>
+
+    <script>
+    (function () {
+      "use strict";
+
+      /* ---------------- Artwork (one friendly picture per word) ---------------- */
+      var ART = {
+        cat: '<polygon points="34,44 26,15 55,28" fill="#f39c3d"/><polygon points="86,44 94,15 65,28" fill="#f39c3d"/>'
+          + '<polygon points="36,37 32.5,24 46,30" fill="#ffc7d1"/><polygon points="84,37 87.5,24 74,30" fill="#ffc7d1"/>'
+          + '<ellipse cx="60" cy="66" rx="36" ry="32" fill="#f6a83e"/>'
+          + '<path d="M47 39q4 6 0 12M60 36q4 6 0 12M73 39q4 6 0 12" stroke="#e07f1f" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+          + '<ellipse cx="38" cy="76" rx="6" ry="4" fill="#ffb3ba" opacity="0.8"/><ellipse cx="82" cy="76" rx="6" ry="4" fill="#ffb3ba" opacity="0.8"/>'
+          + '<circle cx="46" cy="62" r="5.5" fill="#33302e"/><circle cx="74" cy="62" r="5.5" fill="#33302e"/>'
+          + '<circle cx="48" cy="60" r="2" fill="#fff"/><circle cx="76" cy="60" r="2" fill="#fff"/>'
+          + '<ellipse cx="60" cy="74" rx="5" ry="3.6" fill="#e5637c"/>'
+          + '<path d="M60 78q-2 5-8 4M60 78q2 5 8 4" stroke="#b3541e" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+          + '<path d="M29 71L11 66M29 78l-17 3M91 71l18-5M91 78l17 3" stroke="#d98e2b" stroke-width="2.4" stroke-linecap="round"/>',
+        dog: '<ellipse cx="27" cy="58" rx="12" ry="25" fill="#8a5a2b" transform="rotate(10 27 58)"/><ellipse cx="93" cy="58" rx="12" ry="25" fill="#8a5a2b" transform="rotate(-10 93 58)"/>'
+          + '<circle cx="60" cy="62" r="35" fill="#c68b4e"/>'
+          + '<circle cx="79" cy="48" r="11" fill="#a96f35" opacity="0.75"/>'
+          + '<ellipse cx="60" cy="77" rx="16" ry="12" fill="#ebd3ac"/>'
+          + '<path d="M55 84h10v6a5 5 0 0 1-10 0z" fill="#f28ba8"/>'
+          + '<ellipse cx="60" cy="70" rx="7" ry="5" fill="#3a2a1e"/>'
+          + '<path d="M60 75v4M60 79q-4 5-9 3M60 79q4 5 9 3" stroke="#7a4a21" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+          + '<circle cx="45" cy="56" r="5.5" fill="#33302e"/><circle cx="75" cy="56" r="5.5" fill="#33302e"/>'
+          + '<circle cx="47" cy="54" r="2" fill="#fff"/><circle cx="77" cy="54" r="2" fill="#fff"/>',
+        ball: '<circle cx="60" cy="62" r="37" fill="#4cc9f0"/>'
+          + '<path d="M60 62L60 25A37 37 0 0 1 95.5 55.5Z" fill="#ef476f"/>'
+          + '<path d="M60 62L95.5 55.5A37 37 0 0 1 72.7 96.8Z" fill="#ffd93d"/>'
+          + '<path d="M60 62L72.7 96.8A37 37 0 0 1 28.5 80.5Z" fill="#fff3e2"/>'
+          + '<circle cx="60" cy="62" r="7.5" fill="#fff"/>'
+          + '<circle cx="60" cy="62" r="37" fill="none" stroke="rgba(34,48,74,0.12)" stroke-width="2.5"/>',
+        cup: '<path d="M48 28q5-7 0-13M67 28q5-7 0-13" stroke="#9fc9dd" stroke-width="4" fill="none" stroke-linecap="round"/>'
+          + '<path d="M86 54q19 5 15 20q-3 13-17 12" fill="none" stroke="#0a8a7e" stroke-width="9"/>'
+          + '<rect x="31" y="38" width="56" height="60" rx="11" fill="#12b5a5"/>'
+          + '<rect x="31" y="57" width="56" height="12" fill="#ffffff" opacity="0.35"/>'
+          + '<ellipse cx="59" cy="40" rx="28" ry="6.5" fill="#0a8a7e"/>'
+          + '<ellipse cx="59" cy="39.5" rx="22" ry="4.5" fill="#a9713f"/>',
+        hat: '<ellipse cx="60" cy="79" rx="47" ry="11" fill="#ffc93c"/>'
+          + '<path d="M33 77a27 26 0 0 1 54 0z" fill="#ffb703"/>'
+          + '<path d="M34.5 66h51v10h-51z" fill="#ef476f"/>'
+          + '<ellipse cx="60" cy="79" rx="47" ry="11" fill="none" stroke="rgba(34,48,74,0.10)" stroke-width="2"/>',
+        book: '<rect x="40" y="24" width="48" height="70" rx="6" fill="#3d6bd6"/>'
+          + '<rect x="34" y="24" width="48" height="70" rx="6" fill="#5b8def"/>'
+          + '<rect x="34" y="24" width="10" height="70" fill="#3d6bd6"/>'
+          + '<polygon points="58,38 60.4,45.4 68.2,45.5 62,50.2 64.2,57.7 58,53.2 51.8,57.7 54,50.2 47.8,45.5 55.6,45.4" fill="#ffd93d"/>'
+          + '<rect x="47" y="66" width="24" height="5" rx="2.5" fill="#ffffff" opacity="0.85"/>'
+          + '<rect x="47" y="76" width="17" height="5" rx="2.5" fill="#ffffff" opacity="0.6"/>',
+        apple: '<path d="M60 46C54 36 38 34 31 45C23 57 28 80 38 92C45 100 53 99 60 94C67 99 75 100 82 92C92 80 97 57 89 45C82 34 66 36 60 46Z" fill="#e63946"/>'
+          + '<path d="M60 42q1-11 10-16" stroke="#7a4a21" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+          + '<path d="M63 33q13-11 23-4-3 13-15 12-8-1-8-8z" fill="#3fa34d"/>'
+          + '<ellipse cx="43" cy="59" rx="6" ry="11" fill="#ffffff" opacity="0.35" transform="rotate(-14 43 59)"/>',
+        car: '<ellipse cx="60" cy="97" rx="42" ry="5" fill="rgba(34,48,74,0.10)"/>'
+          + '<path d="M36 65L46 46q2-4 7-4h14q5 0 7 4l10 19z" fill="#e63946"/>'
+          + '<path d="M42.5 62L50 47.5h8V62z" fill="#cdefff"/><path d="M62 47.5h8L77.5 62H62z" fill="#cdefff"/>'
+          + '<rect x="17" y="62" width="86" height="21" rx="10" fill="#e63946"/>'
+          + '<circle cx="24" cy="71" r="4" fill="#ffd166"/><circle cx="96" cy="71" r="4" fill="#ffd166"/>'
+          + '<circle cx="38" cy="84" r="10.5" fill="#2b2d42"/><circle cx="82" cy="84" r="10.5" fill="#2b2d42"/>'
+          + '<circle cx="38" cy="84" r="4.5" fill="#ced4da"/><circle cx="82" cy="84" r="4.5" fill="#ced4da"/>',
+        star: '<polygon points="60,24 69.4,48.6 95.5,50.3 75.2,66.9 82,92.1 60,78 38,92.1 44.8,66.9 24.5,50.3 50.6,48.6" fill="#ffd166" stroke="#f4a51f" stroke-width="3" stroke-linejoin="round"/>'
+          + '<circle cx="52" cy="59" r="3.2" fill="#8a5a00"/><circle cx="68" cy="59" r="3.2" fill="#8a5a00"/>'
+          + '<path d="M53 67q7 6 14 0" stroke="#8a5a00" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+        shoe: '<path d="M22 84V46q0-8 8-8h14q6 0 8 6l4 14q2 6 8 9l30 11q10 3 10 6z" fill="#ff7b54"/>'
+          + '<path d="M22 84V62h18v22z" fill="#e85d3d"/>'
+          + '<path d="M84 71l21 13H84z" fill="#ffb59d"/>'
+          + '<ellipse cx="36" cy="38" rx="10" ry="4.5" fill="#d64f2a"/>'
+          + '<path d="M49 50l12 5M53.5 58l12 5M58.5 66l12 5" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" fill="none"/>'
+          + '<rect x="14" y="84" width="94" height="10" rx="5" fill="#f8f9fa" stroke="#d9dee3" stroke-width="1.5"/>',
+        block: '<polygon points="34,50 49,31 101,31 86,50" fill="#ffe29a"/>'
+          + '<polygon points="86,50 101,31 101,83 86,102" fill="#f4a51f"/>'
+          + '<rect x="34" y="50" width="52" height="52" fill="#ffc93c"/>'
+          + '<circle cx="60" cy="76" r="13" fill="#ef476f"/>'
+          + '<circle cx="60" cy="76" r="13" fill="none" stroke="rgba(34,48,74,0.10)" stroke-width="2"/>',
+        duck: '<path d="M14 102q8-6 16 0t16 0 16 0 16 0 16 0 12-1" stroke="#4cc9f0" stroke-width="4" fill="none" stroke-linecap="round"/>'
+          + '<polygon points="28,64 9,48 15,72" fill="#f4b41f"/>'
+          + '<ellipse cx="52" cy="71" rx="34" ry="23" fill="#ffd93d"/>'
+          + '<circle cx="79" cy="43" r="18" fill="#ffd93d"/>'
+          + '<ellipse cx="99" cy="46" rx="10.5" ry="6" fill="#ff8c42"/>'
+          + '<path d="M90 48.5h17" stroke="#e06f1f" stroke-width="2" stroke-linecap="round"/>'
+          + '<path d="M29 69q14-11 29-3-4 13-16 13-11 0-13-10z" fill="#f4b41f"/>'
+          + '<circle cx="83" cy="39" r="3.6" fill="#33302e"/><circle cx="84.4" cy="37.6" r="1.3" fill="#fff"/>'
+      };
+
+      var ITEMS = [
+        { one: "cat",   many: "cats"   },
+        { one: "dog",   many: "dogs"   },
+        { one: "ball",  many: "balls"  },
+        { one: "cup",   many: "cups"   },
+        { one: "hat",   many: "hats"   },
+        { one: "book",  many: "books"  },
+        { one: "apple", many: "apples" },
+        { one: "car",   many: "cars"   },
+        { one: "star",  many: "stars"  },
+        { one: "shoe",  many: "shoes"  },
+        { one: "block", many: "blocks" },
+        { one: "duck",  many: "ducks"  }
+      ];
+
+      var STAR_SVG = '<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.6 3.8L7 14.4l-5.6-5 7.5-.7z" stroke-linejoin="round"/></svg>';
+
+      function artSVG(item, count) {
+        var g = ART[item.one];
+        if (count === 1) {
+          return '<svg viewBox="0 0 120 120" role="img" aria-label="' + item.one + '">' + g + "</svg>";
+        }
+        return '<svg viewBox="0 0 120 120" role="img" aria-label="' + item.many + '">'
+          + '<g transform="translate(30,1) scale(0.5)">' + g + "</g>"
+          + '<g transform="translate(1,44) scale(0.5)"><g transform="rotate(-4 60 60)">' + g + "</g></g>"
+          + '<g transform="translate(59,44) scale(0.5)"><g transform="rotate(4 60 60)">' + g + "</g></g>"
+          + "</svg>";
+      }
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+      /* ---------------- Sound (tiny WebAudio chimes) ---------------- */
+      var audioCtx = null;
+      function ac() {
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+      function tone(freq, start, dur, vol) {
+        var ctx = ac(); if (!ctx) return;
+        try {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sine"; o.frequency.value = freq;
+          var t = ctx.currentTime + start;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + dur + 0.05);
+        } catch (e) {}
+      }
+      function chime() { tone(659, 0, 0.18, 0.16); tone(784, 0.1, 0.2, 0.16); tone(1047, 0.2, 0.3, 0.16); }
+      function boop() { tone(233, 0, 0.16, 0.07); }
+      function fanfare() { tone(523, 0, 0.2, 0.16); tone(659, 0.14, 0.2, 0.16); tone(784, 0.28, 0.22, 0.16); tone(1047, 0.44, 0.45, 0.18); }
+
+      /* ---------------- Speech (models the word) ---------------- */
+      function say(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.rate = 0.85; u.pitch = 1.1;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      /* ---------------- Game state ---------------- */
+      var deck = [], idx = 0, stars = 0, locked = true, roundDone = false;
+
+      var $ = function (id) { return document.getElementById(id); };
+      var screens = { start: $("screenStart"), game: $("screenGame"), end: $("screenEnd") };
+      function show(name) {
+        screens.start.classList.toggle("hidden", name !== "start");
+        screens.game.classList.toggle("hidden", name !== "game");
+        screens.end.classList.toggle("hidden", name !== "end");
+      }
+
+      function renderStars(popLast) {
+        var html = "";
+        for (var i = 0; i < ITEMS.length; i++) {
+          html += STAR_SVG.replace('class="st"', 'class="st' + (i < stars ? " on" : "") + (popLast && i === stars - 1 ? " pop" : "") + '"');
+        }
+        $("starsRow").innerHTML = html;
+      }
+
+      function startGame() {
+        deck = shuffle(ITEMS);
+        idx = 0; stars = 0;
+        show("game");
+        renderStars(false);
+        renderRound();
+      }
+
+      function renderRound() {
+        var item = deck[idx];
+        locked = true; roundDone = false;
+        $("roundLabel").textContent = "Round " + (idx + 1) + " of " + ITEMS.length;
+        $("promptArt").innerHTML = artSVG(item, 1);
+        $("promptWord").textContent = item.one;
+        $("phOne").textContent = item.one;
+        $("phMany").textContent = item.many;
+        $("findWord").textContent = item.many;
+        $("sayBox").classList.remove("hidden");
+        $("findBox").classList.add("hidden");
+        $("feedback").textContent = "";
+        $("feedback").className = "feedback";
+
+        // Three choices: the right plural, the singular again, another plural.
+        var others = ITEMS.filter(function (o) { return o.one !== item.one; });
+        var other = others[Math.floor(Math.random() * others.length)];
+        var choices = shuffle([
+          { item: item, count: 3, word: item.many, correct: true },
+          { item: item, count: 1, word: item.one, correct: false },
+          { item: other, count: 3, word: other.many, correct: false }
+        ]);
+        var html = "";
+        choices.forEach(function (c, i) {
+          html += '<button type="button" class="choice" data-i="' + i + '" data-correct="' + (c.correct ? "1" : "0") + '" aria-label="' + c.word + '">'
+            + '<span class="art">' + artSVG(c.item, c.count) + "</span>"
+            + '<span class="word">' + c.word + "</span></button>";
+        });
+        var box = $("choices");
+        box.innerHTML = html;
+        box.classList.add("locked");
+        var btns = box.querySelectorAll(".choice");
+        for (var k = 0; k < btns.length; k++) {
+          btns[k].addEventListener("click", onPick);
+        }
+      }
+
+      function unlock() {
+        if (!locked) return;
+        locked = false;
+        ac();
+        $("choices").classList.remove("locked");
+        $("sayBox").classList.add("hidden");
+        $("findBox").classList.remove("hidden");
+      }
+
+      function onPick(evt) {
+        if (locked || roundDone) return;
+        var btn = evt.currentTarget;
+        var item = deck[idx];
+        if (btn.getAttribute("data-correct") === "1") {
+          roundDone = true;
+          btn.classList.add("correct");
+          var all = $("choices").querySelectorAll(".choice");
+          for (var i = 0; i < all.length; i++) all[i].disabled = true;
+          stars++;
+          renderStars(true);
+          $("feedback").textContent = "Yes! " + cap(item.many) + "!";
+          $("feedback").className = "feedback good";
+          chime();
+          say("Yes! " + cap(item.many) + "!");
+          setTimeout(nextRound, 1700);
+        } else {
+          btn.classList.add("wrong");
+          btn.disabled = true;
+          $("feedback").textContent = "Try again! Find the " + item.many + ".";
+          $("feedback").className = "feedback oops";
+          boop();
+        }
+      }
+
+      function nextRound() {
+        idx++;
+        if (idx >= deck.length) {
+          show("end");
+          fanfare();
+          say("Great job! You did it!");
+        } else {
+          renderRound();
+        }
+      }
+
+      /* ---------------- Wire up ---------------- */
+      $("heroOne").innerHTML = artSVG(ITEMS[0], 1);
+      $("heroMany").innerHTML = artSVG(ITEMS[0], 3);
+      $("btnPlay").addEventListener("click", function () { ac(); startGame(); });
+      $("btnAgain").addEventListener("click", function () { ac(); startGame(); });
+      $("btnRestart").addEventListener("click", function () { startGame(); });
+      $("btnSaid").addEventListener("click", unlock);
+      $("btnListen").addEventListener("click", function () {
+        var item = deck[idx];
+        if (item) say("One " + item.one + ". " + cap(item.many) + "!");
+      });
+    })();
+    </script>
+  </body>
+</html>
