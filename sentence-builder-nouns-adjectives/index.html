@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sentence Builder — Nouns & Adjectives</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sentence Builder">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #123332;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255,209,102,.55), transparent 24rem),
+      radial-gradient(circle at 92% 92%, rgba(45,212,191,.45), transparent 28rem),
+      linear-gradient(145deg, #ecfeff, #ccfbf1 55%, #fef3c7);
+  }
+  button { font: inherit; }
+  .wrap { width: min(980px, 100%); margin: 0 auto; padding: 18px; }
+  .screen { min-height: calc(100vh - 36px); display: grid; place-items: center; }
+  .card {
+    width: min(780px, 100%);
+    text-align: center;
+    padding: clamp(22px, 5vw, 42px);
+    background: rgba(255,255,255,.88);
+    border: 3px solid rgba(15,118,110,.18);
+    border-radius: 30px;
+    box-shadow: 0 24px 60px rgba(15,118,110,.18);
+  }
+  .cover { width: min(270px, 66vw); aspect-ratio: 1; object-fit: cover; border-radius: 30px; border: 4px solid #14b8a6; box-shadow: 0 16px 38px rgba(15,118,110,.25); }
+  h1 { margin: 18px 0 4px; color: #0f766e; font-size: clamp(42px, 8vw, 72px); line-height: .95; text-transform: uppercase; }
+  .subtitle { margin: 8px 0 18px; color: #155e63; font-size: clamp(21px, 4vw, 30px); font-weight: 900; }
+  .instructions { max-width: 620px; margin: 0 auto 24px; font-size: clamp(18px, 3vw, 22px); line-height: 1.45; }
+  .primary {
+    border: 0; border-radius: 999px; padding: 16px 34px;
+    background: linear-gradient(#2dd4bf, #0f766e); color: white;
+    font-size: 22px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(15,118,110,.28);
+  }
+  .primary:disabled { opacity: .42; cursor: default; box-shadow: none; }
+  .secondary {
+    border: 2px solid #14b8a6; border-radius: 999px; padding: 12px 22px;
+    background: white; color: #0f766e; font-weight: 900; cursor: pointer;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill { padding: 10px 16px; background: rgba(255,255,255,.9); border: 2px solid rgba(15,118,110,.18); border-radius: 999px; font-weight: 900; }
+  .progress-track { height: 16px; overflow: hidden; background: rgba(255,255,255,.75); border: 2px solid rgba(15,118,110,.18); border-radius: 999px; margin-bottom: 18px; }
+  .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #14b8a6, #f59e0b); border-radius: 999px; transition: width .35s ease; }
+  .game-card { padding: clamp(20px, 4vw, 36px); background: rgba(255,255,255,.92); border: 3px solid rgba(15,118,110,.16); border-radius: 30px; box-shadow: 0 24px 60px rgba(15,118,110,.16); }
+  .prompt { margin: 0 0 18px; text-align: center; color: #0f766e; font-size: clamp(28px, 5vw, 42px); font-weight: 900; }
+  .built {
+    min-height: 112px;
+    display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 10px;
+    padding: 18px;
+    background: #f0fdfa;
+    border: 3px dashed #5eead4;
+    border-radius: 22px;
+  }
+  .built.empty::before { content: "Tap the words below to build your sentence"; color: #5f7f7d; font-size: 19px; font-weight: 700; align-self: center; }
+  .word {
+    border: 0; border-radius: 16px; padding: 14px 20px;
+    background: linear-gradient(#fde68a, #f59e0b); color: #451a03;
+    font-size: clamp(22px, 4vw, 30px); font-weight: 900; cursor: pointer;
+    box-shadow: 0 7px 0 #b45309, 0 12px 20px rgba(180,83,9,.2);
+  }
+  .word:active { transform: translateY(4px); box-shadow: 0 3px 0 #b45309; }
+  .built .word { background: linear-gradient(#99f6e4, #14b8a6); color: #042f2e; box-shadow: 0 7px 0 #0f766e, 0 12px 20px rgba(15,118,110,.2); }
+  .bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px 0 8px; min-height: 72px; }
+  .bank .word.used { visibility: hidden; }
+  .feedback { min-height: 38px; margin: 16px 0 6px; text-align: center; font-size: clamp(20px, 3.5vw, 26px); font-weight: 900; line-height: 1.35; }
+  .feedback.good { color: #15803d; }
+  .feedback.try { color: #b45309; }
+  .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .stars { font-size: 30px; letter-spacing: 4px; min-height: 42px; }
+  .final-score { color: #0f766e; font-size: clamp(44px, 8vw, 72px); font-weight: 900; margin: 10px 0; }
+  .confetti { position: fixed; top: -16px; z-index: 80; width: 10px; height: 16px; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .15; } }
+  .shake { animation: shake .35s ease; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="startScreen" class="screen">
+    <div class="card">
+      <img class="cover" src="icon.png" alt="Sentence Builder cover art">
+      <h1>Sentence<br>Builder</h1>
+      <div class="subtitle">Nouns &amp; Adjectives</div>
+      <p class="instructions">Tap the scrambled words in the correct order to build each sentence. Then say the whole sentence out loud!</p>
+      <button id="startBtn" class="primary">▶ Start Building</button>
+    </div>
+  </section>
+
+  <section id="gameScreen" hidden>
+    <div class="topbar">
+      <div id="roundPill" class="pill">Sentence 1 of 10</div>
+      <div id="scorePill" class="pill">⭐ Score: 0</div>
+    </div>
+    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    <div class="game-card">
+      <p class="prompt">Put the words in order!</p>
+      <div id="built" class="built empty" aria-label="Your sentence"></div>
+      <div id="bank" class="bank" aria-label="Word choices"></div>
+      <div id="feedback" class="feedback"></div>
+      <div class="actions">
+        <button id="undoBtn" class="secondary">↩ Undo</button>
+        <button id="clearBtn" class="secondary">Clear</button>
+        <button id="checkBtn" class="primary" disabled>Check ✓</button>
+        <button id="hearBtn" class="secondary" hidden>🔊 Hear It</button>
+        <button id="nextBtn" class="primary" hidden>🗣️ I Said It! Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="endScreen" class="screen" hidden>
+    <div class="card">
+      <div class="stars">⭐⭐⭐</div>
+      <h1>Great Job!</h1>
+      <p class="instructions">You built all 10 sentences!</p>
+      <div id="finalScore" class="final-score">100</div>
+      <p class="instructions">points</p>
+      <button id="againBtn" class="primary">▶ Play Again</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const SENTENCES = [
+  "The brown dog chased the red ball.",
+  "My little sister wore a pink dress.",
+  "The tall boy kicked the soccer ball.",
+  "A hungry cat ate the small fish.",
+  "The happy children played in the sunny park.",
+  "Mom baked sweet cookies in the warm kitchen.",
+  "The brave firefighter drove the big truck.",
+  "My best friend read an interesting book.",
+  "The tiny bird sang in the green tree.",
+  "A fluffy rabbit ate a fresh carrot."
+];
+
+const $ = id => document.getElementById(id);
+let deck = [];
+let round = 0;
+let score = 0;
+let tiles = [];
+let selected = [];
+let solved = false;
+let audioCtx = null;
+
+function shuffle(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function targetWords() {
+  return SENTENCES[deck[round]].replace(".", "").split(" ");
+}
+function beep(freq, delay = 0, duration = .15) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.value = freq;
+    osc.type = "sine";
+    gain.gain.setValueAtTime(.1, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  } catch (e) {}
+}
+function confetti() {
+  const colors = ["#14b8a6", "#f59e0b", "#ff70a6", "#4ea8ff", "#caffbf"];
+  for (let i = 0; i < 38; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = (1.5 + Math.random() * 1.3) + "s";
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3000);
+  }
+}
+
+function startGame() {
+  deck = shuffle(SENTENCES.map((_, i) => i));
+  round = 0;
+  score = 0;
+  $("startScreen").hidden = true;
+  $("endScreen").hidden = true;
+  $("gameScreen").hidden = false;
+  loadRound();
+  beep(659); beep(880, .12);
+}
+
+function loadRound() {
+  solved = false;
+  selected = [];
+  const words = targetWords();
+  let scrambled = shuffle(words.map((word, id) => ({ id, word })));
+  let guard = 0;
+  while (scrambled.map(t => t.word.toLowerCase()).join(" ") === words.map(w => w.toLowerCase()).join(" ") && guard++ < 20) {
+    scrambled = shuffle(scrambled);
+  }
+  tiles = scrambled;
+  $("roundPill").textContent = `Sentence ${round + 1} of 10`;
+  $("scorePill").textContent = `⭐ Score: ${score}`;
+  $("progressFill").style.width = (round * 10) + "%";
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("hearBtn").hidden = true;
+  $("nextBtn").hidden = true;
+  $("checkBtn").hidden = false;
+  $("undoBtn").hidden = false;
+  $("clearBtn").hidden = false;
+  render();
+}
+
+function render() {
+  const built = $("built");
+  built.innerHTML = "";
+  built.classList.toggle("empty", selected.length === 0);
+  selected.forEach((tileId, position) => {
+    const tile = tiles.find(t => t.id === tileId);
+    const btn = document.createElement("button");
+    btn.className = "word";
+    btn.textContent = position === 0 ? tile.word.charAt(0).toUpperCase() + tile.word.slice(1) : tile.word;
+    btn.disabled = solved;
+    btn.addEventListener("click", () => {
+      selected.splice(position, 1);
+      $("feedback").textContent = "";
+      render();
+      beep(440);
+    });
+    built.appendChild(btn);
+  });
+
+  const bank = $("bank");
+  bank.innerHTML = "";
+  tiles.forEach(tile => {
+    const btn = document.createElement("button");
+    btn.className = "word" + (selected.includes(tile.id) ? " used" : "");
+    btn.textContent = tile.word;
+    btn.disabled = solved || selected.includes(tile.id);
+    btn.addEventListener("click", () => {
+      selected.push(tile.id);
+      $("feedback").textContent = "";
+      render();
+      beep(740);
+    });
+    bank.appendChild(btn);
+  });
+
+  $("checkBtn").disabled = solved || selected.length !== tiles.length;
+  $("undoBtn").disabled = solved || selected.length === 0;
+  $("clearBtn").disabled = solved || selected.length === 0;
+}
+
+$("checkBtn").addEventListener("click", () => {
+  const builtWords = selected.map(id => tiles.find(t => t.id === id).word.toLowerCase());
+  const correctWords = targetWords().map(w => w.toLowerCase());
+  if (builtWords.join(" ") === correctWords.join(" ")) {
+    solved = true;
+    score += 10;
+    $("scorePill").textContent = `⭐ Score: ${score}`;
+    $("progressFill").style.width = ((round + 1) * 10) + "%";
+    $("feedback").textContent = `🎉 Correct! Say it out loud: “${SENTENCES[deck[round]]}”`;
+    $("feedback").className = "feedback good";
+    $("checkBtn").hidden = true;
+    $("undoBtn").hidden = true;
+    $("clearBtn").hidden = true;
+    $("hearBtn").hidden = false;
+    $("nextBtn").hidden = false;
+    $("nextBtn").textContent = round === 9 ? "🗣️ I Said It! Finish" : "🗣️ I Said It! Next";
+    beep(659); beep(880, .13); beep(1175, .26);
+    confetti();
+    render();
+  } else {
+    $("feedback").textContent = "Not quite — tap a word in your sentence to move it, then try again!";
+    $("feedback").className = "feedback try";
+    $("built").classList.remove("shake");
+    void $("built").offsetWidth;
+    $("built").classList.add("shake");
+    beep(220, 0, .22);
+  }
+});
+
+$("undoBtn").addEventListener("click", () => {
+  selected.pop();
+  $("feedback").textContent = "";
+  render();
+});
+$("clearBtn").addEventListener("click", () => {
+  selected = [];
+  $("feedback").textContent = "";
+  render();
+});
+$("hearBtn").addEventListener("click", () => {
+  try {
+    const utterance = new SpeechSynthesisUtterance(SENTENCES[deck[round]]);
+    utterance.rate = .88;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  } catch (e) {}
+});
+$("nextBtn").addEventListener("click", () => {
+  if (round === 9) {
+    $("gameScreen").hidden = true;
+    $("endScreen").hidden = false;
+    $("finalScore").textContent = score;
+    confetti();
+    beep(784); beep(988, .15); beep(1175, .3);
+  } else {
+    round++;
+    loadRound();
+  }
+});
+$("startBtn").addEventListener("click", startGame);
+$("againBtn").addEventListener("click", startGame);
+</script>
+</body>
+</html>
