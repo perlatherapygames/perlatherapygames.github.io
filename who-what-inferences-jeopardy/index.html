@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Who What Inferences Jeopardy</title>
+<meta name="theme-color" content="#07194d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Who What Inferences Jeopardy">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255, 209, 102, .28), transparent 28rem),
+      radial-gradient(circle at 90% 90%, rgba(78, 168, 255, .35), transparent 30rem),
+      linear-gradient(145deg, #04113d, #0a2a7a 55%, #123f9e);
+  }
+  button { font: inherit; }
+  .wrap { width: min(1180px, 100%); margin: 0 auto; padding: 18px; }
+  .start { min-height: calc(100vh - 36px); display: grid; place-items: center; }
+  .start-card {
+    width: min(760px, 100%);
+    text-align: center;
+    padding: clamp(22px, 5vw, 44px);
+    background: rgba(255,255,255,.09);
+    border: 2px solid rgba(255,255,255,.22);
+    border-radius: 30px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.35);
+    backdrop-filter: blur(8px);
+  }
+  .cover {
+    width: min(285px, 68vw);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 30px;
+    border: 4px solid #ffd166;
+    box-shadow: 0 18px 45px rgba(0,0,0,.4);
+  }
+  h1 {
+    margin: 20px 0 6px;
+    color: #ffd166;
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: .95;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    text-shadow: 0 4px 0 #8a5a00, 0 10px 28px rgba(0,0,0,.45);
+  }
+  .subtitle { margin: 8px auto 22px; max-width: 620px; font-size: clamp(18px, 3vw, 23px); line-height: 1.4; }
+  .mode-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+  .mode-btn, .small-btn, .wager-btn {
+    border: 2px solid rgba(255,255,255,.55);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mode-btn.selected, .wager-btn.selected { background: #ffd166; color: #172554; border-color: #ffd166; }
+  .play-btn, .primary-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 16px 34px;
+    background: linear-gradient(#ffe29a, #ffb703);
+    color: #172554;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0,0,0,.3);
+  }
+  .play-btn:active, .primary-btn:active, .tile:active { transform: scale(.98); }
+  .how { color: #dbeafe; line-height: 1.45; margin: 20px auto 0; max-width: 640px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .game-title { color: #ffd166; font-size: clamp(28px, 5vw, 46px); font-weight: 900; text-transform: uppercase; text-shadow: 0 3px 0 #8a5a00; }
+  .scoreboard { display: flex; gap: 10px; flex-wrap: wrap; }
+  .score {
+    min-width: 132px;
+    padding: 10px 16px;
+    text-align: center;
+    background: rgba(255,255,255,.12);
+    border: 2px solid rgba(255,255,255,.25);
+    border-radius: 16px;
+  }
+  .score.active { border-color: #ffd166; box-shadow: 0 0 0 3px rgba(255,209,102,.25); }
+  .score-name { display: block; color: #bfdbfe; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .score-value { display: block; color: #ffd166; font-size: 28px; font-weight: 900; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+  .board-wrap { overflow-x: auto; padding: 4px 2px 14px; }
+  .board { display: grid; grid-template-columns: repeat(5, minmax(132px, 1fr)); gap: 10px; min-width: 720px; }
+  .category {
+    min-height: 96px;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    text-align: center;
+    background: linear-gradient(160deg, #123a9f, #0a2470);
+    border: 2px solid #6ea8ff;
+    border-radius: 16px;
+    font-size: clamp(18px, 2.4vw, 25px);
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+  .category .emoji { display: block; font-size: 30px; margin-bottom: 5px; }
+  .tile {
+    min-height: 104px;
+    border: 2px solid #6ea8ff;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #1d4ed8, #123a9f);
+    color: #ffd166;
+    cursor: pointer;
+    box-shadow: inset 0 0 24px rgba(255,255,255,.08), 0 8px 18px rgba(0,0,0,.22);
+  }
+  .tile:hover:not(:disabled) { filter: brightness(1.14); }
+  .tile .value { display: block; font-size: clamp(30px, 4vw, 42px); font-weight: 900; }
+  .tile .type { display: block; margin-top: 4px; color: #fff; font-size: 15px; font-weight: 900; letter-spacing: .14em; }
+  .tile.answered { opacity: .34; color: #fff; cursor: default; box-shadow: none; }
+  .modal {
+    position: fixed; inset: 0; z-index: 50;
+    display: grid; place-items: center;
+    padding: 16px;
+    background: rgba(0,0,0,.74);
+  }
+  .modal-card {
+    width: min(840px, 100%);
+    max-height: 94vh;
+    overflow-y: auto;
+    padding: clamp(20px, 4vw, 36px);
+    background: linear-gradient(160deg, #123a9f, #081c58);
+    border: 3px solid #ffd166;
+    border-radius: 26px;
+    box-shadow: 0 28px 80px rgba(0,0,0,.55);
+  }
+  .clue-meta { color: #ffd166; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+  .daily-title { margin: 12px 0; color: #ffd166; font-size: clamp(38px, 7vw, 64px); font-weight: 900; text-align: center; text-transform: uppercase; }
+  .wager-note { text-align: center; font-size: 20px; line-height: 1.4; }
+  .wager-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 22px 0; }
+  .center { text-align: center; }
+  .story {
+    margin: 18px 0;
+    padding: 20px;
+    background: #fff;
+    color: #172554;
+    border-radius: 18px;
+    font-size: clamp(20px, 3.4vw, 27px);
+    line-height: 1.45;
+    font-weight: 700;
+  }
+  .question { margin: 18px 0; font-size: clamp(26px, 4.5vw, 38px); line-height: 1.2; font-weight: 900; text-align: center; }
+  .say-row { text-align: center; margin: 16px 0; }
+  .choices { display: grid; gap: 12px; margin-top: 16px; }
+  .choice {
+    width: 100%;
+    padding: 16px 18px;
+    text-align: left;
+    background: rgba(255,255,255,.13);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,.45);
+    border-radius: 16px;
+    font-size: clamp(19px, 3vw, 24px);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .choice:disabled { opacity: .48; cursor: default; }
+  .choice.correct { background: #15803d; border-color: #86efac; opacity: 1; }
+  .choice.wrong { background: #b91c1c; border-color: #fca5a5; opacity: 1; }
+  .feedback { min-height: 34px; margin: 18px 0 8px; text-align: center; font-size: 21px; font-weight: 900; line-height: 1.35; }
+  .modal-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .confetti { position: fixed; top: -16px; z-index: 80; width: 10px; height: 16px; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .15; } }
+  @media (max-width: 700px) {
+    .wrap { padding: 12px; }
+    .topbar { justify-content: center; text-align: center; }
+    .scoreboard, .controls { justify-content: center; }
+    .board { min-width: 680px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="startScreen" class="start">
+    <div class="start-card">
+      <img class="cover" src="icon.png" alt="Who What Inferences Jeopardy cover art">
+      <h1>Who What<br>Inferences Jeopardy</h1>
+      <p class="subtitle">Five brand-new stories. Every category has <strong>WHO, WHAT,</strong> and three <strong>INFERENCE</strong> questions — use the clues!</p>
+      <div class="mode-row" aria-label="Choose game mode">
+        <button class="mode-btn selected" data-mode="solo">Solo</button>
+        <button class="mode-btn" data-mode="teams">2 Teams</button>
+      </div>
+      <button id="startBtn" class="play-btn">▶ Start Game</button>
+      <p class="how">Tap a tile, listen to the story, say your answer out loud, then tap it. Watch out for the hidden Daily Double!</p>
+    </div>
+  </section>
+
+  <section id="gameScreen" hidden>
+    <div class="topbar">
+      <div class="game-title">Who What Inferences Jeopardy</div>
+      <div id="scoreboard" class="scoreboard"></div>
+      <div class="controls">
+        <button id="soundBtn" class="small-btn">🔊 Sound On</button>
+        <button id="newGameBtn" class="small-btn">New Game</button>
+      </div>
+    </div>
+    <div class="board-wrap"><div id="board" class="board"></div></div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="questionText">
+    <div id="clueMeta" class="clue-meta"></div>
+
+    <div id="wagerBox" hidden>
+      <div id="wagerTitle" class="daily-title">Daily Double!</div>
+      <p id="wagerNote" class="wager-note">Choose your wager.</p>
+      <div id="wagerRow" class="wager-row"></div>
+      <div class="center"><button id="showClueBtn" class="primary-btn">Show the Clue</button></div>
+    </div>
+
+    <div id="clueBox">
+      <div id="storyText" class="story"></div>
+      <div id="questionText" class="question"></div>
+      <div class="say-row"><button id="sayBtn" class="primary-btn">🗣️ I said my answer!</button></div>
+      <div id="choices" class="choices"></div>
+      <div id="feedback" class="feedback"></div>
+      <div class="modal-actions">
+        <button id="backBtn" class="small-btn">Back to Board</button>
+        <button id="continueBtn" class="primary-btn" hidden>Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  {
+    "title": "Maya's Muddy Shoes",
+    "emoji": "👟",
+    "story": "Maya came inside and left her shoes by the door. The shoes were covered in mud, her umbrella was dripping, and her soccer uniform was wet.",
+    "questions": [
+      {
+        "type": "WHO",
+        "value": 100,
+        "q": "Who came inside?",
+        "choices": [
+          "Maya",
+          "Maya's coach",
+          "Maya's sister"
+        ],
+        "answer": "Maya"
+      },
+      {
+        "type": "WHAT",
+        "value": 200,
+        "q": "What was covered in mud?",
+        "choices": [
+          "Maya's shoes",
+          "Maya's umbrella",
+          "Maya's uniform"
+        ],
+        "answer": "Maya's shoes"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 300,
+        "q": "What was the weather probably like outside?",
+        "choices": [
+          "Rainy",
+          "Sunny and dry",
+          "Snowy"
+        ],
+        "answer": "Rainy"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 400,
+        "q": "Why did Maya probably leave her shoes by the door?",
+        "choices": [
+          "To keep mud off the floor",
+          "To hide them from her coach",
+          "Because they were new"
+        ],
+        "answer": "To keep mud off the floor"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 500,
+        "q": "What had Maya probably been doing outside?",
+        "choices": [
+          "Playing soccer",
+          "Swimming in a pool",
+          "Riding a horse"
+        ],
+        "answer": "Playing soccer"
+      }
+    ]
+  },
+  {
+    "title": "Leo and Biscuit",
+    "emoji": "🐶",
+    "story": "Leo walked into the kitchen holding a bag of dog food. His dog, Biscuit, sat beside an empty, shiny bowl, licking his lips and wagging his tail fast.",
+    "questions": [
+      {
+        "type": "WHO",
+        "value": 100,
+        "q": "Who sat beside the bowl?",
+        "choices": [
+          "Biscuit the dog",
+          "Leo's brother",
+          "The cat"
+        ],
+        "answer": "Biscuit the dog"
+      },
+      {
+        "type": "WHAT",
+        "value": 200,
+        "q": "What was Leo holding?",
+        "choices": [
+          "A bag of dog food",
+          "A leash",
+          "A tennis ball"
+        ],
+        "answer": "A bag of dog food"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 300,
+        "q": "How is Biscuit probably feeling?",
+        "choices": [
+          "Hungry and excited",
+          "Sleepy and calm",
+          "Scared of Leo"
+        ],
+        "answer": "Hungry and excited"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 400,
+        "q": "Why is Biscuit wagging his tail fast?",
+        "choices": [
+          "He is happy to see the food coming",
+          "He wants to go swimming",
+          "He heard thunder"
+        ],
+        "answer": "He is happy to see the food coming"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 500,
+        "q": "What will Leo probably do next?",
+        "choices": [
+          "Fill Biscuit's bowl with food",
+          "Take Biscuit to school",
+          "Wash the empty bowl"
+        ],
+        "answer": "Fill Biscuit's bowl with food"
+      }
+    ]
+  },
+  {
+    "title": "Zara Runs",
+    "emoji": "🚌",
+    "story": "Zara grabbed her backpack and looked at the clock. Her eyes got wide. She ran to the bus stop just as the school bus turned the corner.",
+    "questions": [
+      {
+        "type": "WHO",
+        "value": 100,
+        "q": "Who ran to the bus stop?",
+        "choices": [
+          "Zara",
+          "The bus driver",
+          "Zara's teacher"
+        ],
+        "answer": "Zara"
+      },
+      {
+        "type": "WHAT",
+        "value": 200,
+        "q": "What did Zara grab?",
+        "choices": [
+          "Her backpack",
+          "Her lunchbox",
+          "Her jacket"
+        ],
+        "answer": "Her backpack"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 300,
+        "q": "How did Zara probably feel when she saw the clock?",
+        "choices": [
+          "Worried and rushed",
+          "Proud and calm",
+          "Bored"
+        ],
+        "answer": "Worried and rushed"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 400,
+        "q": "Why was Zara running?",
+        "choices": [
+          "She did not want to miss the bus",
+          "She was racing a friend",
+          "She was exercising"
+        ],
+        "answer": "She did not want to miss the bus"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 500,
+        "q": "What will Zara probably do next?",
+        "choices": [
+          "Wave so the bus driver sees her",
+          "Go back to bed",
+          "Eat breakfast slowly"
+        ],
+        "answer": "Wave so the bus driver sees her"
+      }
+    ]
+  },
+  {
+    "title": "Ben's Little Plant",
+    "emoji": "🌱",
+    "story": "Ben put a cup with a seed on the windowsill. He watered it every morning. Soon a green sprout popped up, and each day it stood a little taller.",
+    "questions": [
+      {
+        "type": "WHO",
+        "value": 100,
+        "q": "Who watered the seed every morning?",
+        "choices": [
+          "Ben",
+          "Ben's grandmother",
+          "The teacher"
+        ],
+        "answer": "Ben"
+      },
+      {
+        "type": "WHAT",
+        "value": 200,
+        "q": "What popped up from the cup?",
+        "choices": [
+          "A green sprout",
+          "A flower",
+          "A butterfly"
+        ],
+        "answer": "A green sprout"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 300,
+        "q": "Why did Ben probably put the cup on the windowsill?",
+        "choices": [
+          "So the seed could get sunlight",
+          "To hide it",
+          "Because the cup was dirty"
+        ],
+        "answer": "So the seed could get sunlight"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 400,
+        "q": "How can you tell the plant is growing well?",
+        "choices": [
+          "It stands taller each day",
+          "The cup is on the windowsill",
+          "Ben waters it in the morning"
+        ],
+        "answer": "It stands taller each day"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 500,
+        "q": "What will probably happen if Ben keeps watering it?",
+        "choices": [
+          "The plant will keep growing bigger",
+          "The plant will turn into a tree overnight",
+          "The seed will go back to sleep"
+        ],
+        "answer": "The plant will keep growing bigger"
+      }
+    ]
+  },
+  {
+    "title": "Priya's Secret Box",
+    "emoji": "🎁",
+    "story": "Priya wrapped a box with shiny paper and a ribbon. She tucked a card that said 'Happy Birthday, Mom!' under the ribbon, then hid the box in her closet and tiptoed away.",
+    "questions": [
+      {
+        "type": "WHO",
+        "value": 100,
+        "q": "Who wrapped the box?",
+        "choices": [
+          "Priya",
+          "Priya's mom",
+          "Priya's friend"
+        ],
+        "answer": "Priya"
+      },
+      {
+        "type": "WHAT",
+        "value": 200,
+        "q": "What did Priya hide in her closet?",
+        "choices": [
+          "The wrapped box",
+          "Her shoes",
+          "A birthday cake"
+        ],
+        "answer": "The wrapped box"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 300,
+        "q": "Who is the box probably for?",
+        "choices": [
+          "Priya's mom",
+          "Priya's teacher",
+          "Priya herself"
+        ],
+        "answer": "Priya's mom"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 400,
+        "q": "Why did Priya hide the box and tiptoe away?",
+        "choices": [
+          "She wants it to be a surprise",
+          "She lost the box",
+          "She does not like the box"
+        ],
+        "answer": "She wants it to be a surprise"
+      },
+      {
+        "type": "INFERENCE",
+        "value": 500,
+        "q": "How will Mom probably feel when she opens it?",
+        "choices": [
+          "Happy and surprised",
+          "Angry",
+          "Sleepy"
+        ],
+        "answer": "Happy and surprised"
+      }
+    ]
+  }
+];
+
+const FINAL = {
+  "title": "Final Jeopardy",
+  "type": "INFERENCE",
+  "value": 0,
+  "story": "Sam wore a thick coat and gloves. His breath made little white puffs in the air, frost sparkled on the ground, and he kept rubbing his hands together.",
+  "q": "What can you infer about the weather?",
+  "choices": [
+    "It is very cold outside",
+    "It is hot and sunny",
+    "It is raining hard"
+  ],
+  "answer": "It is very cold outside"
+};
+
+const $ = id => document.getElementById(id);
+let mode = "solo";
+let scores = [0, 0];
+let turn = 0;
+let answered = new Set();
+let current = null;
+let currentWager = 0;
+let dailyDoubleKey = "";
+let soundOn = true;
+let audioCtx = null;
+
+function money(n) { return "$" + n.toLocaleString(); }
+function clueKey(cat, row) { return cat + "-" + row; }
+function shuffle(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function beep(freq, delay = 0, duration = .16) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.value = freq;
+    osc.type = "sine";
+    gain.gain.setValueAtTime(.12, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  } catch (e) {}
+}
+function confetti() {
+  const colors = ["#ffd166", "#4ea8ff", "#ff70a6", "#70d6ff", "#caffbf"];
+  for (let i = 0; i < 42; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = (1.6 + Math.random() * 1.4) + "s";
+    piece.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3200);
+  }
+}
+
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("selected", b === btn));
+    beep(660);
+  });
+});
+
+function updateScores() {
+  if (mode === "solo") {
+    $("scoreboard").innerHTML = `<div class="score active"><span class="score-name">Score</span><span class="score-value">${money(scores[0])}</span></div>`;
+  } else {
+    $("scoreboard").innerHTML = [0,1].map(i =>
+      `<div class="score ${turn === i ? "active" : ""}"><span class="score-name">Team ${i+1}${turn === i ? " • Turn" : ""}</span><span class="score-value">${money(scores[i])}</span></div>`
+    ).join("");
+  }
+}
+
+function buildBoard() {
+  const board = $("board");
+  board.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const header = document.createElement("div");
+    header.className = "category";
+    header.innerHTML = `<span><span class="emoji">${cat.emoji}</span>${cat.title}</span>`;
+    board.appendChild(header);
+  });
+  for (let row = 0; row < 5; row++) {
+    CATEGORIES.forEach((cat, catIndex) => {
+      const clue = cat.questions[row];
+      const key = clueKey(catIndex, row);
+      const tile = document.createElement("button");
+      tile.className = "tile" + (answered.has(key) ? " answered" : "");
+      tile.disabled = answered.has(key);
+      tile.setAttribute("aria-label", `${cat.title}, ${clue.type}, ${money(clue.value)}`);
+      tile.innerHTML = answered.has(key)
+        ? `<span class="value">✓</span><span class="type">${clue.type}</span>`
+        : `<span class="value">${money(clue.value)}</span><span class="type">${clue.type}</span>`;
+      tile.addEventListener("click", () => openClue(catIndex, row));
+      board.appendChild(tile);
+    });
+  }
+}
+
+function startGame() {
+  scores = [0, 0];
+  turn = 0;
+  answered = new Set();
+  dailyDoubleKey = clueKey(Math.floor(Math.random() * 5), Math.floor(Math.random() * 5));
+  $("startScreen").hidden = true;
+  $("gameScreen").hidden = false;
+  buildBoard();
+  updateScores();
+  beep(523); beep(659, .12); beep(784, .24);
+}
+
+function showWager(title, note, amounts, defaultAmount) {
+  $("wagerTitle").textContent = title;
+  $("wagerNote").textContent = note;
+  currentWager = defaultAmount;
+  const row = $("wagerRow");
+  row.innerHTML = "";
+  amounts.forEach(amount => {
+    const btn = document.createElement("button");
+    btn.className = "wager-btn" + (amount === defaultAmount ? " selected" : "");
+    btn.textContent = money(amount);
+    btn.addEventListener("click", () => {
+      currentWager = amount;
+      row.querySelectorAll(".wager-btn").forEach(b => b.classList.toggle("selected", b === btn));
+      beep(740);
+    });
+    row.appendChild(btn);
+  });
+  $("wagerBox").hidden = false;
+  $("clueBox").hidden = true;
+}
+
+function prepareClue() {
+  $("storyText").textContent = current.story;
+  $("questionText").textContent = current.q;
+  $("feedback").textContent = "Say your answer out loud first!";
+  $("sayBtn").hidden = false;
+  $("backBtn").hidden = false;
+  $("continueBtn").hidden = true;
+  $("continueBtn").textContent = "Continue";
+  const choices = $("choices");
+  choices.innerHTML = "";
+  shuffle(current.choices).forEach(choice => {
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = choice;
+    btn.disabled = true;
+    btn.addEventListener("click", () => answerClue(choice, btn));
+    choices.appendChild(btn);
+  });
+}
+
+function openClue(catIndex, row) {
+  const cat = CATEGORIES[catIndex];
+  const clue = cat.questions[row];
+  current = { ...clue, title: cat.title, story: cat.story, key: clueKey(catIndex, row), isFinal: false };
+  currentWager = clue.value;
+  $("clueMeta").textContent = `${cat.title} • ${clue.type} • ${money(clue.value)}`;
+  prepareClue();
+  $("modal").hidden = false;
+  if (current.key === dailyDoubleKey) {
+    showWager("Daily Double!", "You found the Daily Double! Choose your wager.", [100,200,300,400,500], 100);
+    beep(880); beep(1175, .16);
+  } else {
+    $("wagerBox").hidden = true;
+    $("clueBox").hidden = false;
+  }
+}
+
+function startFinal() {
+  if (mode === "teams") turn = scores[0] >= scores[1] ? 0 : 1;
+  updateScores();
+  current = { ...FINAL, isFinal: true, key: "final" };
+  $("clueMeta").textContent = "Final Jeopardy • Inference";
+  prepareClue();
+  $("modal").hidden = false;
+  const note = mode === "teams"
+    ? `Team ${turn + 1} plays Final Jeopardy. Choose your wager.`
+    : "Choose your Final Jeopardy wager.";
+  showWager("Final Jeopardy!", note, [0,100,200,300,400,500,750,1000], 100);
+  beep(784); beep(988, .16); beep(1175, .32);
+}
+
+function answerClue(choice, clickedBtn) {
+  const buttons = [...document.querySelectorAll(".choice")];
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if (btn.textContent === current.answer) btn.classList.add("correct");
+  });
+  $("sayBtn").hidden = true;
+  $("backBtn").hidden = true;
+  if (choice === current.answer) {
+    scores[turn] += currentWager;
+    $("feedback").textContent = `🎉 Correct! +${money(currentWager)}`;
+    beep(659); beep(880, .13); beep(1175, .26);
+    confetti();
+  } else {
+    clickedBtn.classList.add("wrong");
+    $("feedback").textContent = `Good try! The correct answer is: ${current.answer}`;
+    beep(220, 0, .25);
+  }
+  if (!current.isFinal) answered.add(current.key);
+  updateScores();
+  buildBoard();
+  $("continueBtn").textContent = current.isFinal ? "See Final Scores" : "Continue";
+  $("continueBtn").hidden = false;
+}
+
+$("sayBtn").addEventListener("click", () => {
+  document.querySelectorAll(".choice").forEach(btn => btn.disabled = false);
+  $("sayBtn").hidden = true;
+  $("feedback").textContent = "Now tap your answer!";
+  beep(740);
+});
+
+$("showClueBtn").addEventListener("click", () => {
+  $("wagerBox").hidden = true;
+  $("clueBox").hidden = false;
+  beep(784);
+});
+
+$("backBtn").addEventListener("click", () => {
+  $("modal").hidden = true;
+  current = null;
+});
+
+$("continueBtn").addEventListener("click", () => {
+  const wasFinal = current && current.isFinal;
+  $("modal").hidden = true;
+  current = null;
+  if (wasFinal) {
+    $("gameScreen").hidden = true;
+    $("startScreen").hidden = false;
+    if (mode === "teams") {
+      const result = scores[0] === scores[1]
+        ? `It's a tie! Both teams scored ${money(scores[0])}.`
+        : `🏆 Team ${scores[0] > scores[1] ? 1 : 2} wins with ${money(Math.max(...scores))}!`;
+      alert(result);
+    } else {
+      alert(`🏆 Final score: ${money(scores[0])}!`);
+    }
+    return;
+  }
+  if (answered.size === 25) {
+    startFinal();
+    return;
+  }
+  if (mode === "teams") turn = 1 - turn;
+  updateScores();
+});
+
+$("startBtn").addEventListener("click", startGame);
+$("newGameBtn").addEventListener("click", () => {
+  $("modal").hidden = true;
+  $("gameScreen").hidden = true;
+  $("startScreen").hidden = false;
+});
+$("soundBtn").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("soundBtn").textContent = soundOn ? "🔊 Sound On" : "🔇 Sound Off";
+  if (soundOn) beep(740);
+});
+</script>
+</body>
+</html>
