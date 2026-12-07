@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#00b8a9" />
+<link rel="icon" href="data:," />
+<title>Qualitative Concepts Game</title>
+<style>
+  :root{
+    --bg:#dff6ff;
+    --bg-dot:#bfeaff;
+    --card:#ffffff;
+    --ink:#1e2a44;
+    --muted:#5b6b84;
+    --line:#dbe7f3;
+    --teal:#00a896;
+    --teal-dark:#007f72;
+    --coral:#ff6b6b;
+    --coral-dark:#e14e4e;
+    --sun:#ffc93c;
+    --sun-soft:#fff3b0;
+    --pink-soft:#ffe3ec;
+    --green-soft:#d9f7e3;
+    --blue-soft:#dbeafe;
+    --yellow-soft:#fff3b0;
+    --green:#1db954;
+    --green-bg:#d9f7e3;
+    --red-bg:#ffe1e1;
+    --shadow:0 10px 30px rgba(30,42,68,.14);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141f38;
+      --bg-dot:#1e3358;
+      --card:#22304f;
+      --ink:#ffffff;
+      --muted:#c2cee3;
+      --line:#35486e;
+      --sun-soft:#4a3f14;
+      --pink-soft:#4a2438;
+      --green-soft:#1d4030;
+      --blue-soft:#243a63;
+      --yellow-soft:#4a3f14;
+      --green-bg:#1d4030;
+      --red-bg:#4d2226;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: ui-rounded, "Comic Sans MS", "Chalkboard SE", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 2.2px, transparent 2.3px);
+    background-size: 26px 26px;
+    color: var(--ink);
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 36px}
+  .hidden{display:none !important}
+
+  /* ---------- Start screen ---------- */
+  .hero{
+    background: var(--card);
+    border:3px solid var(--line);
+    border-radius:28px;
+    box-shadow: var(--shadow);
+    padding:28px 22px 24px;
+    text-align:center;
+  }
+  .hero-emoji{font-size:64px;line-height:1;letter-spacing:6px}
+  h1{font-size:clamp(30px,6.5vw,44px);line-height:1.05;margin:12px 0 8px;font-weight:900;letter-spacing:-.02em}
+  .subtitle{font-size:clamp(16px,3.8vw,19px);color:var(--muted);line-height:1.45;margin:0 auto;max-width:520px;font-weight:600}
+  .subtitle strong{color:var(--ink)}
+  .goal-pill{
+    display:inline-block;margin-top:14px;background:var(--sun-soft);color:var(--ink);
+    border:2px solid var(--sun);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;
+  }
+  .concepts{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 4px;text-align:left;
+  }
+  @media (max-width:520px){.concepts{grid-template-columns:1fr}}
+  .concept{
+    border-radius:16px;padding:12px 14px;border:2px solid var(--line);background:var(--card);
+  }
+  .concept b{display:block;font-size:16px;margin-bottom:3px}
+  .concept span{font-size:14px;color:var(--muted);font-weight:600;line-height:1.35;display:block}
+  .concept.taste{background:var(--pink-soft)} .concept.touch{background:var(--green-soft)}
+  .concept.size{background:var(--blue-soft)} .concept.temp{background:var(--yellow-soft)}
+  .concept.wet{background:var(--blue-soft)} .concept.same{background:var(--pink-soft)}
+  .howto{
+    text-align:left;background:var(--card);border:2px dashed var(--line);border-radius:16px;
+    padding:14px 16px;margin:16px 0 20px;
+  }
+  .howto h2{font-size:16px;margin:0 0 8px}
+  .howto ol{margin:0;padding-left:22px;color:var(--muted);font-weight:600;line-height:1.55;font-size:15px}
+  .howto ol b{color:var(--ink)}
+  .big-btn{
+    appearance:none;border:none;cursor:pointer;width:100%;
+    min-height:64px;border-radius:18px;font-family:inherit;font-weight:900;
+    font-size:22px;padding:14px 18px;transition:transform .08s ease, filter .15s ease;
+  }
+  .big-btn:active{transform:scale(.98)}
+  .btn-start{background:var(--teal);color:#fff;box-shadow:0 6px 0 var(--teal-dark)}
+  .btn-start:active{box-shadow:0 2px 0 var(--teal-dark)}
+  .tip{margin:16px 4px 0;font-size:13.5px;color:var(--muted);font-weight:600;line-height:1.45;text-align:center}
+
+  /* ---------- Game screen ---------- */
+  .topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .pill{
+    background:var(--card);border:2px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-weight:900;font-size:15px;white-space:nowrap;box-shadow:0 3px 10px rgba(30,42,68,.08);
+  }
+  .pill.score{color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){.pill.score{color:#5eead4}}
+  .progress-track{height:16px;background:var(--card);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .progress-fill{height:100%;width:0%;background:var(--teal);border-radius:999px;transition:width .35s ease}
+  .game-card{
+    background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    padding:22px 18px 20px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cat-badge{
+    display:inline-block;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--sun-soft);border:2px solid var(--sun);border-radius:999px;padding:6px 12px;
+  }
+  .emoji-stage{
+    margin:16px auto 6px;width:172px;height:172px;border-radius:50%;
+    background:var(--sun-soft);border:3px solid var(--sun);
+    display:flex;align-items:center;justify-content:center;
+    font-size:84px;line-height:1;padding:10px;text-align:center;
+  }
+  .emoji-stage.pair{font-size:62px;letter-spacing:4px;width:196px;border-radius:32px}
+  .question{font-size:clamp(24px,5.6vw,32px);font-weight:900;line-height:1.2;margin:10px 6px 4px}
+  .hear-btn{
+    appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;min-height:44px;padding:8px 16px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px;
+  }
+  .gate{
+    margin:18px 0 6px;border-radius:18px;padding:16px 14px;border:3px dashed var(--coral);background:var(--pink-soft);
+  }
+  .gate p{margin:0 0 12px;font-size:18px;font-weight:900;line-height:1.3}
+  .gate p small{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-top:4px}
+  .btn-said{background:var(--coral);color:#fff;box-shadow:0 5px 0 var(--coral-dark);font-size:21px;min-height:60px}
+  .btn-said:active{box-shadow:0 2px 0 var(--coral-dark)}
+  .gate.done{border-color:var(--green);background:var(--green-bg);border-style:solid}
+  .gate.done p{margin:0;font-size:19px}
+  .choices{display:grid;gap:12px;margin-top:16px}
+  .choices.two{grid-template-columns:1fr 1fr}
+  .choices.three{grid-template-columns:1fr}
+  @media (min-width:560px){.choices.three{grid-template-columns:1fr 1fr 1fr}}
+  @media (max-width:420px){.choices.two{grid-template-columns:1fr}}
+  .choice-btn{
+    appearance:none;cursor:pointer;font-family:inherit;font-weight:900;
+    font-size:clamp(21px,5vw,26px);min-height:74px;border-radius:18px;padding:14px 10px;
+    border:3px solid var(--line);background:var(--card);color:var(--ink);
+    transition:transform .08s ease, opacity .2s ease, background .2s ease, border-color .2s ease;
+    position:relative;
+  }
+  .choice-btn.c0{background:var(--pink-soft)} .choice-btn.c1{background:var(--green-soft)} .choice-btn.c2{background:var(--blue-soft)}
+  .choice-btn:active{transform:scale(.98)}
+  .choice-btn.locked{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+  .choice-btn.correct{border-color:var(--green);background:var(--green-bg);opacity:1}
+  .choice-btn.wrong{border-color:var(--coral);background:var(--red-bg);opacity:1;animation:shake .35s ease}
+  .choice-btn.dim{opacity:.45}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .lock-hint{font-size:14px;font-weight:800;color:var(--muted);margin-top:10px}
+  .feedback{
+    margin-top:16px;border-radius:18px;padding:16px;font-size:20px;font-weight:900;line-height:1.35;display:none;
+  }
+  .feedback.show{display:block}
+  .feedback.good{background:var(--green-bg);border:2px solid var(--green)}
+  .feedback.try{background:var(--yellow-soft);border:2px solid var(--sun)}
+  .feedback small{display:block;font-size:15px;font-weight:700;color:var(--muted);margin-top:4px}
+  .btn-next{background:var(--teal);color:#fff;box-shadow:0 5px 0 var(--teal-dark);margin-top:16px;display:none}
+  .btn-next.show{display:block}
+  .btn-next:active{box-shadow:0 2px 0 var(--teal-dark)}
+  .confetti{position:absolute;font-size:26px;pointer-events:none;animation:pop 0.9s ease forwards;z-index:5}
+  @keyframes pop{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-90px) scale(1.2) rotate(20deg);opacity:0}}
+  @media (prefers-reduced-motion: reduce){
+    .choice-btn.wrong{animation:none} .confetti{animation:none;display:none}
+    .big-btn,.choice-btn,.progress-fill{transition:none}
+  }
+
+  /* ---------- Results ---------- */
+  .results-card{
+    background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    padding:28px 22px 24px;text-align:center;
+  }
+  .trophy{font-size:76px;line-height:1}
+  .stars{font-size:36px;letter-spacing:4px;margin:8px 0 2px;min-height:44px}
+  .final-score{font-size:clamp(34px,8vw,48px);font-weight:900;margin:6px 0 2px}
+  .final-pct{font-size:19px;font-weight:800;color:var(--muted);margin:0}
+  .final-msg{font-size:19px;font-weight:800;line-height:1.4;margin:14px auto 4px;max-width:480px}
+  .breakdown{text-align:left;margin:20px 0}
+  .breakdown h2{font-size:16px;margin:0 0 10px;text-align:center}
+  .bd-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .bd-row .bd-name{flex:0 0 138px;font-weight:800;font-size:14.5px}
+  .bd-track{flex:1;height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bd-fill{height:100%;background:var(--teal);border-radius:999px}
+  .bd-num{flex:0 0 44px;text-align:right;font-weight:900;font-size:14.5px}
+  @media (max-width:480px){.bd-row .bd-name{flex-basis:112px;font-size:13.5px}}
+  .btn-again{background:var(--coral);color:#fff;box-shadow:0 6px 0 var(--coral-dark)}
+  .btn-again:active{box-shadow:0 2px 0 var(--coral-dark)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="screen-start">
+    <div class="hero">
+      <div class="hero-emoji" aria-hidden="true">🍋 🧸 🐘</div>
+      <h1>Qualitative Concepts Game</h1>
+      <p class="subtitle">For <strong>Isabella Roman</strong> — practice describing words: taste, touch, size, temperature, wet &amp; dry, and same vs. different.</p>
+      <div><span class="goal-pill">🎯 Goal: 90% accuracy &nbsp;•&nbsp; 20 rounds</span></div>
+
+      <div class="concepts" aria-label="Concepts in this game">
+        <div class="concept taste"><b>👅 Taste</b><span>sour • sweet • salty • bitter • spicy</span></div>
+        <div class="concept touch"><b>✋ Touch</b><span>soft • hard • sticky • smooth • rough</span></div>
+        <div class="concept size"><b>📏 Big &amp; Small</b><span>big • small</span></div>
+        <div class="concept temp"><b>🌡️ Hot &amp; Cold</b><span>hot • cold</span></div>
+        <div class="concept wet"><b>💧 Wet &amp; Dry</b><span>wet • dry</span></div>
+        <div class="concept same"><b>🔍 Same &amp; Different</b><span>same • different</span></div>
+      </div>
+
+      <div class="howto">
+        <h2>How to play</h2>
+        <ol>
+          <li>Look at the big picture and read the question.</li>
+          <li><b>Say your answer out loud</b> first — then tap <b>“I said it!”</b></li>
+          <li>Tap the answer that matches. Earn a ⭐ for every correct answer!</li>
+        </ol>
+      </div>
+
+      <button class="big-btn btn-start" id="btn-start" type="button">▶ &nbsp;Start Game</button>
+      <p class="tip">Tip for iPad: tap Share → <b>Add to Home Screen</b> to play full-screen like an app. Questions are shuffled every game.</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="hidden" aria-live="polite">
+    <div class="topbar">
+      <span class="pill" id="round-pill">Round 1 of 20</span>
+      <span class="pill score" id="score-pill">⭐ 0</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Game progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="game-card" id="game-card">
+      <span class="cat-badge" id="cat-badge">Taste</span>
+      <div class="emoji-stage" id="emoji-stage" aria-hidden="true">🍋</div>
+      <div class="question" id="question-text">Is the lemon sour or sweet?</div>
+      <button class="hear-btn" id="btn-hear" type="button">🔊 Hear the question</button>
+
+      <div class="gate" id="gate">
+        <p>🗣️ Say your answer out loud first!<small>Use your voice — say it, then tap the button.</small></p>
+        <button class="big-btn btn-said" id="btn-said" type="button">I said it! ✅</button>
+      </div>
+
+      <div class="choices" id="choices"></div>
+      <div class="lock-hint" id="lock-hint">🔒 Answers unlock after you say it out loud</div>
+
+      <div class="feedback" id="feedback" role="status"></div>
+      <button class="big-btn btn-next" id="btn-next" type="button">Next ▶</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-results" class="hidden">
+    <div class="results-card">
+      <div class="trophy" id="trophy" aria-hidden="true">🏆</div>
+      <div class="stars" id="final-stars" aria-hidden="true">⭐⭐⭐</div>
+      <div class="final-score" id="final-score">18 / 20</div>
+      <p class="final-pct" id="final-pct">90% correct</p>
+      <p class="final-msg" id="final-msg">Great job!</p>
+
+      <div class="breakdown">
+        <h2>How you did by concept</h2>
+        <div id="breakdown-rows"></div>
+      </div>
+
+      <button class="big-btn btn-again" id="btn-again" type="button">🔁 &nbsp;Play Again</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Question bank ---------------- */
+  var BANK = [
+    /* Taste */
+    {cat:"Taste", emoji:"🍋", q:"Is the lemon sour or sweet?", choices:["Sour","Sweet"], answer:"Sour"},
+    {cat:"Taste", emoji:"🍭", q:"Is the lollipop sweet or salty?", choices:["Sweet","Salty","Sour"], answer:"Sweet"},
+    {cat:"Taste", emoji:"🍟", q:"Are the fries salty or sweet?", choices:["Salty","Sweet"], answer:"Salty"},
+    {cat:"Taste", emoji:"☕", q:"Is coffee bitter or sweet?", choices:["Bitter","Sweet"], answer:"Bitter"},
+    {cat:"Taste", emoji:"🌶️", q:"Is the chili pepper spicy or sweet?", choices:["Spicy","Sweet","Salty"], answer:"Spicy"},
+    {cat:"Taste", emoji:"🍯", q:"Is honey sweet or sour?", choices:["Sweet","Sour"], answer:"Sweet"},
+    {cat:"Taste", emoji:"🧂", q:"Is salt sour or salty?", choices:["Salty","Sour"], answer:"Salty"},
+    {cat:"Taste", emoji:"🍦", q:"Is ice cream sweet or spicy?", choices:["Sweet","Spicy"], answer:"Sweet"},
+    {cat:"Taste", emoji:"🍬", q:"Is candy sweet or bitter?", choices:["Sweet","Bitter"], answer:"Sweet"},
+
+    /* Touch */
+    {cat:"Touch", emoji:"🧸", q:"Is the teddy bear soft or hard?", choices:["Soft","Hard"], answer:"Soft"},
+    {cat:"Touch", emoji:"🪨", q:"Is the rock soft or hard?", choices:["Hard","Soft"], answer:"Hard"},
+    {cat:"Touch", emoji:"🍯", q:"Is honey sticky or smooth?", choices:["Sticky","Smooth"], answer:"Sticky"},
+    {cat:"Touch", emoji:"🧊", q:"Is the ice smooth or rough?", choices:["Smooth","Rough"], answer:"Smooth"},
+    {cat:"Touch", emoji:"🪵", q:"Is tree bark rough or smooth?", choices:["Rough","Smooth"], answer:"Rough"},
+    {cat:"Touch", emoji:"🧱", q:"Is the brick hard or soft?", choices:["Hard","Soft"], answer:"Hard"},
+    {cat:"Touch", emoji:"☁️", q:"Is the cloud soft or hard?", choices:["Soft","Hard"], answer:"Soft"},
+
+    /* Big & Small */
+    {cat:"Big & Small", emoji:"🐘", q:"Is the elephant big or small?", choices:["Big","Small"], answer:"Big"},
+    {cat:"Big & Small", emoji:"🐜", q:"Is the ant big or small?", choices:["Small","Big"], answer:"Small"},
+    {cat:"Big & Small", emoji:"🏠", q:"Is the house big or small?", choices:["Big","Small"], answer:"Big"},
+    {cat:"Big & Small", emoji:"🐭", q:"Is the mouse big or small?", choices:["Small","Big"], answer:"Small"},
+    {cat:"Big & Small", emoji:"🦒", q:"Is the giraffe big or small?", choices:["Big","Small"], answer:"Big"},
+
+    /* Hot & Cold */
+    {cat:"Hot & Cold", emoji:"🔥", q:"Is fire hot or cold?", choices:["Hot","Cold"], answer:"Hot"},
+    {cat:"Hot & Cold", emoji:"🧊", q:"Is ice hot or cold?", choices:["Cold","Hot"], answer:"Cold"},
+    {cat:"Hot & Cold", emoji:"🍦", q:"Is ice cream hot or cold?", choices:["Cold","Hot"], answer:"Cold"},
+    {cat:"Hot & Cold", emoji:"🍲", q:"Is the hot soup hot or cold?", choices:["Hot","Cold"], answer:"Hot"},
+    {cat:"Hot & Cold", emoji:"☀️", q:"Is the sun hot or cold?", choices:["Hot","Cold"], answer:"Hot"},
+
+    /* Wet & Dry */
+    {cat:"Wet & Dry", emoji:"🌊", q:"Is the ocean wet or dry?", choices:["Wet","Dry"], answer:"Wet"},
+    {cat:"Wet & Dry", emoji:"🏜️", q:"Is the desert wet or dry?", choices:["Dry","Wet"], answer:"Dry"},
+    {cat:"Wet & Dry", emoji:"🐠", q:"Is the fish in the water wet or dry?", choices:["Wet","Dry"], answer:"Wet"},
+    {cat:"Wet & Dry", emoji:"🚿", q:"Is the shower wet or dry?", choices:["Wet","Dry"], answer:"Wet"},
+    {cat:"Wet & Dry", emoji:"🌵", q:"Is the cactus in the desert wet or dry?", choices:["Dry","Wet"], answer:"Dry"},
+
+    /* Same & Different */
+    {cat:"Same & Different", emoji:"🍎 🍎", pair:true, q:"Are the two apples the same or different?", choices:["Same","Different"], answer:"Same"},
+    {cat:"Same & Different", emoji:"🍎 🍌", pair:true, q:"Are the apple and banana the same or different?", choices:["Different","Same"], answer:"Different"},
+    {cat:"Same & Different", emoji:"⭐ ⭐", pair:true, q:"Are the two stars the same or different?", choices:["Same","Different"], answer:"Same"},
+    {cat:"Same & Different", emoji:"🐶 🐱", pair:true, q:"Are the dog and cat the same or different?", choices:["Different","Same"], answer:"Different"},
+    {cat:"Same & Different", emoji:"🔵 🔴", pair:true, q:"Are the two circles the same or different?", choices:["Different","Same"], answer:"Different"},
+    {cat:"Same & Different", emoji:"🍓 🍓", pair:true, q:"Are the two strawberries the same or different?", choices:["Same","Different"], answer:"Same"}
+  ];
+
+  var TOTAL = 20;
+  var MINS = {"Taste":4, "Touch":4, "Big & Small":2, "Hot & Cold":2, "Wet & Dry":2, "Same & Different":3};
+  var CAT_ORDER = ["Taste","Touch","Big & Small","Hot & Cold","Wet & Dry","Same & Different"];
+  var PRAISE = ["Great job! 🌟","You got it! 🎉","Super work! ⭐","Way to go! 👏","Amazing! 🌈","Yes — that's right! 🎊","Wonderful! 💖"];
+
+  /* ---------------- Helpers ---------------- */
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function buildRounds(){
+    var byCat = {};
+    BANK.forEach(function(item){
+      if(!byCat[item.cat]) byCat[item.cat]=[];
+      byCat[item.cat].push(item);
+    });
+    var picked=[], rest=[];
+    CAT_ORDER.forEach(function(cat){
+      var group = shuffle(byCat[cat]||[]);
+      var need = MINS[cat]||0;
+      picked = picked.concat(group.slice(0,need));
+      rest = rest.concat(group.slice(need));
+    });
+    rest = shuffle(rest);
+    while(picked.length < TOTAL && rest.length){ picked.push(rest.pop()); }
+    return shuffle(picked).slice(0,TOTAL);
+  }
+
+  /* ---------------- Sound (tiny WebAudio chime) ---------------- */
+  var audioCtx = null;
+  function beep(freq, delay, dur){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended") audioCtx.resume();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      var t = audioCtx.currentTime + (delay||0);
+      o.type="sine"; o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.18,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.18));
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t+(dur||0.18)+0.05);
+    }catch(e){/* sound is optional */}
+  }
+  function soundGood(){ beep(660,0,0.16); beep(880,0.13,0.22); }
+  function soundTry(){ beep(330,0,0.2); }
+
+  /* ---------------- State & elements ---------------- */
+  var rounds=[], idx=0, score=0, saidIt=false, answered=false, stats={};
+
+  var el = {
+    start: document.getElementById("screen-start"),
+    game: document.getElementById("screen-game"),
+    results: document.getElementById("screen-results"),
+    roundPill: document.getElementById("round-pill"),
+    scorePill: document.getElementById("score-pill"),
+    progressBar: document.getElementById("progress-bar"),
+    progressFill: document.getElementById("progress-fill"),
+    card: document.getElementById("game-card"),
+    catBadge: document.getElementById("cat-badge"),
+    emojiStage: document.getElementById("emoji-stage"),
+    question: document.getElementById("question-text"),
+    hear: document.getElementById("btn-hear"),
+    gate: document.getElementById("gate"),
+    saidBtn: document.getElementById("btn-said"),
+    choices: document.getElementById("choices"),
+    lockHint: document.getElementById("lock-hint"),
+    feedback: document.getElementById("feedback"),
+    nextBtn: document.getElementById("btn-next")
+  };
+
+  if(!("speechSynthesis" in window)){ el.hear.style.display="none"; }
+
+  function show(screen){
+    el.start.classList.toggle("hidden", screen!=="start");
+    el.game.classList.toggle("hidden", screen!=="game");
+    el.results.classList.toggle("hidden", screen!=="results");
+    window.scrollTo(0,0);
+  }
+
+  function startGame(){
+    rounds = buildRounds();
+    idx = 0; score = 0;
+    stats = {};
+    CAT_ORDER.forEach(function(c){ stats[c]={correct:0,total:0}; });
+    show("game");
+    renderRound();
+  }
+
+  function renderRound(){
+    var item = rounds[idx];
+    saidIt = false; answered = false;
+    var oldConfetti = el.card.querySelectorAll(".confetti");
+    for(var ci=0;ci<oldConfetti.length;ci++){ oldConfetti[ci].parentNode.removeChild(oldConfetti[ci]); }
+
+    el.roundPill.textContent = "Round " + (idx+1) + " of " + TOTAL;
+    el.scorePill.textContent = "⭐ " + score;
+    el.progressFill.style.width = (idx/TOTAL*100) + "%";
+    el.progressBar.setAttribute("aria-valuenow", idx);
+
+    el.catBadge.textContent = item.cat;
+    el.emojiStage.textContent = item.emoji;
+    el.emojiStage.classList.toggle("pair", !!item.pair);
+    el.question.textContent = item.q;
+
+    /* Gate reset */
+    el.gate.classList.remove("done");
+    el.gate.innerHTML = "";
+    var p = document.createElement("p");
+    p.innerHTML = "🗣️ Say your answer out loud first!<small>Use your voice — say it, then tap the button.</small>";
+    var b = document.createElement("button");
+    b.className = "big-btn btn-said"; b.type="button"; b.textContent = "I said it! ✅";
+    b.addEventListener("click", onSaid);
+    el.gate.appendChild(p); el.gate.appendChild(b);
+    el.saidBtn = b;
+
+    /* Choices (locked until gate) */
+    el.choices.innerHTML = "";
+    el.choices.className = "choices " + (item.choices.length===3 ? "three" : "two");
+    var shuffledChoices = shuffle(item.choices);
+    shuffledChoices.forEach(function(choice, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn locked c" + (i%3);
+      btn.textContent = choice;
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled","true");
+      btn.addEventListener("click", function(){ onChoice(btn, choice); });
+      el.choices.appendChild(btn);
+    });
+    el.lockHint.style.display = "block";
+
+    el.feedback.className = "feedback";
+    el.feedback.innerHTML = "";
+    el.nextBtn.classList.remove("show");
+  }
+
+  function onSaid(){
+    if(saidIt || answered) return;
+    saidIt = true;
+    el.gate.classList.add("done");
+    el.gate.innerHTML = "<p>🎉 Great talking! Now tap your answer 👇</p>";
+    var btns = el.choices.querySelectorAll(".choice-btn");
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.remove("locked");
+      btns[i].disabled = false;
+      btns[i].removeAttribute("aria-disabled");
+    }
+    el.lockHint.style.display = "none";
+  }
+
+  function burst(){
+    var emojis = ["⭐","🎉","🌟","🎊","💖"];
+    for(var i=0;i<6;i++){
+      var s = document.createElement("span");
+      s.className = "confetti";
+      s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left = (12 + Math.random()*76) + "%";
+      s.style.top = "38%";
+      s.style.animationDelay = (i*0.07) + "s";
+      el.card.appendChild(s);
+      (function(node){ setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 1400); })(s);
+    }
+  }
+
+  function onChoice(btn, choice){
+    if(!saidIt || answered) return;
+    answered = true;
+    var item = rounds[idx];
+    var correct = (choice === item.answer);
+    stats[item.cat].total++;
+    if(correct){ score++; stats[item.cat].correct++; }
+
+    var btns = el.choices.querySelectorAll(".choice-btn");
+    for(var i=0;i<btns.length;i++){
+      btns[i].disabled = true;
+      if(btns[i].textContent === item.answer) btns[i].classList.add("correct");
+      else if(btns[i]===btn) btns[i].classList.add("wrong");
+      else btns[i].classList.add("dim");
+    }
+
+    el.scorePill.textContent = "⭐ " + score;
+    el.feedback.className = "feedback show " + (correct ? "good" : "try");
+    if(correct){
+      el.feedback.innerHTML = PRAISE[Math.floor(Math.random()*PRAISE.length)] + "<small>The answer is <b>" + item.answer + "</b>.</small>";
+      soundGood(); burst();
+    }else{
+      el.feedback.innerHTML = "Good try! 💪<small>The answer is <b>" + item.answer + "</b>. Say it with me: “" + item.answer + "!”</small>";
+      soundTry();
+    }
+
+    el.nextBtn.textContent = (idx === TOTAL-1) ? "See My Results 🏆" : "Next ▶";
+    el.nextBtn.classList.add("show");
+    el.nextBtn.focus({preventScroll:true});
+  }
+
+  function nextRound(){
+    idx++;
+    if(idx >= TOTAL){ showResults(); }
+    else{ renderRound(); }
+  }
+
+  function showResults(){
+    el.progressFill.style.width = "100%";
+    var pct = Math.round(score/TOTAL*100);
+    document.getElementById("final-score").textContent = score + " / " + TOTAL;
+    document.getElementById("final-pct").textContent = pct + "% correct";
+    var starsEl = document.getElementById("final-stars");
+    var trophyEl = document.getElementById("trophy");
+    var msgEl = document.getElementById("final-msg");
+    if(pct >= 90){
+      starsEl.textContent = "⭐⭐⭐"; trophyEl.textContent = "🏆";
+      msgEl.textContent = "Wow, Isabella! You hit your goal — 90%! You are a qualitative concepts superstar! 🌟";
+    }else if(pct >= 70){
+      starsEl.textContent = "⭐⭐☆"; trophyEl.textContent = "🎉";
+      msgEl.textContent = "Great work, Isabella! You're so close to your 90% goal — play again and practice a little more!";
+    }else if(pct >= 50){
+      starsEl.textContent = "⭐☆☆"; trophyEl.textContent = "🌈";
+      msgEl.textContent = "Good effort, Isabella! These words take practice. Let's play again and grow those stars!";
+    }else{
+      starsEl.textContent = "☆☆☆"; trophyEl.textContent = "💪";
+      msgEl.textContent = "You tried your best, Isabella! Every round is practice. Let's play again together!";
+    }
+
+    var rows = document.getElementById("breakdown-rows");
+    rows.innerHTML = "";
+    CAT_ORDER.forEach(function(cat){
+      var s = stats[cat];
+      if(!s || s.total===0) return;
+      var row = document.createElement("div"); row.className="bd-row";
+      var pctW = Math.round(s.correct/s.total*100);
+      row.innerHTML = "<span class='bd-name'></span><span class='bd-track'><span class='bd-fill' style='display:block;width:"+pctW+"%'></span></span><span class='bd-num'>"+s.correct+"/"+s.total+"</span>";
+      row.querySelector(".bd-name").textContent = cat;
+      rows.appendChild(row);
+    });
+
+    show("results");
+    if(pct>=70) soundGood();
+  }
+
+  /* ---------------- Wiring ---------------- */
+  document.getElementById("btn-start").addEventListener("click", startGame);
+  document.getElementById("btn-again").addEventListener("click", startGame);
+  el.nextBtn.addEventListener("click", nextRound);
+  el.hear.addEventListener("click", function(){
+    try{
+      var item = rounds[idx]; if(!item) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(item.q);
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }catch(e){/* optional */}
+  });
+})();
+</script>
+</body>
+</html>
