@@ -11,21 +11,10 @@
 <title>Complex Sentences Game</title>
 <style>
   :root{
-    --bg:#fff7e6;
-    --ink:#25315b;
-    --muted:#5b6690;
-    --card:#ffffff;
-    --purple:#7c5cff;
-    --purple-dark:#5f3fe0;
-    --teal:#00b8a9;
-    --teal-dark:#009688;
-    --sun:#ffb703;
-    --coral:#ff6b6b;
-    --pink:#ff8fab;
-    --sky:#4cc9f0;
-    --green:#2ec4b6;
-    --radius:28px;
-    --shadow:0 10px 30px rgba(37,49,91,.14);
+    --bg:#fff7e6; --ink:#25315b; --muted:#5b6690; --card:#ffffff;
+    --purple:#7c5cff; --purple-dark:#5f3fe0; --teal:#00b8a9; --teal-dark:#009688;
+    --sun:#ffb703; --coral:#ff6b6b; --sky:#4cc9f0; --green:#2ec4b6;
+    --radius:28px; --shadow:0 10px 30px rgba(37,49,91,.14);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -36,41 +25,30 @@
       radial-gradient(700px 380px at 100% 0, #ffc8dd 0, transparent 55%),
       radial-gradient(800px 500px at 50% 110%, #a2d2ff 0, transparent 60%),
       var(--bg);
-    color:var(--ink);
-    min-height:100dvh;
-    padding:16px 14px 36px;
+    color:var(--ink); min-height:100dvh; padding:16px 14px 36px;
   }
   button{font-family:inherit;cursor:pointer;min-height:52px}
   .wrap{max-width:860px;margin:0 auto}
-  /* Header */
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 14px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;letter-spacing:.01em}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
   .brand-badge{width:46px;height:46px;border-radius:14px;background:var(--purple);display:grid;place-items:center;font-size:1.5rem;box-shadow:var(--shadow);flex:0 0 auto}
   .stars-pill{background:#fff;border:3px solid #ffe29a;border-radius:999px;padding:8px 14px;font-weight:900;font-size:1.05rem;box-shadow:var(--shadow);white-space:nowrap}
-  /* Cards */
   .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px;border:3px solid #fff}
-  /* Start */
   .hero{text-align:center;padding:30px 22px 26px}
   .hero-emoji{font-size:4.2rem;line-height:1}
   h1{font-size:2.15rem;line-height:1.05;margin:12px 0 8px;font-weight:900}
   h1 .hl{color:var(--purple)}
   .sub{font-size:1.12rem;line-height:1.45;color:var(--muted);max-width:560px;margin:0 auto}
-  .word-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
-  .chip{border-radius:999px;padding:8px 14px;font-weight:900;font-size:.98rem;color:#fff}
   .how{background:#f3f0ff;border:2px dashed #c9bcff;border-radius:20px;padding:14px 16px;margin:18px auto 0;max-width:560px;text-align:left}
   .how p{margin:6px 0;font-size:1.02rem;line-height:1.45}
   .big-btn{border:none;border-radius:999px;background:var(--purple);color:#fff;font-weight:900;font-size:1.3rem;padding:16px 34px;box-shadow:0 8px 0 var(--purple-dark), var(--shadow);width:100%;max-width:420px}
   .big-btn:active{transform:translateY(4px);box-shadow:0 4px 0 var(--purple-dark)}
   .start-wrap{text-align:center;margin-top:20px}
-  /* Progress */
   .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
   .round-label{font-weight:900;font-size:1rem;white-space:nowrap;background:#fff;border-radius:999px;padding:8px 14px;box-shadow:var(--shadow)}
   .bar{flex:1;height:16px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px #eee, var(--shadow)}
   .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--sky));border-radius:999px;transition:width .4s ease}
-  /* Sentence */
-  .conj-label{display:inline-block;background:var(--sun);color:#5b3a00;font-weight:900;border-radius:999px;padding:6px 14px;font-size:.95rem;margin-bottom:12px}
-  .sentence{font-size:1.75rem;line-height:1.3;font-weight:900;text-align:center;margin:4px 0 6px}
-  .sentence .conj{color:var(--purple);text-decoration:underline;text-decoration-color:#ffd166;text-decoration-thickness:5px;text-underline-offset:4px}
+  .sentence{font-size:1.7rem;line-height:1.3;font-weight:900;text-align:center;margin:6px 0 6px}
   .listen-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
   .listen-btn{border:3px solid var(--sky);background:#eaf8ff;color:#0b5f7a;border-radius:999px;font-weight:900;font-size:1.05rem;padding:10px 20px;min-height:54px}
   .say-box{margin-top:18px;background:#fff8e1;border:3px solid #ffe29a;border-radius:22px;padding:16px;text-align:center}
@@ -78,26 +56,27 @@
   .said-btn{border:none;background:var(--teal);color:#fff;border-radius:999px;font-weight:900;font-size:1.25rem;padding:14px 30px;box-shadow:0 6px 0 var(--teal-dark);width:100%;max-width:380px;min-height:60px}
   .said-btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--teal-dark)}
   .said-btn.done{background:var(--green);box-shadow:none}
-  /* Question */
-  .question{font-size:1.45rem;font-weight:900;line-height:1.3;text-align:center;margin:22px 0 14px}
-  .choices{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-  @media(min-width:700px){.choices{grid-template-columns:repeat(4,1fr)}}
-  .choice{border:4px solid #e6e2ff;background:#fbfaff;border-radius:24px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--ink);min-height:170px;width:100%}
-  .choice .pic{font-size:3.4rem;line-height:1.2;display:block;text-align:center;letter-spacing:2px;word-break:break-all}
-  .choice .cap{font-size:.92rem;font-weight:800;line-height:1.25;color:var(--muted)}
+  .question{font-size:1.3rem;font-weight:900;line-height:1.3;text-align:center;margin:22px 0 14px;color:var(--muted)}
+  /* A B C D picture cards — like the TheraPlatform cards in the screenshot */
+  .choices{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  .choice{position:relative;border:2px solid #20242e;background:#fff;border-radius:6px;padding:0;display:flex;flex-direction:column;text-align:center;color:var(--ink);width:100%;overflow:hidden;min-height:0}
+  .choice .letter{position:absolute;top:6px;left:10px;font-size:1.35rem;font-weight:900;color:#111;z-index:2;line-height:1}
+  .choice .scene{width:100%;display:block;background:#fff}
+  .choice .scene svg{width:100%;height:auto;display:block}
+  .choice .cap{font-size:.95rem;font-weight:800;line-height:1.25;color:var(--ink);padding:9px 6px 10px;border-top:1.5px solid #e3e3e3;background:#fff;width:100%}
   .choice:not(:disabled):active{transform:scale(.99)}
-  .choice:disabled{opacity:.45;cursor:not-allowed}
-  .choice.correct{border-color:var(--green);background:#e6fffb;opacity:1}
-  .choice.wrong{border-color:var(--coral);background:#fff0f0;opacity:1}
+  .choice:disabled{opacity:.55;cursor:not-allowed}
+  .choice.correct{border:4px solid var(--green);opacity:1}
+  .choice.correct .cap{background:#e6fffb}
+  .choice.wrong{border:4px solid var(--coral);opacity:1}
+  .choice.wrong .cap{background:#fff0f0}
   .locked-note{text-align:center;color:var(--muted);font-weight:800;margin-top:10px;font-size:1rem}
-  /* Feedback */
   .feedback{display:none;margin-top:16px;border-radius:22px;padding:16px;text-align:center;font-weight:900;font-size:1.25rem;line-height:1.35}
   .feedback.show{display:block}
   .feedback.good{background:#e6fffb;border:3px solid var(--green);color:#0b5e57}
   .feedback.try{background:#fff4e5;border:3px solid var(--sun);color:#7a4d00;font-size:1.1rem}
   .next-btn{display:none;margin-top:14px;border:none;background:var(--purple);color:#fff;border-radius:999px;font-weight:900;font-size:1.2rem;padding:14px 28px;width:100%;min-height:58px;box-shadow:0 6px 0 var(--purple-dark)}
   .next-btn.show{display:block}
-  /* Results */
   .results{text-align:center;padding:30px 22px}
   .big-stars{font-size:2.6rem;letter-spacing:.08em;line-height:1.2}
   .score-big{font-size:3.2rem;font-weight:900;line-height:1;margin:10px 0 2px}
@@ -114,14 +93,14 @@
   .confetti span{position:absolute;top:-20px;font-size:1.4rem;animation:fall 1.6s ease-in forwards}
   @keyframes fall{to{transform:translateY(105vh) rotate(320deg);opacity:.9}}
   @media(max-width:480px){
-    .sentence{font-size:1.45rem}
-    .question{font-size:1.25rem}
-    .choices{gap:8px}
-    .choice{min-height:138px;padding:12px 4px 10px;border-radius:18px}
-    .choice .pic{font-size:2.5rem;letter-spacing:1px}
-    .choice .cap{font-size:.82rem}
+    .sentence{font-size:1.35rem}
+    .question{font-size:1.1rem}
+    .choices{gap:9px}
+    .choice .cap{font-size:.8rem;padding:7px 4px 8px}
+    .choice .letter{font-size:1.1rem;top:4px;left:7px}
     h1{font-size:1.8rem}
     .score-big{font-size:2.6rem}
+    .card{padding:16px 12px}
   }
   @media(prefers-reduced-motion:reduce){
     .confetti span{animation:none;display:none}
@@ -136,25 +115,15 @@
     <div class="stars-pill" id="starsPill" aria-label="Stars earned">⭐ 0</div>
   </div>
 
-  <!-- START -->
   <section id="startScreen">
     <div class="card hero">
       <div class="hero-emoji" aria-hidden="true">🧩💬⭐</div>
       <h1>Listen, Say It, <span class="hl">Answer!</span></h1>
-      <p class="sub">Listen to the direction, say it out loud, then tap the PICTURE that matches what the sentence says. Get the joining words right and earn stars!</p>
-      <div class="word-chips" aria-label="Joining words in this game">
-        <span class="chip" style="background:#ff6b6b">because</span>
-        <span class="chip" style="background:#7c5cff">before</span>
-        <span class="chip" style="background:#00b8a9">after</span>
-        <span class="chip" style="background:#f77f00">when</span>
-        <span class="chip" style="background:#118ab2">if</span>
-        <span class="chip" style="background:#9b5de5">although</span>
-        <span class="chip" style="background:#ef476f">so that</span>
-      </div>
+      <p class="sub">Listen to the direction, say it out loud, then tap the picture card — A, B, C, or D — that matches what the sentence describes.</p>
       <div class="how">
-        <p>👂 <strong>1.</strong> Listen to the sentence — tap the speaker as many times as you need.</p>
+        <p>👂 <strong>1.</strong> Listen to the direction — tap the speaker as many times as you need.</p>
         <p>🗣️ <strong>2.</strong> Say the whole sentence out loud, then tap <strong>“I said it!”</strong></p>
-        <p>🖼️ <strong>3.</strong> Look at the 4 pictures — they are almost the same! Tap the ONE that matches the direction. 20 rounds in all.</p>
+        <p>🖼️ <strong>3.</strong> Look at the 4 picture cards. They look almost the same — only ONE matches every detail in the direction. 20 rounds in all.</p>
       </div>
       <div class="start-wrap">
         <button class="big-btn" id="startBtn" type="button">▶&nbsp; Start Game</button>
@@ -162,14 +131,12 @@
     </div>
   </section>
 
-  <!-- GAME -->
   <section id="gameScreen" class="hidden">
     <div class="progress-row">
       <span class="round-label" id="roundLabel">Round 1 of 20</span>
       <div class="bar" role="progressbar" aria-label="Game progress"><div class="bar-fill" id="barFill"></div></div>
     </div>
     <div class="card">
-      <div style="text-align:center"><span class="conj-label" id="conjLabel">Joining word: because</span></div>
       <p class="sentence" id="sentenceText"></p>
       <div class="listen-row">
         <button class="listen-btn" id="listenBtn" type="button">🔊 Listen to the sentence</button>
@@ -186,7 +153,6 @@
     </div>
   </section>
 
-  <!-- RESULTS -->
   <section id="resultScreen" class="hidden">
     <div class="card results">
       <div class="hero-emoji" aria-hidden="true">🏆</div>
@@ -208,36 +174,216 @@
 <div class="confetti hidden" id="confetti" aria-hidden="true"></div>
 
 <script>
+/* ============ Illustrated scene helpers (inline SVG, no emoji pictures) ============ */
+function W(inner){ return '<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="150" fill="#ffffff"/><line x1="8" y1="133" x2="192" y2="133" stroke="#d9dce1" stroke-width="2"/>'+inner+'</svg>'; }
+var SKIN="#f2c297", SKIN2="#8d5a3b", HAIR="#4a2f1d";
+function face(cx,cy,skin,hair){ return '<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="'+skin+'"/><path d="M '+(cx-13)+' '+cy+' a13 13 0 0 1 26 0 l0 -4 a13 10 0 0 0 -26 0 z" fill="'+hair+'"/><circle cx="'+(cx-4.5)+'" cy="'+(cy+1)+'" r="1.6" fill="#222"/><circle cx="'+(cx+4.5)+'" cy="'+(cy+1)+'" r="1.6" fill="#222"/><path d="M '+(cx-3.5)+' '+(cy+6)+' q3.5 3 7 0" stroke="#222" stroke-width="1.4" fill="none" stroke-linecap="round"/>'; }
+function man(x,shirt,pants){ /* standing man, feet at y=133, x = center */
+  return '<g>'+face(x,38,SKIN,HAIR)+
+  '<rect x="'+(x-11)+'" y="51" width="22" height="34" rx="5" fill="'+shirt+'"/>'+
+  '<rect x="'+(x-19)+'" y="53" width="7" height="26" rx="3.5" fill="'+shirt+'"/><rect x="'+(x+12)+'" y="53" width="7" height="26" rx="3.5" fill="'+shirt+'"/>'+
+  '<circle cx="'+(x-15.5)+'" cy="81" r="3.4" fill="'+SKIN+'"/><circle cx="'+(x+15.5)+'" cy="81" r="3.4" fill="'+SKIN+'"/>'+
+  '<rect x="'+(x-11)+'" y="85" width="9" height="38" fill="'+pants+'"/><rect x="'+(x+2)+'" y="85" width="9" height="38" fill="'+pants+'"/>'+
+  '<ellipse cx="'+(x-6.5)+'" cy="126" rx="7" ry="3.5" fill="#7a1f1f"/><ellipse cx="'+(x+6.5)+'" cy="126" rx="7" ry="3.5" fill="#7a1f1f"/></g>'; }
+function girl(x,dress,skin){ skin=skin||SKIN;
+  return '<g><path d="M '+(x-15)+' 40 q-3 34 3 48 l7 0 q-4 -26 -2 -48 z" fill="'+HAIR+'"/><path d="M '+(x+15)+' 40 q3 34 -3 48 l-7 0 q4 -26 2 -48 z" fill="'+HAIR+'"/>'+face(x,38,skin,HAIR)+
+  '<path d="M '+(x-10)+' 51 L '+(x+10)+' 51 L '+(x+17)+' 92 L '+(x-17)+' 92 Z" fill="'+dress+'"/>'+
+  '<rect x="'+(x-18)+'" y="53" width="7" height="24" rx="3.5" fill="'+skin+'"/><rect x="'+(x+11)+'" y="53" width="7" height="24" rx="3.5" fill="'+skin+'"/>'+
+  '<rect x="'+(x-10)+'" y="92" width="7" height="31" fill="'+skin+'"/><rect x="'+(x+3)+'" y="92" width="7" height="31" fill="'+skin+'"/>'+
+  '<ellipse cx="'+(x-6.5)+'" cy="126" rx="7" ry="3.5" fill="#333"/><ellipse cx="'+(x+6.5)+'" cy="126" rx="7" ry="3.5" fill="#333"/></g>'; }
+function boy(x,shirt,pants){ return '<g>'+face(x,42,SKIN2,"#1d1d1d")+
+  '<rect x="'+(x-11)+'" y="55" width="22" height="30" rx="5" fill="'+shirt+'"/>'+
+  '<rect x="'+(x-19)+'" y="57" width="7" height="24" rx="3.5" fill="'+shirt+'"/><rect x="'+(x+12)+'" y="57" width="7" height="24" rx="3.5" fill="'+shirt+'"/>'+
+  '<circle cx="'+(x-15.5)+'" cy="83" r="3.4" fill="'+SKIN2+'"/><circle cx="'+(x+15.5)+'" cy="83" r="3.4" fill="'+SKIN2+'"/>'+
+  '<rect x="'+(x-11)+'" y="85" width="9" height="26" fill="'+pants+'"/><rect x="'+(x+2)+'" y="85" width="9" height="26" fill="'+pants+'"/>'+
+  '<rect x="'+(x-11)+'" y="111" width="9" height="12" fill="'+SKIN2+'"/><rect x="'+(x+2)+'" y="111" width="9" height="12" fill="'+SKIN2+'"/>'+
+  '<ellipse cx="'+(x-6.5)+'" cy="126" rx="7" ry="3.5" fill="#1450a0"/><ellipse cx="'+(x+6.5)+'" cy="126" rx="7" ry="3.5" fill="#1450a0"/></g>'; }
+function soccer(cx,cy,r){ return '<g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#fff" stroke="#222" stroke-width="1.6"/><polygon points="'+cx+','+(cy-r*0.42)+' '+(cx+r*0.4)+','+(cy-r*0.13)+' '+(cx+r*0.25)+','+(cy+r*0.34)+' '+(cx-r*0.25)+','+(cy+r*0.34)+' '+(cx-r*0.4)+','+(cy-r*0.13)+'" fill="#222"/><circle cx="'+(cx-r*0.62)+'" cy="'+(cy-r*0.55)+'" r="'+(r*0.2)+'" fill="#222"/><circle cx="'+(cx+r*0.66)+'" cy="'+(cy+r*0.5)+'" r="'+(r*0.2)+'" fill="#222"/><circle cx="'+(cx-r*0.6)+'" cy="'+(cy+r*0.55)+'" r="'+(r*0.18)+'" fill="#222"/></g>'; }
+function beach(cx,cy,r){ return '<g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#ffd23f" stroke="#c9a227" stroke-width="1.4"/><path d="M '+cx+' '+cy+' L '+(cx-r)+' '+(cy-r*0.35)+' A '+r+' '+r+' 0 0 1 '+(cx+r*0.3)+' '+(cy-r*0.95)+' Z" fill="#ef476f"/><path d="M '+cx+' '+cy+' L '+(cx+r*0.3)+' '+(cy-r*0.95)+' A '+r+' '+r+' 0 0 1 '+(cx+r)+' '+(cy+r*0.3)+' Z" fill="#118ab2"/><path d="M '+cx+' '+cy+' L '+(cx+r)+' '+(cy+r*0.3)+' A '+r+' '+r+' 0 0 1 '+(cx-r*0.45)+' '+(cy+r*0.9)+' Z" fill="#06d6a0"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.16)+'" fill="#fff" stroke="#c9a227"/></g>'; }
+function basket(cx,cy,r){ return '<g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#f77f00" stroke="#9c4a00" stroke-width="1.5"/><path d="M '+(cx-r)+' '+cy+' h '+(2*r)+'" stroke="#9c4a00" stroke-width="1.6"/><path d="M '+cx+' '+(cy-r)+' v '+(2*r)+'" stroke="#9c4a00" stroke-width="1.6"/><path d="M '+(cx-r*0.95)+' '+(cy-r*0.6)+' q '+(r*0.95)+' '+(r*0.6)+' 0 '+(r*1.2)+'" stroke="#9c4a00" stroke-width="1.4" fill="none"/><path d="M '+(cx+r*0.95)+' '+(cy-r*0.6)+' q '+(-r*0.95)+' '+(r*0.6)+' 0 '+(r*1.2)+'" stroke="#9c4a00" stroke-width="1.4" fill="none"/></g>'; }
+function tennis(cx,cy,r){ return '<g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#c8e64a" stroke="#7a9a1e" stroke-width="1.4"/><path d="M '+(cx-r*0.7)+' '+(cy-r*0.7)+' q '+(r*0.8)+' '+r+' 0 '+(r*1.4)+'" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M '+(cx+r*0.7)+' '+(cy-r*0.7)+' q '+(-r*0.8)+' '+r+' 0 '+(-r*1.4)+'" stroke="#fff" stroke-width="1.8" fill="none"/></g>'; }
+function balloon(cx,cy,color){ return '<g><line x1="'+cx+'" y1="'+(cy+22)+'" x2="'+(cx-8)+'" y2="112" stroke="#666" stroke-width="1.6"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="17" ry="22" fill="'+color+'" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/><ellipse cx="'+(cx-6)+'" cy="'+(cy-8)+'" rx="5" ry="8" fill="rgba(255,255,255,.45)"/><polygon points="'+(cx-4)+','+(cy+22)+' '+(cx+4)+','+(cy+22)+' '+cx+','+(cy+28)+'" fill="'+color+'"/></g>'; }
+function umbrella(cx,cy,color){ return '<g><path d="M '+(cx-30)+' '+cy+' a30 20 0 0 1 60 0 z" fill="'+color+'" stroke="rgba(0,0,0,.2)"/><line x1="'+cx+'" y1="'+(cy-18)+'" x2="'+cx+'" y2="'+(cy+26)+'" stroke="#555" stroke-width="2.4"/><path d="M '+cx+' '+(cy+26)+' q0 7 7 6" stroke="#555" stroke-width="2.4" fill="none"/></g>'; }
+
+/* ============ Scene renderers: same subject, one detail changes ============ */
+function renderScene(scene, v){
+  switch(scene){
+  case "manBall":
+    if(v==="nextSoccer") return W(soccer(62,112,19)+man(118,"#2a9d4a","#27407c"));
+    if(v==="onBeach") return W(beach(100,116,21)+'<g transform="translate(0,-24)">'+man(100,"#2a9d4a","#27407c")+'</g>');
+    if(v==="nextBeach") return W(beach(60,110,20)+man(118,"#2a9d4a","#27407c"));
+    return W(soccer(100,114,20)+'<g transform="translate(0,-25)">'+man(100,"#2a9d4a","#27407c")+'</g>');
+  case "girlBackpack": {
+    var col={pink:"#ff5d8f",blue:"#3a86ff",yellow:"#ffbe0b",green:"#38b000"}[v];
+    return W(girl(92,"#7c5cff")+'<g><rect x="112" y="56" width="24" height="32" rx="8" fill="'+col+'" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/><rect x="118" y="64" width="12" height="12" rx="4" fill="rgba(255,255,255,.55)"/><rect x="109" y="50" width="8" height="10" rx="4" fill="'+col+'"/></g>');
+  }
+  case "catSleep": {
+    var fill = v==="whiteSleep" ? "#f4f4f4" : "#2b2b2b";
+    var eyeCol = v==="whiteSleep" ? "#999" : "#555";
+    function cat(cx,cy,sleeping){
+      var eyes = sleeping
+        ? '<path d="M '+(cx+16)+' '+(cy-4)+' q4 3 8 0" stroke="'+eyeCol+'" stroke-width="1.6" fill="none"/><text x="'+(cx+34)+'" y="'+(cy-22)+'" font-size="13" font-weight="900" fill="#7c5cff">Z z</text>'
+        : '<circle cx="'+(cx+20)+'" cy="'+(cy-5)+'" r="2" fill="#ffd23f"/><circle cx="'+(cx+29)+'" cy="'+(cy-5)+'" r="2" fill="#ffd23f"/>';
+      return '<g><ellipse cx="'+cx+'" cy="'+cy+'" rx="34" ry="14" fill="'+fill+'"/><circle cx="'+(cx+26)+'" cy="'+(cy-6)+'" r="13" fill="'+fill+'"/><polygon points="'+(cx+16)+','+(cy-14)+' '+(cx+21)+','+(cy-24)+' '+(cx+27)+','+(cy-15)+'" fill="'+fill+'"/><polygon points="'+(cx+28)+','+(cy-16)+' '+(cx+35)+','+(cy-24)+' '+(cx+38)+','+(cy-12)+'" fill="'+fill+'"/><path d="M '+(cx-32)+' '+cy+' q-14 -2 -12 -14" stroke="'+fill+'" stroke-width="6" fill="none" stroke-linecap="round"/>'+eyes+'</g>';
+    }
+    if(v==="blackSleepFloor") return W(cat(96,116,true));
+    if(v==="blackAwakeFloor") return W('<g transform="translate(0,-16)">'+cat(96,116,false)+'</g>'+'<ellipse cx="70" cy="100" rx="7" ry="10" fill="#2b2b2b"/><ellipse cx="122" cy="100" rx="7" ry="10" fill="#2b2b2b"/>');
+    if(v==="whiteSleep") return W(cat(96,116,true));
+    return W('<rect x="38" y="98" width="124" height="16" rx="7" fill="#c77dff"/><rect x="44" y="114" width="10" height="18" fill="#9d6bce"/><rect x="146" y="114" width="10" height="18" fill="#9d6bce"/>'+cat(96,88,true));
+  }
+  case "girlHead": {
+    var extra="";
+    if(v==="sunglasses") extra='<g><rect x="84" y="36" width="13" height="9" rx="4" fill="#111"/><rect x="103" y="36" width="13" height="9" rx="4" fill="#111"/><line x1="97" y1="39" x2="103" y2="39" stroke="#111" stroke-width="2.4"/></g>';
+    if(v==="cap") extra='<path d="M 84 31 a16 11 0 0 1 32 0 z" fill="#ef476f"/><rect x="82" y="30" width="38" height="5" rx="2.5" fill="#d90429"/>';
+    if(v==="bow") extra='<g fill="#ff5d8f"><polygon points="100,22 88,15 89,29"/><polygon points="100,22 112,15 111,29"/><circle cx="100" cy="22" r="3.6"/></g>';
+    if(v==="sunhat") extra='<g><ellipse cx="100" cy="29" rx="30" ry="7" fill="#ffd23f"/><path d="M 86 29 a14 12 0 0 1 28 0 z" fill="#ffb703"/></g>';
+    return W(girl(100,"#ff8fab")+extra);
+  }
+  case "boyBall": {
+    var b = v==="beach"? beach(126,86,19) : v==="basket"? basket(126,86,19) : v==="soccer"? soccer(126,86,18) : tennis(126,86,15);
+    return W(boy(76,"#118ab2","#333")+b+'<line x1="90" y1="72" x2="112" y2="80" stroke="'+SKIN2+'" stroke-width="6" stroke-linecap="round"/>');
+  }
+  case "dogTable": {
+    var fill = v==="whiteSit" ? "#f1f1f1" : "#8a5a2b";
+    var ear = v==="whiteSit" ? "#ccc" : "#5d3a17";
+    function dog(cx,cy,sitting){
+      var body = sitting
+        ? '<ellipse cx="'+cx+'" cy="'+cy+'" rx="24" ry="15" fill="'+fill+'"/><rect x="'+(cx-20)+'" y="'+(cy+4)+'" width="7" height="14" fill="'+fill+'"/><rect x="'+(cx+13)+'" y="'+(cy+4)+'" width="7" height="14" fill="'+fill+'"/>'
+        : '<ellipse cx="'+cx+'" cy="'+(cy-8)+'" rx="26" ry="13" fill="'+fill+'"/><rect x="'+(cx-20)+'" y="'+(cy-2)+'" width="7" height="20" fill="'+fill+'"/><rect x="'+(cx+13)+'" y="'+(cy-2)+'" width="7" height="20" fill="'+fill+'"/>';
+      return '<g>'+body+'<circle cx="'+(cx+27)+'" cy="'+(cy-10)+'" r="12" fill="'+fill+'"/><ellipse cx="'+(cx+19)+'" cy="'+(cy-13)+'" rx="5" ry="9" fill="'+ear+'"/><circle cx="'+(cx+30)+'" cy="'+(cy-12)+'" r="1.8" fill="#111"/><ellipse cx="'+(cx+37)+'" cy="'+(cy-6)+'" rx="4" ry="3" fill="#333"/><path d="M '+(cx-24)+' '+(cy-6)+' q-12 -4 -10 -14" stroke="'+fill+'" stroke-width="5.5" fill="none" stroke-linecap="round"/></g>';
+    }
+    var table='<g><rect x="28" y="58" width="144" height="9" rx="3" fill="#b08968"/><rect x="36" y="67" width="8" height="66" fill="#7f5539"/><rect x="156" y="67" width="8" height="66" fill="#7f5539"/></g>';
+    if(v==="brownSitUnder") return W(table+dog(96,112,true));
+    if(v==="brownStandUnder") return W(table+dog(96,110,false));
+    if(v==="whiteSit") return W(table+dog(96,112,true));
+    return W('<ellipse cx="100" cy="122" rx="62" ry="10" fill="#ffafcc"/>'+dog(96,104,true));
+  }
+  case "bunnyHold": {
+    var item="";
+    if(v==="carrot") item='<g transform="rotate(28 128 84)"><polygon points="128,66 120,86 136,86" fill="#f77f00"/><path d="M128 66 q-6 -10 -12 -11 M128 66 q0 -12 6 -14 M128 66 q7 -8 12 -8" stroke="#2a9d4a" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+    if(v==="flower") item='<g><line x1="126" y1="72" x2="126" y2="98" stroke="#2a9d4a" stroke-width="3"/><g fill="#ff5d8f"><circle cx="126" cy="60" r="6"/><circle cx="116" cy="67" r="6"/><circle cx="136" cy="67" r="6"/><circle cx="120" cy="76" r="6"/><circle cx="132" cy="76" r="6"/></g><circle cx="126" cy="68" r="4.5" fill="#ffd23f"/></g>';
+    if(v==="balloon") item=balloon(134,52,"#ef476f");
+    if(v==="book") item='<g><rect x="114" y="68" width="26" height="30" rx="2" fill="#118ab2"/><rect x="118" y="72" width="18" height="22" fill="#eaf8ff"/></g>';
+    return W('<g><ellipse cx="88" cy="30" rx="8" ry="22" fill="#e8e8f0" stroke="#bbb" transform="rotate(-9 88 30)"/><ellipse cx="110" cy="30" rx="8" ry="22" fill="#e8e8f0" stroke="#bbb" transform="rotate(9 110 30)"/><ellipse cx="88" cy="30" rx="4" ry="14" fill="#ffc8dd" transform="rotate(-9 88 30)"/><ellipse cx="110" cy="30" rx="4" ry="14" fill="#ffc8dd" transform="rotate(9 110 30)"/><ellipse cx="99" cy="98" rx="27" ry="30" fill="#f4f4f8" stroke="#ccc"/><circle cx="99" cy="58" r="17" fill="#f4f4f8" stroke="#ccc"/><circle cx="93" cy="55" r="2" fill="#111"/><circle cx="105" cy="55" r="2" fill="#111"/><ellipse cx="99" cy="62" rx="3.6" ry="2.6" fill="#ff8fab"/><ellipse cx="76" cy="124" rx="11" ry="5" fill="#e8e8f0" stroke="#ccc"/><ellipse cx="122" cy="124" rx="11" ry="5" fill="#e8e8f0" stroke="#ccc"/></g>'+item);
+  }
+  case "girlSwim": {
+    var item="";
+    if(v==="ring") item='<g><ellipse cx="100" cy="88" rx="27" ry="11" fill="#ef476f"/><ellipse cx="100" cy="88" rx="27" ry="11" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 9"/></g>';
+    if(v==="basket") item=basket(132,88,17);
+    if(v==="backpack") item='<rect x="116" y="56" width="23" height="31" rx="8" fill="#3a86ff"/>';
+    if(v==="teddy") item='<g fill="#b08968"><circle cx="130" cy="70" r="6"/><circle cx="142" cy="70" r="6"/><circle cx="136" cy="78" r="10"/><ellipse cx="136" cy="94" rx="11" ry="12"/><circle cx="132" cy="76" r="1.6" fill="#111"/><circle cx="140" cy="76" r="1.6" fill="#111"/></g>';
+    return W(girl(96,"#00b8a9")+item);
+  }
+  case "boyHold": {
+    var item="";
+    if(v==="toothbrush") item='<g transform="rotate(-24 128 74)"><rect x="124" y="56" width="7" height="30" rx="3" fill="#118ab2"/><rect x="123" y="48" width="9" height="10" rx="2" fill="#fff" stroke="#118ab2" stroke-width="1.6"/></g>';
+    if(v==="book") item='<g><rect x="112" y="66" width="28" height="32" rx="2" fill="#e63946"/><rect x="116" y="70" width="20" height="24" fill="#fff3f3"/></g>';
+    if(v==="teddy") item='<g fill="#b08968"><circle cx="124" cy="68" r="5.5"/><circle cx="135" cy="68" r="5.5"/><circle cx="129.5" cy="76" r="9"/><ellipse cx="129.5" cy="91" rx="10" ry="11"/><circle cx="126" cy="74" r="1.5" fill="#111"/><circle cx="133" cy="74" r="1.5" fill="#111"/></g>';
+    if(v==="milk") item='<g><path d="M118 66 h20 l-3 30 h-14 z" fill="#eaf8ff" stroke="#118ab2" stroke-width="1.6"/><rect x="116" y="61" width="24" height="6" rx="2" fill="#118ab2"/></g>';
+    return W(boy(78,"#f77f00","#27407c")+item+'<line x1="92" y1="72" x2="114" y2="80" stroke="'+SKIN2+'" stroke-width="6" stroke-linecap="round"/>');
+  }
+  case "clownBalloon": {
+    var col={green:"#38b000",red:"#e63946",blue:"#3a86ff",yellow:"#ffbe0b"}[v];
+    return W('<g><circle cx="88" cy="42" r="15" fill="#fff" stroke="#ddd"/><path d="M73 40 a15 13 0 0 1 30 0 l0 -6 a15 11 0 0 0 -30 0z" fill="#9b5de5"/><circle cx="83" cy="40" r="1.8" fill="#111"/><circle cx="93" cy="40" r="1.8" fill="#111"/><circle cx="88" cy="46" r="4" fill="#e63946"/><path d="M82 53 q6 5 12 0" stroke="#111" stroke-width="1.5" fill="none"/><rect x="74" y="58" width="28" height="34" rx="7" fill="#ffd23f"/><circle cx="88" cy="66" r="3.4" fill="#e63946"/><circle cx="88" cy="76" r="3.4" fill="#118ab2"/><circle cx="88" cy="86" r="3.4" fill="#38b000"/><rect x="76" y="92" width="10" height="30" fill="#ef476f"/><rect x="90" y="92" width="10" height="30" fill="#118ab2"/><ellipse cx="79" cy="126" rx="9" ry="4" fill="#e63946"/><ellipse cx="97" cy="126" rx="9" ry="4" fill="#e63946"/><line x1="100" y1="66" x2="122" y2="66" stroke="#f2c297" stroke-width="6" stroke-linecap="round"/></g>'+balloon(140,44,col));
+  }
+  case "penguinHat": {
+    var col={orange:"#fb8500",blue:"#3a86ff",purple:"#9b5de5",green:"#38b000"}[v];
+    return W('<g><ellipse cx="100" cy="86" rx="30" ry="44" fill="#22304a"/><ellipse cx="100" cy="94" rx="19" ry="32" fill="#fff"/><circle cx="91" cy="52" r="2.4" fill="#111"/><circle cx="109" cy="52" r="2.4" fill="#111"/><polygon points="100,56 92,61 108,61" fill="#fb8500"/><ellipse cx="68" cy="86" rx="7" ry="18" fill="#22304a" transform="rotate(14 68 86)"/><ellipse cx="132" cy="86" rx="7" ry="18" fill="#22304a" transform="rotate(-14 132 86)"/><ellipse cx="86" cy="132" rx="11" ry="4.5" fill="#fb8500"/><ellipse cx="114" cy="132" rx="11" ry="4.5" fill="#fb8500"/></g><g><rect x="80" y="22" width="40" height="9" rx="3" fill="'+col+'"/><rect x="86" y="2" width="28" height="21" rx="3" fill="'+col+'"/></g>');
+  }
+  case "cakeCandles": {
+    var n=parseInt(v,10), candles="";
+    var xs={1:[100],2:[88,112],3:[80,100,120],4:[72,91,109,128]}[n];
+    for(var i=0;i<xs.length;i++) candles+='<rect x="'+(xs[i]-2.5)+'" y="34" width="5" height="20" fill="#7c5cff"/><ellipse cx="'+xs[i]+'" cy="29" rx="3.6" ry="6" fill="#ffb703"/>';
+    return W(candles+'<g><rect x="52" y="54" width="96" height="24" rx="6" fill="#ff8fab"/><rect x="52" y="54" width="96" height="9" rx="4" fill="#fff"/><rect x="44" y="78" width="112" height="28" rx="6" fill="#c77dff"/><rect x="44" y="78" width="112" height="9" rx="4" fill="#fff"/><rect x="34" y="106" width="132" height="9" rx="4" fill="#d9dce1"/><circle cx="70" cy="66" r="3" fill="#e63946"/><circle cx="100" cy="68" r="3" fill="#ffd23f"/><circle cx="130" cy="66" r="3" fill="#118ab2"/></g>');
+  }
+  case "frogItem": {
+    var item="";
+    if(v==="umbrella") item=umbrella(128,42,"#e63946")+'<line x1="106" y1="86" x2="126" y2="66" stroke="#2a9d4a" stroke-width="6" stroke-linecap="round"/>';
+    if(v==="tophat") item='<g><rect x="76" y="34" width="48" height="8" rx="3" fill="#222"/><rect x="84" y="10" width="32" height="25" rx="3" fill="#222"/><rect x="84" y="28" width="32" height="6" fill="#e63946"/></g>';
+    if(v==="sunglasses") item='<g><rect x="78" y="52" width="17" height="11" rx="5" fill="#111"/><rect x="105" y="52" width="17" height="11" rx="5" fill="#111"/><line x1="95" y1="56" x2="105" y2="56" stroke="#111" stroke-width="3"/></g>';
+    if(v==="flower") item='<g><line x1="132" y1="72" x2="132" y2="100" stroke="#2a9d4a" stroke-width="3"/><g fill="#ff5d8f"><circle cx="132" cy="60" r="6"/><circle cx="122" cy="67" r="6"/><circle cx="142" cy="67" r="6"/><circle cx="126" cy="76" r="6"/><circle cx="138" cy="76" r="6"/></g><circle cx="132" cy="68" r="4.5" fill="#ffd23f"/></g><line x1="112" y1="88" x2="128" y2="82" stroke="#2a9d4a" stroke-width="6" stroke-linecap="round"/>';
+    return W('<g><ellipse cx="100" cy="100" rx="36" ry="28" fill="#57cc4f"/><circle cx="82" cy="58" r="11" fill="#57cc4f"/><circle cx="118" cy="58" r="11" fill="#57cc4f"/><circle cx="82" cy="58" r="6.5" fill="#fff"/><circle cx="118" cy="58" r="6.5" fill="#fff"/><circle cx="82" cy="59" r="3" fill="#111"/><circle cx="118" cy="59" r="3" fill="#111"/><ellipse cx="100" cy="82" rx="26" ry="20" fill="#57cc4f"/><path d="M84 84 q16 10 32 0" stroke="#1d6b1d" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="76" cy="130" rx="14" ry="5" fill="#2a9d4a"/><ellipse cx="124" cy="130" rx="14" ry="5" fill="#2a9d4a"/></g>'+item);
+  }
+  case "monkeyFood": {
+    var item="";
+    if(v==="banana") item='<g><path d="M118 66 q22 8 30 -12 q-2 26 -24 28 q-10 -1 -12 -10 z" fill="#ffd23f" stroke="#c9a227" stroke-width="1.4"/><rect x="146" y="48" width="5" height="8" rx="2" fill="#7f5539"/></g>';
+    if(v==="apple") item='<g><circle cx="132" cy="80" r="15" fill="#e63946"/><path d="M132 66 q2 -8 9 -9" stroke="#7f5539" stroke-width="3" fill="none"/><ellipse cx="140" cy="58" rx="7" ry="4" fill="#38b000" transform="rotate(-24 140 58)"/></g>';
+    if(v==="grapes") item='<g fill="#7b2cbf"><circle cx="126" cy="70" r="7"/><circle cx="139" cy="70" r="7"/><circle cx="119" cy="81" r="7"/><circle cx="132" cy="81" r="7"/><circle cx="145" cy="81" r="7"/><circle cx="126" cy="92" r="7"/><circle cx="138" cy="92" r="7"/><circle cx="132" cy="103" r="7"/></g><rect x="130" y="58" width="4" height="8" fill="#7f5539"/>';
+    if(v==="orange") item='<g><circle cx="132" cy="82" r="16" fill="#fb8500"/><ellipse cx="138" cy="64" rx="7" ry="4" fill="#38b000" transform="rotate(-20 138 64)"/></g>';
+    return W('<g><ellipse cx="92" cy="92" rx="28" ry="32" fill="#8a5a2b"/><ellipse cx="92" cy="98" rx="17" ry="21" fill="#e8c39e"/><circle cx="92" cy="54" r="19" fill="#8a5a2b"/><circle cx="72" cy="52" r="8" fill="#8a5a2b"/><circle cx="112" cy="52" r="8" fill="#8a5a2b"/><circle cx="72" cy="52" r="4" fill="#e8c39e"/><circle cx="112" cy="52" r="4" fill="#e8c39e"/><ellipse cx="92" cy="58" rx="13" ry="11" fill="#e8c39e"/><circle cx="87" cy="51" r="2" fill="#111"/><circle cx="97" cy="51" r="2" fill="#111"/><ellipse cx="92" cy="57" rx="3.4" ry="2.4" fill="#5d3a17"/><path d="M66 92 q-20 4 -22 -14" stroke="#8a5a2b" stroke-width="7" fill="none" stroke-linecap="round"/><line x1="112" y1="84" x2="124" y2="80" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/></g>'+item);
+  }
+  case "girlActivity": {
+    var item="";
+    if(v==="book") item='<g><rect x="76" y="76" width="48" height="34" rx="2" fill="#e63946"/><rect x="80" y="80" width="18" height="26" fill="#fff"/><rect x="102" y="80" width="18" height="26" fill="#fff"/><line x1="100" y1="78" x2="100" y2="108" stroke="#c1121f" stroke-width="2"/></g>';
+    if(v==="paint") item='<g><ellipse cx="126" cy="86" rx="17" ry="13" fill="#deb887"/><circle cx="120" cy="80" r="4" fill="#e63946"/><circle cx="131" cy="78" r="4" fill="#118ab2"/><circle cx="136" cy="88" r="4" fill="#ffd23f"/><circle cx="122" cy="92" r="4" fill="#38b000"/><circle cx="130" cy="90" r="3.4" fill="#f4f4f4"/></g>';
+    if(v==="soccer") item=soccer(130,92,16);
+    if(v==="violin") item='<g><ellipse cx="128" cy="84" rx="13" ry="16" fill="#9c4a00" transform="rotate(24 128 84)"/><rect x="136" y="58" width="5" height="24" fill="#5d3a17" transform="rotate(24 138 70)"/><line x1="112" y1="64" x2="140" y2="94" stroke="#333" stroke-width="2"/></g>';
+    return W(girl(88,"#118ab2")+item);
+  }
+  case "bearBoots": {
+    var col={yellow:"#ffbe0b",red:"#e63946",blue:"#3a86ff",green:"#38b000"}[v];
+    return W('<g><circle cx="76" cy="42" r="11" fill="#8a5a2b"/><circle cx="124" cy="42" r="11" fill="#8a5a2b"/><circle cx="76" cy="42" r="5.5" fill="#c89b6d"/><circle cx="124" cy="42" r="5.5" fill="#c89b6d"/><circle cx="100" cy="56" r="22" fill="#a06a35"/><ellipse cx="100" cy="62" rx="12" ry="9" fill="#e8c39e"/><ellipse cx="100" cy="58" rx="4.4" ry="3.2" fill="#333"/><circle cx="92" cy="50" r="2.2" fill="#111"/><circle cx="108" cy="50" r="2.2" fill="#111"/><ellipse cx="100" cy="98" rx="27" ry="26" fill="#a06a35"/><ellipse cx="100" cy="102" rx="15" ry="17" fill="#e8c39e"/><ellipse cx="70" cy="88" rx="8" ry="16" fill="#8a5a2b" transform="rotate(16 70 88)"/><ellipse cx="130" cy="88" rx="8" ry="16" fill="#8a5a2b" transform="rotate(-16 130 88)"/><rect x="80" y="118" width="13" height="9" fill="#8a5a2b"/><rect x="107" y="118" width="13" height="9" fill="#8a5a2b"/></g><g fill="'+col+'"><path d="M78 124 h17 v9 h-24 v-16 h7 z"/><path d="M105 124 h17 v9 h-24 v-16 h7 z"/></g>');
+  }
+  case "girlBike": {
+    var col={red:"#e63946",blue:"#3a86ff",green:"#38b000",yellow:"#e9a800"}[v];
+    return W('<g stroke="'+col+'" stroke-width="4" fill="none" stroke-linecap="round"><line x1="66" y1="112" x2="88" y2="82"/><line x1="88" y1="82" x2="118" y2="82"/><line x1="118" y1="82" x2="134" y2="112"/><line x1="88" y1="82" x2="100" y2="112"/><line x1="100" y1="112" x2="66" y2="112"/><line x1="118" y1="82" x2="112" y2="66"/></g><circle cx="66" cy="114" r="17" fill="none" stroke="#222" stroke-width="3.4"/><circle cx="134" cy="114" r="17" fill="none" stroke="#222" stroke-width="3.4"/><line x1="104" y1="66" x2="120" y2="66" stroke="#222" stroke-width="3.4"/><rect x="80" y="76" width="16" height="5" rx="2.5" fill="#222"/>'+
+    '<g><circle cx="92" cy="30" r="11" fill="'+SKIN+'"/><path d="M81 30 a11 11 0 0 1 22 0 l0 -3 a11 9 0 0 0 -22 0z" fill="'+HAIR+'"/><path d="M84 41 L100 41 L104 62 L80 62 Z" fill="#ff8fab"/><line x1="98" y1="46" x2="114" y2="64" stroke="'+SKIN+'" stroke-width="6" stroke-linecap="round"/><line x1="88" y1="60" x2="98" y2="84" stroke="'+SKIN+'" stroke-width="6" stroke-linecap="round"/><line x1="96" y1="60" x2="108" y2="82" stroke="#5b6690" stroke-width="7" stroke-linecap="round"/><rect x="104" y="80" width="16" height="7" fill="#5b6690" transform="rotate(38 112 83)"/></g>');
+  }
+  case "girlMusic": {
+    var item="";
+    if(v==="mic") item='<g><line x1="98" y1="52" x2="112" y2="66" stroke="'+SKIN+'" stroke-width="6" stroke-linecap="round"/><rect x="110" y="42" width="9" height="22" rx="4.5" fill="#333" transform="rotate(-32 114 53)"/><circle cx="120" cy="42" r="7" fill="#555"/><path d="M138 44 q8 6 0 14 M144 38 q12 12 0 26" stroke="#7c5cff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>';
+    if(v==="guitar") item='<g><ellipse cx="122" cy="94" rx="19" ry="15" fill="#c77d2a" transform="rotate(-28 122 94)"/><circle cx="120" cy="92" r="6.5" fill="#5d3a17"/><rect x="128" y="58" width="7" height="34" fill="#7f5539" transform="rotate(-28 131 75)"/><rect x="140" y="46" width="10" height="16" fill="#5d3a17" transform="rotate(-28 145 54)"/></g>';
+    if(v==="drum") item='<g><ellipse cx="118" cy="80" rx="22" ry="8" fill="#e63946"/><rect x="96" y="80" width="44" height="24" fill="#e63946"/><ellipse cx="118" cy="104" rx="22" ry="8" fill="#c1121f"/><ellipse cx="118" cy="80" rx="22" ry="8" fill="#fff"/><line x1="104" y1="62" x2="116" y2="78" stroke="#b08968" stroke-width="3.4" stroke-linecap="round"/><line x1="140" y1="60" x2="124" y2="78" stroke="#b08968" stroke-width="3.4" stroke-linecap="round"/></g>';
+    if(v==="trumpet") item='<g><path d="M104 52 L136 46 L136 64 L104 60 Z" fill="#ffb703"/><polygon points="136,42 152,36 152,74 136,66" fill="#e9a800"/><rect x="96" y="52" width="10" height="7" fill="#c98a00"/></g>';
+    return W(girl(84,"#9b5de5")+item);
+  }
+  case "kidKite": {
+    var col={purple:"#9b5de5",red:"#e63946",blue:"#3a86ff",green:"#38b000"}[v];
+    return W('<path d="M92 84 Q 130 70 148 34" stroke="#888" stroke-width="1.6" fill="none"/><g><polygon points="148,8 168,30 148,52 128,30" fill="'+col+'"/><line x1="128" y1="30" x2="168" y2="30" stroke="rgba(0,0,0,.25)"/><line x1="148" y1="8" x2="148" y2="52" stroke="rgba(0,0,0,.25)"/><path d="M148 52 q-4 8 2 12 q-6 4 -2 10" stroke="'+col+'" stroke-width="2.4" fill="none"/></g>'+boy(66,"#38b000","#7f5539")+'<line x1="80" y1="66" x2="94" y2="80" stroke="'+SKIN2+'" stroke-width="6" stroke-linecap="round"/>');
+  }
+  case "snowman": {
+    var extra="";
+    if(v==="carrot") extra='<polygon points="100,66 100,74 126,70" fill="#f77f00"/>';
+    if(v==="tophat") extra='<g><rect x="78" y="40" width="44" height="8" rx="3" fill="#222"/><rect x="85" y="14" width="30" height="27" rx="3" fill="#222"/><rect x="85" y="34" width="30" height="6" fill="#e63946"/></g>';
+    if(v==="scarf") extra='<g><rect x="80" y="76" width="40" height="10" rx="5" fill="#e63946"/><rect x="108" y="82" width="10" height="24" rx="4" fill="#e63946"/></g>';
+    if(v==="mittens") extra='<g fill="#118ab2"><ellipse cx="66" cy="102" rx="9" ry="11"/><ellipse cx="134" cy="102" rx="9" ry="11"/></g>';
+    return W('<g><circle cx="100" cy="112" r="24" fill="#f4f8fb" stroke="#c9d6df" stroke-width="1.6"/><circle cx="100" cy="70" r="19" fill="#f4f8fb" stroke="#c9d6df" stroke-width="1.6"/><circle cx="93" cy="66" r="2.2" fill="#111"/><circle cx="107" cy="66" r="2.2" fill="#111"/><circle cx="100" cy="106" r="2.4" fill="#111"/><circle cx="100" cy="118" r="2.4" fill="#111"/><line x1="82" y1="66" x2="62" y2="54" stroke="#7f5539" stroke-width="3.4" stroke-linecap="round"/><line x1="118" y1="66" x2="138" y2="54" stroke="#7f5539" stroke-width="3.4" stroke-linecap="round"/></g>'+extra);
+  }
+  }
+  return W("");
+}
+
+/* ============ Rounds: descriptive directions only ============ */
 var ROUNDS = [
-  {conj:"before", sentence:"Before school, choose the girl with the pink backpack.", plain:"Before school, choose the girl with the pink backpack.", q:"Which girl has the PINK backpack?", choices:[{t:"Pink backpack",pic:"👧🩷🎒",ok:true},{t:"Blue backpack",pic:"👧💙🎒"},{t:"Yellow backpack",pic:"👧💛🎒"},{t:"Green backpack",pic:"👧💚🎒"}]},
-  {conj:"because", sentence:"Because it is raining, choose the boy with the umbrella.", plain:"Because it is raining, choose the boy with the umbrella.", q:"Which boy has the UMBRELLA?", choices:[{t:"Umbrella",pic:"👦☂️",ok:true},{t:"Cap",pic:"👦🧢"},{t:"Sunglasses",pic:"👦🕶️"},{t:"Backpack",pic:"👦🎒"}]},
-  {conj:"after", sentence:"After lunch, choose the cat with the red bow.", plain:"After lunch, choose the cat with the red bow.", q:"Which cat has the RED bow?", choices:[{t:"Red bow",pic:"🐱❤️🎀",ok:true},{t:"Blue bow",pic:"🐱💙🎀"},{t:"Yellow bow",pic:"🐱💛🎀"},{t:"Green bow",pic:"🐱💚🎀"}]},
-  {conj:"when", sentence:"When it is sunny, choose the girl wearing sunglasses.", plain:"When it is sunny, choose the girl wearing sunglasses.", q:"Which girl is wearing SUNGLASSES?", choices:[{t:"Sunglasses",pic:"👧🕶️",ok:true},{t:"Cap",pic:"👧🧢"},{t:"Bow",pic:"👧🎀"},{t:"Sun hat",pic:"👧👒"}]},
-  {conj:"if", sentence:"If you are going to the beach, choose the boy with the beach ball.", plain:"If you are going to the beach, choose the boy with the beach ball.", q:"Which boy has the BEACH BALL?", choices:[{t:"Beach ball",pic:"👦🏐",ok:true},{t:"Basketball",pic:"👦🏀"},{t:"Soccer ball",pic:"👦⚽"},{t:"Tennis ball",pic:"👦🎾"}]},
-  {conj:"although", sentence:"Although it is cold, choose the dog with the blue scarf.", plain:"Although it is cold, choose the dog with the blue scarf.", q:"Which dog has the BLUE scarf?", choices:[{t:"Blue scarf",pic:"🐶💙🧣",ok:true},{t:"Red scarf",pic:"🐶❤️🧣"},{t:"Yellow scarf",pic:"🐶💛🧣"},{t:"Green scarf",pic:"🐶💚🧣"}]},
-  {conj:"so that", sentence:"Choose the bunny holding the carrot, so that it can have a snack.", plain:"Choose the bunny holding the carrot, so that it can have a snack.", q:"Which bunny is holding the CARROT?", choices:[{t:"Carrot",pic:"🐰🥕",ok:true},{t:"Flower",pic:"🐰🌸"},{t:"Balloon",pic:"🐰🎈"},{t:"Book",pic:"🐰📖"}]},
-  {conj:"because", sentence:"Because she is going swimming, choose the girl with the swim ring.", plain:"Because she is going swimming, choose the girl with the swim ring.", q:"Which girl has the SWIM RING?", choices:[{t:"Swim ring",pic:"👧🛟",ok:true},{t:"Basketball",pic:"👧🏀"},{t:"Backpack",pic:"👧🎒"},{t:"Teddy bear",pic:"👧🧸"}]},
-  {conj:"before", sentence:"Before bed, choose the boy holding the toothbrush.", plain:"Before bed, choose the boy holding the toothbrush.", q:"Which boy is holding the TOOTHBRUSH?", choices:[{t:"Toothbrush",pic:"👦🪥",ok:true},{t:"Book",pic:"👦📖"},{t:"Teddy bear",pic:"👦🧸"},{t:"Cup of milk",pic:"👦🥛"}]},
-  {conj:"after", sentence:"After the party, choose the clown with the green balloon.", plain:"After the party, choose the clown with the green balloon.", q:"Which clown has the GREEN balloon?", choices:[{t:"Green balloon",pic:"🤡💚🎈",ok:true},{t:"Red balloon",pic:"🤡❤️🎈"},{t:"Blue balloon",pic:"🤡💙🎈"},{t:"Yellow balloon",pic:"🤡💛🎈"}]},
-  {conj:"when", sentence:"When it snows, choose the penguin with the orange hat.", plain:"When it snows, choose the penguin with the orange hat.", q:"Which penguin has the ORANGE hat?", choices:[{t:"Orange hat",pic:"🐧🧡🎩",ok:true},{t:"Blue hat",pic:"🐧💙🎩"},{t:"Purple hat",pic:"🐧💜🎩"},{t:"Green hat",pic:"🐧💚🎩"}]},
-  {conj:"if", sentence:"If it is your birthday, choose the cake with three candles.", plain:"If it is your birthday, choose the cake with three candles.", q:"Which cake has THREE candles?", choices:[{t:"3 candles",pic:"🎂🕯️🕯️🕯️",ok:true},{t:"1 candle",pic:"🎂🕯️"},{t:"2 candles",pic:"🎂🕯️🕯️"},{t:"4 candles",pic:"🎂🕯️🕯️🕯️🕯️"}]},
-  {conj:"although", sentence:"Although the sun is out, choose the frog with the umbrella.", plain:"Although the sun is out, choose the frog with the umbrella.", q:"Which frog has the UMBRELLA?", choices:[{t:"Umbrella",pic:"🐸☂️",ok:true},{t:"Top hat",pic:"🐸🎩"},{t:"Sunglasses",pic:"🐸🕶️"},{t:"Flower",pic:"🐸🌸"}]},
-  {conj:"so that", sentence:"Choose the monkey with the banana, so that it can eat a snack.", plain:"Choose the monkey with the banana, so that it can eat a snack.", q:"Which monkey has the BANANA?", choices:[{t:"Banana",pic:"🐵🍌",ok:true},{t:"Apple",pic:"🐵🍎"},{t:"Grapes",pic:"🐵🍇"},{t:"Peanuts",pic:"🐵🥜"}]},
-  {conj:"because", sentence:"Because she loves to read, choose the girl with the book.", plain:"Because she loves to read, choose the girl with the book.", q:"Which girl has the BOOK?", choices:[{t:"Book",pic:"👧📖",ok:true},{t:"Paint palette",pic:"👧🎨"},{t:"Soccer ball",pic:"👧⚽"},{t:"Violin",pic:"👧🎻"}]},
-  {conj:"before", sentence:"Before you go outside, choose the bear with the yellow rain boots.", plain:"Before you go outside, choose the bear with the yellow rain boots.", q:"Which bear has the YELLOW boots?", choices:[{t:"Yellow boots",pic:"🐻💛👢",ok:true},{t:"Red boots",pic:"🐻❤️👢"},{t:"Blue boots",pic:"🐻💙👢"},{t:"Green boots",pic:"🐻💚👢"}]},
-  {conj:"after", sentence:"After school, choose the girl riding the red bike.", plain:"After school, choose the girl riding the red bike.", q:"Which girl is riding the RED bike?", choices:[{t:"Red bike",pic:"👧❤️🚲",ok:true},{t:"Blue bike",pic:"👧💙🚲"},{t:"Green bike",pic:"👧💚🚲"},{t:"Yellow bike",pic:"👧💛🚲"}]},
-  {conj:"when", sentence:"When the music plays, choose the girl with the microphone.", plain:"When the music plays, choose the girl with the microphone.", q:"Which girl has the MICROPHONE?", choices:[{t:"Microphone",pic:"👧🎤",ok:true},{t:"Guitar",pic:"👧🎸"},{t:"Drum",pic:"👧🥁"},{t:"Trumpet",pic:"👧🎺"}]},
-  {conj:"if", sentence:"If the wind is blowing, choose the kid flying the purple kite.", plain:"If the wind is blowing, choose the kid flying the purple kite.", q:"Which kid is flying the PURPLE kite?", choices:[{t:"Purple kite",pic:"🧒💜🪁",ok:true},{t:"Red kite",pic:"🧒❤️🪁"},{t:"Blue kite",pic:"🧒💙🪁"},{t:"Green kite",pic:"🧒💚🪁"}]},
-  {conj:"although", sentence:"Although it is summer, choose the snowman with the carrot nose.", plain:"Although it is summer, choose the snowman with the carrot nose.", q:"Which snowman has the CARROT nose?", choices:[{t:"Carrot nose",pic:"⛄🥕",ok:true},{t:"Top hat",pic:"⛄🎩"},{t:"Scarf",pic:"⛄🧣"},{t:"Mittens",pic:"⛄🧤"}]}
+  {scene:"manBall", plain:"Choose the man who is standing next to the soccer ball.", q:"Tap card A, B, C, or D.", choices:[{t:"Next to the soccer ball",v:"nextSoccer",ok:true},{t:"Standing on the beach ball",v:"onBeach"},{t:"Next to the beach ball",v:"nextBeach"},{t:"Standing on the soccer ball",v:"onSoccer"}]},
+  {scene:"girlBackpack", plain:"Choose the girl who has the pink backpack.", q:"Tap card A, B, C, or D.", choices:[{t:"Pink backpack",v:"pink",ok:true},{t:"Blue backpack",v:"blue"},{t:"Yellow backpack",v:"yellow"},{t:"Green backpack",v:"green"}]},
+  {scene:"catSleep", plain:"Choose the cat that is black and sleeping on the floor.", q:"Tap card A, B, C, or D.", choices:[{t:"Black, sleeping, on the floor",v:"blackSleepFloor",ok:true},{t:"Black, awake, on the floor",v:"blackAwakeFloor"},{t:"White, sleeping, on the floor",v:"whiteSleep"},{t:"Black, sleeping, on the bed",v:"blackSleepBed"}]},
+  {scene:"girlHead", plain:"Choose the girl who is wearing sunglasses.", q:"Tap card A, B, C, or D.", choices:[{t:"Wearing sunglasses",v:"sunglasses",ok:true},{t:"Wearing a cap",v:"cap"},{t:"Wearing a bow",v:"bow"},{t:"Wearing a sun hat",v:"sunhat"}]},
+  {scene:"boyBall", plain:"Choose the boy who is holding the beach ball.", q:"Tap card A, B, C, or D.", choices:[{t:"Holding the beach ball",v:"beach",ok:true},{t:"Holding the basketball",v:"basket"},{t:"Holding the soccer ball",v:"soccer"},{t:"Holding the tennis ball",v:"tennis"}]},
+  {scene:"dogTable", plain:"Choose the dog that is brown and sitting under the table.", q:"Tap card A, B, C, or D.", choices:[{t:"Brown, sitting, under the table",v:"brownSitUnder",ok:true},{t:"Brown, standing, under the table",v:"brownStandUnder"},{t:"White, sitting, under the table",v:"whiteSit"},{t:"Brown, sitting, on the rug",v:"brownSitRug"}]},
+  {scene:"bunnyHold", plain:"Choose the bunny who is holding the carrot.", q:"Tap card A, B, C, or D.", choices:[{t:"Holding the carrot",v:"carrot",ok:true},{t:"Holding the flower",v:"flower"},{t:"Holding the balloon",v:"balloon"},{t:"Holding the book",v:"book"}]},
+  {scene:"girlSwim", plain:"Choose the girl who has the swim ring around her waist.", q:"Tap card A, B, C, or D.", choices:[{t:"Swim ring",v:"ring",ok:true},{t:"Basketball",v:"basket"},{t:"Backpack",v:"backpack"},{t:"Teddy bear",v:"teddy"}]},
+  {scene:"boyHold", plain:"Choose the boy who is holding the toothbrush.", q:"Tap card A, B, C, or D.", choices:[{t:"Holding the toothbrush",v:"toothbrush",ok:true},{t:"Holding the book",v:"book"},{t:"Holding the teddy bear",v:"teddy"},{t:"Holding the cup of milk",v:"milk"}]},
+  {scene:"clownBalloon", plain:"Choose the clown who is holding the green balloon.", q:"Tap card A, B, C, or D.", choices:[{t:"Green balloon",v:"green",ok:true},{t:"Red balloon",v:"red"},{t:"Blue balloon",v:"blue"},{t:"Yellow balloon",v:"yellow"}]},
+  {scene:"penguinHat", plain:"Choose the penguin that is wearing the orange hat.", q:"Tap card A, B, C, or D.", choices:[{t:"Orange hat",v:"orange",ok:true},{t:"Blue hat",v:"blue"},{t:"Purple hat",v:"purple"},{t:"Green hat",v:"green"}]},
+  {scene:"cakeCandles", plain:"Choose the cake that has three candles.", q:"Tap card A, B, C, or D.", choices:[{t:"Three candles",v:"3",ok:true},{t:"One candle",v:"1"},{t:"Two candles",v:"2"},{t:"Four candles",v:"4"}]},
+  {scene:"frogItem", plain:"Choose the frog who is holding the umbrella.", q:"Tap card A, B, C, or D.", choices:[{t:"Holding the umbrella",v:"umbrella",ok:true},{t:"Wearing a top hat",v:"tophat"},{t:"Wearing sunglasses",v:"sunglasses"},{t:"Holding a flower",v:"flower"}]},
+  {scene:"monkeyFood", plain:"Choose the monkey who is eating a banana.", q:"Tap card A, B, C, or D.", choices:[{t:"Eating a banana",v:"banana",ok:true},{t:"Eating an apple",v:"apple"},{t:"Eating grapes",v:"grapes"},{t:"Eating an orange",v:"orange"}]},
+  {scene:"girlActivity", plain:"Choose the girl who is reading a book.", q:"Tap card A, B, C, or D.", choices:[{t:"Reading a book",v:"book",ok:true},{t:"Holding a paint palette",v:"paint"},{t:"Holding a soccer ball",v:"soccer"},{t:"Holding a violin",v:"violin"}]},
+  {scene:"bearBoots", plain:"Choose the bear that is wearing yellow boots.", q:"Tap card A, B, C, or D.", choices:[{t:"Yellow boots",v:"yellow",ok:true},{t:"Red boots",v:"red"},{t:"Blue boots",v:"blue"},{t:"Green boots",v:"green"}]},
+  {scene:"girlBike", plain:"Choose the girl who is riding the red bike.", q:"Tap card A, B, C, or D.", choices:[{t:"Red bike",v:"red",ok:true},{t:"Blue bike",v:"blue"},{t:"Green bike",v:"green"},{t:"Yellow bike",v:"yellow"}]},
+  {scene:"girlMusic", plain:"Choose the girl who is singing into the microphone.", q:"Tap card A, B, C, or D.", choices:[{t:"Singing into the microphone",v:"mic",ok:true},{t:"Playing the guitar",v:"guitar"},{t:"Playing the drum",v:"drum"},{t:"Playing the trumpet",v:"trumpet"}]},
+  {scene:"kidKite", plain:"Choose the kid who is flying the purple kite.", q:"Tap card A, B, C, or D.", choices:[{t:"Purple kite",v:"purple",ok:true},{t:"Red kite",v:"red"},{t:"Blue kite",v:"blue"},{t:"Green kite",v:"green"}]},
+  {scene:"snowman", plain:"Choose the snowman who has a carrot nose.", q:"Tap card A, B, C, or D.", choices:[{t:"Carrot nose",v:"carrot",ok:true},{t:"Top hat",v:"tophat"},{t:"Scarf",v:"scarf"},{t:"Mittens",v:"mittens"}]}
 ];
 
 var PRAISE = ["Amazing! 🌟","You got it! 🎉","Super work! ⭐","Way to go! 🏆","Brilliant! 💡","Fantastic! 🌈"];
+var LETTERS = ["A","B","C","D"];
 var state = { order:[], idx:0, score:0, stars:0, unlocked:false, answered:false, firstTry:true };
 
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function $(id){ return document.getElementById(id); }
 
-/* tiny cheerful beeps (WebAudio, created on first tap for iPad Safari) */
 var AC=null;
 function tone(f,t0,d,type){
   try{
@@ -265,12 +411,6 @@ function speak(text){
   }catch(e){}
 }
 
-function highlightConj(text, conj){
-  var esc=text.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  var re=new RegExp("\\b("+conj+")\\b","i");
-  return esc.replace(re,'<span class="conj">$1</span>');
-}
-
 function startGame(){
   state.order=shuffle(ROUNDS.slice());
   state.idx=0; state.score=0; state.stars=0;
@@ -289,24 +429,24 @@ function showRound(){
   state.unlocked=false; state.answered=false; state.firstTry=true;
   $("roundLabel").textContent="Round "+(state.idx+1)+" of 20";
   $("barFill").style.width=((state.idx)/20*100)+"%";
-  $("conjLabel").textContent="Joining word: "+r.conj;
-  $("sentenceText").innerHTML=highlightConj(r.plain, r.conj);
+  $("sentenceText").textContent=r.plain;
   $("questionText").textContent=r.q;
   var said=$("saidBtn");
   said.disabled=false; said.classList.remove("done"); said.textContent="🎤 I said it!";
-  $("sayBox").style.opacity="1";
   $("lockedNote").classList.remove("hidden");
   var fb=$("feedback"); fb.className="feedback"; fb.textContent="";
   $("nextBtn").classList.remove("show");
   $("nextBtn").textContent = state.idx===19 ? "See My Results 🏆" : "Next ➜";
   var box=$("choices"); box.innerHTML="";
   var choices=shuffle(r.choices.slice());
-  choices.forEach(function(c){
+  choices.forEach(function(c, i){
     var b=document.createElement("button");
     b.type="button"; b.className="choice"; b.disabled=true;
-    b.setAttribute("aria-label",c.t);
-    b.innerHTML='<span class="pic" aria-hidden="true">'+c.pic+'</span><span class="cap"></span>';
-    b.querySelector(".cap").textContent=c.t;
+    b.setAttribute("aria-label","Card "+LETTERS[i]+": "+c.t);
+    var letter=document.createElement("span"); letter.className="letter"; letter.setAttribute("aria-hidden","true"); letter.textContent=LETTERS[i];
+    var scene=document.createElement("span"); scene.className="scene"; scene.setAttribute("aria-hidden","true"); scene.innerHTML=renderScene(r.scene, c.v);
+    var cap=document.createElement("span"); cap.className="cap"; cap.textContent=c.t;
+    b.appendChild(letter); b.appendChild(scene); b.appendChild(cap);
     b.addEventListener("click",function(){ pick(b,c); });
     box.appendChild(b);
   });
@@ -331,6 +471,7 @@ function pick(btn, choice){
     btn.classList.add("correct");
     var btns=$("choices").querySelectorAll(".choice");
     for(var i=0;i<btns.length;i++) btns[i].disabled=true;
+    btn.disabled=true;
     if(state.firstTry){ state.score++; state.stars++; updateStars(); }
     fb.className="feedback show good";
     fb.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]+(state.firstTry?" +1 star!":"");
@@ -341,7 +482,7 @@ function pick(btn, choice){
     btn.classList.add("wrong"); btn.disabled=true;
     state.firstTry=false;
     fb.className="feedback show try";
-    fb.textContent="Good try! 💪 Listen again and pick another answer.";
+    fb.textContent="Good try! 💪 Listen again and pick another card.";
     buzz();
   }
 }
@@ -377,8 +518,8 @@ function showResults(){
   $("goalFill").style.width=pct+"%";
   var box=$("goalBox");
   if(pct>=90){ box.className="goal-box hit"; $("goalText").textContent="🎯 You hit the goal — 90%! You understand complex sentences like a superstar!"; cheer(); burst(); }
-  else if(pct>=70){ box.className="goal-box close"; $("goalText").textContent="So close to the 90% goal! Keep practicing those joining words and you will get there!"; }
-  else { box.className="goal-box close"; $("goalText").textContent="Great effort! The goal is 90% — play again and watch for because, before, after, when, if, although, and so that."; }
+  else if(pct>=70){ box.className="goal-box close"; $("goalText").textContent="So close to the 90% goal! Keep practicing — listen for every detail in the direction!"; }
+  else { box.className="goal-box close"; $("goalText").textContent="Great effort! The goal is 90% — play again and listen for every detail: who, what color, doing what, and where."; }
   window.scrollTo(0,0);
 }
 
