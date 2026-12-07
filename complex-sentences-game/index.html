@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#7c5cff" />
+<link rel="icon" href="data:," />
+<title>Complex Sentences Game</title>
+<style>
+  :root{
+    --bg:#fff7e6;
+    --ink:#25315b;
+    --muted:#5b6690;
+    --card:#ffffff;
+    --purple:#7c5cff;
+    --purple-dark:#5f3fe0;
+    --teal:#00b8a9;
+    --teal-dark:#009688;
+    --sun:#ffb703;
+    --coral:#ff6b6b;
+    --pink:#ff8fab;
+    --sky:#4cc9f0;
+    --green:#2ec4b6;
+    --radius:28px;
+    --shadow:0 10px 30px rgba(37,49,91,.14);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:ui-rounded,"Comic Sans MS","Chalkboard SE","Segoe UI",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(700px 340px at 8% -60px, #ffe29a 0, transparent 60%),
+      radial-gradient(700px 380px at 100% 0, #ffc8dd 0, transparent 55%),
+      radial-gradient(800px 500px at 50% 110%, #a2d2ff 0, transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100dvh;
+    padding:16px 14px 36px;
+  }
+  button{font-family:inherit;cursor:pointer;min-height:52px}
+  .wrap{max-width:860px;margin:0 auto}
+  /* Header */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;letter-spacing:.01em}
+  .brand-badge{width:46px;height:46px;border-radius:14px;background:var(--purple);display:grid;place-items:center;font-size:1.5rem;box-shadow:var(--shadow);flex:0 0 auto}
+  .stars-pill{background:#fff;border:3px solid #ffe29a;border-radius:999px;padding:8px 14px;font-weight:900;font-size:1.05rem;box-shadow:var(--shadow);white-space:nowrap}
+  /* Cards */
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px;border:3px solid #fff}
+  /* Start */
+  .hero{text-align:center;padding:30px 22px 26px}
+  .hero-emoji{font-size:4.2rem;line-height:1}
+  h1{font-size:2.15rem;line-height:1.05;margin:12px 0 8px;font-weight:900}
+  h1 .hl{color:var(--purple)}
+  .sub{font-size:1.12rem;line-height:1.45;color:var(--muted);max-width:560px;margin:0 auto}
+  .word-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
+  .chip{border-radius:999px;padding:8px 14px;font-weight:900;font-size:.98rem;color:#fff}
+  .how{background:#f3f0ff;border:2px dashed #c9bcff;border-radius:20px;padding:14px 16px;margin:18px auto 0;max-width:560px;text-align:left}
+  .how p{margin:6px 0;font-size:1.02rem;line-height:1.45}
+  .big-btn{border:none;border-radius:999px;background:var(--purple);color:#fff;font-weight:900;font-size:1.3rem;padding:16px 34px;box-shadow:0 8px 0 var(--purple-dark), var(--shadow);width:100%;max-width:420px}
+  .big-btn:active{transform:translateY(4px);box-shadow:0 4px 0 var(--purple-dark)}
+  .start-wrap{text-align:center;margin-top:20px}
+  /* Progress */
+  .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .round-label{font-weight:900;font-size:1rem;white-space:nowrap;background:#fff;border-radius:999px;padding:8px 14px;box-shadow:var(--shadow)}
+  .bar{flex:1;height:16px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 2px #eee, var(--shadow)}
+  .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--sky));border-radius:999px;transition:width .4s ease}
+  /* Sentence */
+  .conj-label{display:inline-block;background:var(--sun);color:#5b3a00;font-weight:900;border-radius:999px;padding:6px 14px;font-size:.95rem;margin-bottom:12px}
+  .sentence{font-size:1.75rem;line-height:1.3;font-weight:900;text-align:center;margin:4px 0 6px}
+  .sentence .conj{color:var(--purple);text-decoration:underline;text-decoration-color:#ffd166;text-decoration-thickness:5px;text-underline-offset:4px}
+  .listen-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .listen-btn{border:3px solid var(--sky);background:#eaf8ff;color:#0b5f7a;border-radius:999px;font-weight:900;font-size:1.05rem;padding:10px 20px;min-height:54px}
+  .say-box{margin-top:18px;background:#fff8e1;border:3px solid #ffe29a;border-radius:22px;padding:16px;text-align:center}
+  .say-box p{margin:0 0 12px;font-weight:800;font-size:1.08rem;line-height:1.4}
+  .said-btn{border:none;background:var(--teal);color:#fff;border-radius:999px;font-weight:900;font-size:1.25rem;padding:14px 30px;box-shadow:0 6px 0 var(--teal-dark);width:100%;max-width:380px;min-height:60px}
+  .said-btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--teal-dark)}
+  .said-btn.done{background:var(--green);box-shadow:none}
+  /* Question */
+  .question{font-size:1.45rem;font-weight:900;line-height:1.3;text-align:center;margin:22px 0 14px}
+  .choices{display:grid;gap:12px}
+  @media(min-width:640px){.choices{grid-template-columns:1fr}}
+  .choice{border:3px solid #e6e2ff;background:#fbfaff;border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;font-size:1.22rem;font-weight:800;line-height:1.3;color:var(--ink);min-height:76px;width:100%}
+  .choice .pic{font-size:2rem;line-height:1;flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;background:#fff;border-radius:16px;box-shadow:0 3px 10px rgba(37,49,91,.10)}
+  .choice:not(:disabled):active{transform:scale(.99)}
+  .choice:disabled{opacity:.45;cursor:not-allowed}
+  .choice.correct{border-color:var(--green);background:#e6fffb;opacity:1}
+  .choice.wrong{border-color:var(--coral);background:#fff0f0;opacity:1}
+  .locked-note{text-align:center;color:var(--muted);font-weight:800;margin-top:10px;font-size:1rem}
+  /* Feedback */
+  .feedback{display:none;margin-top:16px;border-radius:22px;padding:16px;text-align:center;font-weight:900;font-size:1.25rem;line-height:1.35}
+  .feedback.show{display:block}
+  .feedback.good{background:#e6fffb;border:3px solid var(--green);color:#0b5e57}
+  .feedback.try{background:#fff4e5;border:3px solid var(--sun);color:#7a4d00;font-size:1.1rem}
+  .next-btn{display:none;margin-top:14px;border:none;background:var(--purple);color:#fff;border-radius:999px;font-weight:900;font-size:1.2rem;padding:14px 28px;width:100%;min-height:58px;box-shadow:0 6px 0 var(--purple-dark)}
+  .next-btn.show{display:block}
+  /* Results */
+  .results{text-align:center;padding:30px 22px}
+  .big-stars{font-size:2.6rem;letter-spacing:.08em;line-height:1.2}
+  .score-big{font-size:3.2rem;font-weight:900;line-height:1;margin:10px 0 2px}
+  .score-sub{color:var(--muted);font-weight:800;font-size:1.05rem}
+  .goal-box{margin:18px auto 0;max-width:520px;border-radius:20px;padding:16px;font-weight:900;font-size:1.12rem;line-height:1.45}
+  .goal-box.hit{background:#e6fffb;border:3px solid var(--green);color:#0b5e57}
+  .goal-box.close{background:#fff8e1;border:3px solid #ffe29a;color:#7a4d00}
+  .goal-bar{height:18px;background:#eee;border-radius:999px;overflow:hidden;margin-top:12px;position:relative}
+  .goal-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--sky))}
+  .goal-marker{position:absolute;top:-2px;bottom:-2px;left:90%;width:4px;background:var(--coral);border-radius:2px}
+  .goal-marker-label{font-size:.85rem;color:var(--coral);font-weight:900;margin-top:6px}
+  .hidden{display:none !important}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+  .confetti span{position:absolute;top:-20px;font-size:1.4rem;animation:fall 1.6s ease-in forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(320deg);opacity:.9}}
+  @media(max-width:480px){
+    .sentence{font-size:1.45rem}
+    .question{font-size:1.25rem}
+    .choice{font-size:1.08rem;min-height:72px}
+    h1{font-size:1.8rem}
+    .score-big{font-size:2.6rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .confetti span{animation:none;display:none}
+    *{transition:none !important}
+  }
+</style>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Complex Sentences"></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><span class="brand-badge" aria-hidden="true">🧩</span><span>Complex Sentences</span></div>
+    <div class="stars-pill" id="starsPill" aria-label="Stars earned">⭐ 0</div>
+  </div>
+
+  <!-- START -->
+  <section id="startScreen">
+    <div class="card hero">
+      <div class="hero-emoji" aria-hidden="true">🧩💬⭐</div>
+      <h1>Listen, Say It, <span class="hl">Answer!</span></h1>
+      <p class="sub">Read a big sentence, say it out loud, then answer the question. Get the joining words right and earn stars!</p>
+      <div class="word-chips" aria-label="Joining words in this game">
+        <span class="chip" style="background:#ff6b6b">because</span>
+        <span class="chip" style="background:#7c5cff">before</span>
+        <span class="chip" style="background:#00b8a9">after</span>
+        <span class="chip" style="background:#f77f00">when</span>
+        <span class="chip" style="background:#118ab2">if</span>
+        <span class="chip" style="background:#9b5de5">although</span>
+        <span class="chip" style="background:#ef476f">so that</span>
+      </div>
+      <div class="how">
+        <p>👂 <strong>1.</strong> Listen to the sentence — tap the speaker as many times as you need.</p>
+        <p>🗣️ <strong>2.</strong> Say the whole sentence out loud, then tap <strong>“I said it!”</strong></p>
+        <p>👆 <strong>3.</strong> Answer the question — 20 rounds in all.</p>
+      </div>
+      <div class="start-wrap">
+        <button class="big-btn" id="startBtn" type="button">▶&nbsp; Start Game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="hidden">
+    <div class="progress-row">
+      <span class="round-label" id="roundLabel">Round 1 of 20</span>
+      <div class="bar" role="progressbar" aria-label="Game progress"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <div class="card">
+      <div style="text-align:center"><span class="conj-label" id="conjLabel">Joining word: because</span></div>
+      <p class="sentence" id="sentenceText"></p>
+      <div class="listen-row">
+        <button class="listen-btn" id="listenBtn" type="button">🔊 Listen to the sentence</button>
+      </div>
+      <div class="say-box" id="sayBox">
+        <p>🗣️ Say the whole sentence out loud first!<br>Then tap the button to unlock the answers.</p>
+        <button class="said-btn" id="saidBtn" type="button">🎤 I said it!</button>
+      </div>
+      <p class="question" id="questionText"></p>
+      <div class="choices" id="choices"></div>
+      <p class="locked-note" id="lockedNote">🔒 Answers are locked — say the sentence out loud first!</p>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <button class="next-btn" id="nextBtn" type="button">Next ➜</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultScreen" class="hidden">
+    <div class="card results">
+      <div class="hero-emoji" aria-hidden="true">🏆</div>
+      <h1 style="margin-bottom:2px">Great Playing!</h1>
+      <div class="big-stars" id="resultStars" aria-label="Stars earned">☆☆☆☆☆</div>
+      <div class="score-big" id="scoreBig">0%</div>
+      <div class="score-sub" id="scoreSub">0 out of 20 correct on the first try</div>
+      <div class="goal-box" id="goalBox">
+        <div id="goalText"></div>
+        <div class="goal-bar"><div class="goal-fill" id="goalFill" style="width:0%"></div><div class="goal-marker"></div></div>
+        <div class="goal-marker-label">▲ Goal: 90%</div>
+      </div>
+      <div class="start-wrap">
+        <button class="big-btn" id="againBtn" type="button">🔁 Play Again</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="confetti hidden" id="confetti" aria-hidden="true"></div>
+
+<script>
+var ROUNDS = [
+  {conj:"because", sentence:"The dog barked because the mailman came.", plain:"The dog barked because the mailman came.", q:"Why did the dog bark?", choices:[{t:"Because the mailman came",pic:"📬",ok:true},{t:"Because it was sleeping",pic:"😴"},{t:"Because it wanted a bath",pic:"🛁"}]},
+  {conj:"before", sentence:"Before you eat lunch, wash your hands.", plain:"Before you eat lunch, wash your hands.", q:"What do you do BEFORE lunch?", choices:[{t:"Wash your hands",pic:"🧼",ok:true},{t:"Go to sleep",pic:"🛏️"},{t:"Eat dessert",pic:"🍰"}]},
+  {conj:"after", sentence:"After it rains, we can see a rainbow.", plain:"After it rains, we can see a rainbow.", q:"When can we see a rainbow?", choices:[{t:"After it rains",pic:"🌈",ok:true},{t:"Before it rains",pic:"☀️"},{t:"In the middle of the night",pic:"🌙"}]},
+  {conj:"when", sentence:"When the bell rings, line up at the door.", plain:"When the bell rings, line up at the door.", q:"When do you line up at the door?", choices:[{t:"When the bell rings",pic:"🔔",ok:true},{t:"When you are eating",pic:"🍽️"},{t:"When you are swimming",pic:"🏊"}]},
+  {conj:"if", sentence:"If you feel cold, put on a warm jacket.", plain:"If you feel cold, put on a warm jacket.", q:"What should you do IF you feel cold?", choices:[{t:"Put on a warm jacket",pic:"🧥",ok:true},{t:"Eat ice cream",pic:"🍦"},{t:"Take off your shoes",pic:"👟"}]},
+  {conj:"although", sentence:"Although it was raining, Mia still played outside.", plain:"Although it was raining, Mia still played outside.", q:"What did Mia do ALTHOUGH it was raining?", choices:[{t:"She played outside",pic:"⚽",ok:true},{t:"She stayed in bed all day",pic:"🛏️"},{t:"She went swimming",pic:"🏊"}]},
+  {conj:"so that", sentence:"She tied her shoes so that she would not trip.", plain:"She tied her shoes so that she would not trip.", q:"Why did she tie her shoes?", choices:[{t:"So that she would not trip",pic:"👟",ok:true},{t:"So that she could eat lunch",pic:"🥪"},{t:"So that she could go to sleep",pic:"😴"}]},
+  {conj:"because", sentence:"The plant grew tall because it got water and sun.", plain:"The plant grew tall because it got water and sun.", q:"Why did the plant grow tall?", choices:[{t:"Because it got water and sun",pic:"🌱",ok:true},{t:"Because it watched TV",pic:"📺"},{t:"Because it wore a hat",pic:"🎩"}]},
+  {conj:"before", sentence:"Brush your teeth before you go to bed.", plain:"Brush your teeth before you go to bed.", q:"When do you brush your teeth?", choices:[{t:"Before going to bed",pic:"🪥",ok:true},{t:"After you wake up at lunch",pic:"🥪"},{t:"While you are sleeping",pic:"😴"}]},
+  {conj:"after", sentence:"After the movie ended, we went home.", plain:"After the movie ended, we went home.", q:"What happened AFTER the movie ended?", choices:[{t:"We went home",pic:"🏠",ok:true},{t:"We bought popcorn",pic:"🍿"},{t:"The movie started",pic:"🎬"}]},
+  {conj:"when", sentence:"The baby smiles when her mom sings a song.", plain:"The baby smiles when her mom sings a song.", q:"When does the baby smile?", choices:[{t:"When her mom sings",pic:"🎵",ok:true},{t:"When it is raining",pic:"🌧️"},{t:"When the dog barks",pic:"🐶"}]},
+  {conj:"if", sentence:"If the light is red, the cars must stop.", plain:"If the light is red, the cars must stop.", q:"What must cars do IF the light is red?", choices:[{t:"Stop",pic:"🛑",ok:true},{t:"Go faster",pic:"🏎️"},{t:"Honk and dance",pic:"💃"}]},
+  {conj:"although", sentence:"Although the box was heavy, Leo carried it by himself.", plain:"Although the box was heavy, Leo carried it by himself.", q:"What did Leo do ALTHOUGH the box was heavy?", choices:[{t:"He carried it by himself",pic:"📦",ok:true},{t:"He left it and ran away",pic:"🏃"},{t:"He took a nap on it",pic:"😴"}]},
+  {conj:"so that", sentence:"He whispered so that the baby would not wake up.", plain:"He whispered so that the baby would not wake up.", q:"Why did he whisper?", choices:[{t:"So that the baby would not wake up",pic:"🤫",ok:true},{t:"So that everyone could hear him",pic:"📢"},{t:"So that he could sing loudly",pic:"🎤"}]},
+  {conj:"because", sentence:"We stayed inside because there was a big storm.", plain:"We stayed inside because there was a big storm.", q:"Why did we stay inside?", choices:[{t:"Because there was a big storm",pic:"⛈️",ok:true},{t:"Because it was a sunny day",pic:"☀️"},{t:"Because we wanted ice cream",pic:"🍦"}]},
+  {conj:"before", sentence:"Put on sunscreen before you play at the beach.", plain:"Put on sunscreen before you play at the beach.", q:"What do you do BEFORE playing at the beach?", choices:[{t:"Put on sunscreen",pic:"🧴",ok:true},{t:"Build a snowman",pic:"⛄"},{t:"Go home and sleep",pic:"🛏️"}]},
+  {conj:"after", sentence:"Wash the dishes after you finish dinner.", plain:"Wash the dishes after you finish dinner.", q:"When do you wash the dishes?", choices:[{t:"After you finish dinner",pic:"🍽️",ok:true},{t:"Before you cook dinner",pic:"🍳"},{t:"While you are at school",pic:"🏫"}]},
+  {conj:"when", sentence:"When winter comes, snow falls from the sky.", plain:"When winter comes, snow falls from the sky.", q:"When does snow fall from the sky?", choices:[{t:"When winter comes",pic:"❄️",ok:true},{t:"When summer comes",pic:"🌞"},{t:"When you eat breakfast",pic:"🥞"}]},
+  {conj:"if", sentence:"If you practice every day, you will get better and better.", plain:"If you practice every day, you will get better and better.", q:"What happens IF you practice every day?", choices:[{t:"You will get better and better",pic:"⭐",ok:true},{t:"You will forget everything",pic:"🤔"},{t:"Nothing will ever change",pic:"🪨"}]},
+  {conj:"although", sentence:"Although she was tired, Ana finished her homework.", plain:"Although she was tired, Ana finished her homework.", q:"What did Ana do ALTHOUGH she was tired?", choices:[{t:"She finished her homework",pic:"📚",ok:true},{t:"She went straight to sleep",pic:"😴"},{t:"She played video games all night",pic:"🎮"}]}
+];
+
+var PRAISE = ["Amazing! 🌟","You got it! 🎉","Super work! ⭐","Way to go! 🏆","Brilliant! 💡","Fantastic! 🌈"];
+var state = { order:[], idx:0, score:0, stars:0, unlocked:false, answered:false, firstTry:true };
+
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function $(id){ return document.getElementById(id); }
+
+/* tiny cheerful beeps (WebAudio, created on first tap for iPad Safari) */
+var AC=null;
+function tone(f,t0,d,type){
+  try{
+    if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"sine"; o.frequency.value=f;
+    var now=AC.currentTime+t0;
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(0.18,now+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+d);
+    o.connect(g); g.connect(AC.destination); o.start(now); o.stop(now+d+0.05);
+  }catch(e){}
+}
+function cheer(){ tone(523,0,0.18); tone(659,0.12,0.18); tone(784,0.24,0.3); }
+function buzz(){ tone(196,0,0.22,"triangle"); }
+
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.rate=0.92; u.pitch=1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function highlightConj(text, conj){
+  var esc=text.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  var re=new RegExp("\\b("+conj+")\\b","i");
+  return esc.replace(re,'<span class="conj">$1</span>');
+}
+
+function startGame(){
+  state.order=shuffle(ROUNDS.slice());
+  state.idx=0; state.score=0; state.stars=0;
+  updateStars();
+  $("startScreen").classList.add("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("gameScreen").classList.remove("hidden");
+  showRound();
+  window.scrollTo(0,0);
+}
+
+function updateStars(){ $("starsPill").textContent="⭐ "+state.stars; }
+
+function showRound(){
+  var r=state.order[state.idx];
+  state.unlocked=false; state.answered=false; state.firstTry=true;
+  $("roundLabel").textContent="Round "+(state.idx+1)+" of 20";
+  $("barFill").style.width=((state.idx)/20*100)+"%";
+  $("conjLabel").textContent="Joining word: "+r.conj;
+  $("sentenceText").innerHTML=highlightConj(r.plain, r.conj);
+  $("questionText").textContent=r.q;
+  var said=$("saidBtn");
+  said.disabled=false; said.classList.remove("done"); said.textContent="🎤 I said it!";
+  $("sayBox").style.opacity="1";
+  $("lockedNote").classList.remove("hidden");
+  var fb=$("feedback"); fb.className="feedback"; fb.textContent="";
+  $("nextBtn").classList.remove("show");
+  $("nextBtn").textContent = state.idx===19 ? "See My Results 🏆" : "Next ➜";
+  var box=$("choices"); box.innerHTML="";
+  var choices=shuffle(r.choices.slice());
+  choices.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button"; b.className="choice"; b.disabled=true;
+    b.innerHTML='<span class="pic" aria-hidden="true">'+c.pic+'</span><span></span>';
+    b.querySelector("span:last-child").textContent=c.t;
+    b.addEventListener("click",function(){ pick(b,c); });
+    box.appendChild(b);
+  });
+}
+
+function unlock(){
+  if(state.unlocked) return;
+  state.unlocked=true;
+  var said=$("saidBtn");
+  said.classList.add("done"); said.textContent="✅ You said it! Now answer:";
+  $("lockedNote").classList.add("hidden");
+  var btns=$("choices").querySelectorAll(".choice");
+  for(var i=0;i<btns.length;i++) btns[i].disabled=false;
+  tone(660,0,0.12); tone(880,0.1,0.16);
+}
+
+function pick(btn, choice){
+  if(!state.unlocked || state.answered) return;
+  var fb=$("feedback");
+  if(choice.ok){
+    state.answered=true;
+    btn.classList.add("correct");
+    var btns=$("choices").querySelectorAll(".choice");
+    for(var i=0;i<btns.length;i++) btns[i].disabled=true;
+    if(state.firstTry){ state.score++; state.stars++; updateStars(); }
+    fb.className="feedback show good";
+    fb.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]+(state.firstTry?" +1 star!":"");
+    cheer(); burst();
+    $("barFill").style.width=((state.idx+1)/20*100)+"%";
+    $("nextBtn").classList.add("show");
+  } else {
+    btn.classList.add("wrong"); btn.disabled=true;
+    state.firstTry=false;
+    fb.className="feedback show try";
+    fb.textContent="Good try! 💪 Listen again and pick another answer.";
+    buzz();
+  }
+}
+
+function next(){
+  if(state.idx<19){ state.idx++; showRound(); window.scrollTo(0,0); }
+  else showResults();
+}
+
+function burst(){
+  var c=$("confetti"); c.innerHTML=""; c.classList.remove("hidden");
+  var bits=["⭐","🎉","🌟","🎈","✨"];
+  for(var i=0;i<16;i++){
+    var s=document.createElement("span");
+    s.textContent=bits[Math.floor(Math.random()*bits.length)];
+    s.style.left=(Math.random()*96)+"%";
+    s.style.animationDelay=(Math.random()*0.35)+"s";
+    c.appendChild(s);
+  }
+  setTimeout(function(){ c.classList.add("hidden"); c.innerHTML=""; },2200);
+}
+
+function showResults(){
+  $("gameScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+  var pct=Math.round(state.score/20*100);
+  $("scoreBig").textContent=pct+"%";
+  $("scoreSub").textContent=state.score+" out of 20 correct on the first try";
+  var filled=Math.round(pct/20);
+  var starsStr="";
+  for(var i=0;i<5;i++) starsStr += i<filled ? "⭐" : "☆";
+  $("resultStars").textContent=starsStr;
+  $("goalFill").style.width=pct+"%";
+  var box=$("goalBox");
+  if(pct>=90){ box.className="goal-box hit"; $("goalText").textContent="🎯 You hit the goal — 90%! You understand complex sentences like a superstar!"; cheer(); burst(); }
+  else if(pct>=70){ box.className="goal-box close"; $("goalText").textContent="So close to the 90% goal! Keep practicing those joining words and you will get there!"; }
+  else { box.className="goal-box close"; $("goalText").textContent="Great effort! The goal is 90% — play again and watch for because, before, after, when, if, although, and so that."; }
+  window.scrollTo(0,0);
+}
+
+$("startBtn").addEventListener("click",startGame);
+$("againBtn").addEventListener("click",startGame);
+$("saidBtn").addEventListener("click",unlock);
+$("nextBtn").addEventListener("click",next);
+$("listenBtn").addEventListener("click",function(){ speak(state.order[state.idx].plain); });
+</script>
+</body>
+</html>
