@@ -80,10 +80,11 @@
   .said-btn.done{background:var(--green);box-shadow:none}
   /* Question */
   .question{font-size:1.45rem;font-weight:900;line-height:1.3;text-align:center;margin:22px 0 14px}
-  .choices{display:grid;gap:12px}
-  @media(min-width:640px){.choices{grid-template-columns:1fr}}
-  .choice{border:3px solid #e6e2ff;background:#fbfaff;border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;font-size:1.22rem;font-weight:800;line-height:1.3;color:var(--ink);min-height:76px;width:100%}
-  .choice .pic{font-size:2rem;line-height:1;flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;background:#fff;border-radius:16px;box-shadow:0 3px 10px rgba(37,49,91,.10)}
+  .choices{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:700px){.choices{grid-template-columns:repeat(4,1fr)}}
+  .choice{border:4px solid #e6e2ff;background:#fbfaff;border-radius:24px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--ink);min-height:170px;width:100%}
+  .choice .pic{font-size:3.4rem;line-height:1.2;display:block;text-align:center;letter-spacing:2px;word-break:break-all}
+  .choice .cap{font-size:.92rem;font-weight:800;line-height:1.25;color:var(--muted)}
   .choice:not(:disabled):active{transform:scale(.99)}
   .choice:disabled{opacity:.45;cursor:not-allowed}
   .choice.correct{border-color:var(--green);background:#e6fffb;opacity:1}
@@ -115,7 +116,10 @@
   @media(max-width:480px){
     .sentence{font-size:1.45rem}
     .question{font-size:1.25rem}
-    .choice{font-size:1.08rem;min-height:72px}
+    .choices{gap:8px}
+    .choice{min-height:138px;padding:12px 4px 10px;border-radius:18px}
+    .choice .pic{font-size:2.5rem;letter-spacing:1px}
+    .choice .cap{font-size:.82rem}
     h1{font-size:1.8rem}
     .score-big{font-size:2.6rem}
   }
@@ -137,7 +141,7 @@
     <div class="card hero">
       <div class="hero-emoji" aria-hidden="true">🧩💬⭐</div>
       <h1>Listen, Say It, <span class="hl">Answer!</span></h1>
-      <p class="sub">Read a big sentence, say it out loud, then answer the question. Get the joining words right and earn stars!</p>
+      <p class="sub">Listen to the direction, say it out loud, then tap the PICTURE that matches what the sentence says. Get the joining words right and earn stars!</p>
       <div class="word-chips" aria-label="Joining words in this game">
         <span class="chip" style="background:#ff6b6b">because</span>
         <span class="chip" style="background:#7c5cff">before</span>
@@ -150,7 +154,7 @@
       <div class="how">
         <p>👂 <strong>1.</strong> Listen to the sentence — tap the speaker as many times as you need.</p>
         <p>🗣️ <strong>2.</strong> Say the whole sentence out loud, then tap <strong>“I said it!”</strong></p>
-        <p>👆 <strong>3.</strong> Answer the question — 20 rounds in all.</p>
+        <p>🖼️ <strong>3.</strong> Look at the 4 pictures — they are almost the same! Tap the ONE that matches the direction. 20 rounds in all.</p>
       </div>
       <div class="start-wrap">
         <button class="big-btn" id="startBtn" type="button">▶&nbsp; Start Game</button>
@@ -205,26 +209,26 @@
 
 <script>
 var ROUNDS = [
-  {conj:"because", sentence:"The dog barked because the mailman came.", plain:"The dog barked because the mailman came.", q:"Why did the dog bark?", choices:[{t:"Because the mailman came",pic:"📬",ok:true},{t:"Because it was sleeping",pic:"😴"},{t:"Because it wanted a bath",pic:"🛁"}]},
-  {conj:"before", sentence:"Before you eat lunch, wash your hands.", plain:"Before you eat lunch, wash your hands.", q:"What do you do BEFORE lunch?", choices:[{t:"Wash your hands",pic:"🧼",ok:true},{t:"Go to sleep",pic:"🛏️"},{t:"Eat dessert",pic:"🍰"}]},
-  {conj:"after", sentence:"After it rains, we can see a rainbow.", plain:"After it rains, we can see a rainbow.", q:"When can we see a rainbow?", choices:[{t:"After it rains",pic:"🌈",ok:true},{t:"Before it rains",pic:"☀️"},{t:"In the middle of the night",pic:"🌙"}]},
-  {conj:"when", sentence:"When the bell rings, line up at the door.", plain:"When the bell rings, line up at the door.", q:"When do you line up at the door?", choices:[{t:"When the bell rings",pic:"🔔",ok:true},{t:"When you are eating",pic:"🍽️"},{t:"When you are swimming",pic:"🏊"}]},
-  {conj:"if", sentence:"If you feel cold, put on a warm jacket.", plain:"If you feel cold, put on a warm jacket.", q:"What should you do IF you feel cold?", choices:[{t:"Put on a warm jacket",pic:"🧥",ok:true},{t:"Eat ice cream",pic:"🍦"},{t:"Take off your shoes",pic:"👟"}]},
-  {conj:"although", sentence:"Although it was raining, Mia still played outside.", plain:"Although it was raining, Mia still played outside.", q:"What did Mia do ALTHOUGH it was raining?", choices:[{t:"She played outside",pic:"⚽",ok:true},{t:"She stayed in bed all day",pic:"🛏️"},{t:"She went swimming",pic:"🏊"}]},
-  {conj:"so that", sentence:"She tied her shoes so that she would not trip.", plain:"She tied her shoes so that she would not trip.", q:"Why did she tie her shoes?", choices:[{t:"So that she would not trip",pic:"👟",ok:true},{t:"So that she could eat lunch",pic:"🥪"},{t:"So that she could go to sleep",pic:"😴"}]},
-  {conj:"because", sentence:"The plant grew tall because it got water and sun.", plain:"The plant grew tall because it got water and sun.", q:"Why did the plant grow tall?", choices:[{t:"Because it got water and sun",pic:"🌱",ok:true},{t:"Because it watched TV",pic:"📺"},{t:"Because it wore a hat",pic:"🎩"}]},
-  {conj:"before", sentence:"Brush your teeth before you go to bed.", plain:"Brush your teeth before you go to bed.", q:"When do you brush your teeth?", choices:[{t:"Before going to bed",pic:"🪥",ok:true},{t:"After you wake up at lunch",pic:"🥪"},{t:"While you are sleeping",pic:"😴"}]},
-  {conj:"after", sentence:"After the movie ended, we went home.", plain:"After the movie ended, we went home.", q:"What happened AFTER the movie ended?", choices:[{t:"We went home",pic:"🏠",ok:true},{t:"We bought popcorn",pic:"🍿"},{t:"The movie started",pic:"🎬"}]},
-  {conj:"when", sentence:"The baby smiles when her mom sings a song.", plain:"The baby smiles when her mom sings a song.", q:"When does the baby smile?", choices:[{t:"When her mom sings",pic:"🎵",ok:true},{t:"When it is raining",pic:"🌧️"},{t:"When the dog barks",pic:"🐶"}]},
-  {conj:"if", sentence:"If the light is red, the cars must stop.", plain:"If the light is red, the cars must stop.", q:"What must cars do IF the light is red?", choices:[{t:"Stop",pic:"🛑",ok:true},{t:"Go faster",pic:"🏎️"},{t:"Honk and dance",pic:"💃"}]},
-  {conj:"although", sentence:"Although the box was heavy, Leo carried it by himself.", plain:"Although the box was heavy, Leo carried it by himself.", q:"What did Leo do ALTHOUGH the box was heavy?", choices:[{t:"He carried it by himself",pic:"📦",ok:true},{t:"He left it and ran away",pic:"🏃"},{t:"He took a nap on it",pic:"😴"}]},
-  {conj:"so that", sentence:"He whispered so that the baby would not wake up.", plain:"He whispered so that the baby would not wake up.", q:"Why did he whisper?", choices:[{t:"So that the baby would not wake up",pic:"🤫",ok:true},{t:"So that everyone could hear him",pic:"📢"},{t:"So that he could sing loudly",pic:"🎤"}]},
-  {conj:"because", sentence:"We stayed inside because there was a big storm.", plain:"We stayed inside because there was a big storm.", q:"Why did we stay inside?", choices:[{t:"Because there was a big storm",pic:"⛈️",ok:true},{t:"Because it was a sunny day",pic:"☀️"},{t:"Because we wanted ice cream",pic:"🍦"}]},
-  {conj:"before", sentence:"Put on sunscreen before you play at the beach.", plain:"Put on sunscreen before you play at the beach.", q:"What do you do BEFORE playing at the beach?", choices:[{t:"Put on sunscreen",pic:"🧴",ok:true},{t:"Build a snowman",pic:"⛄"},{t:"Go home and sleep",pic:"🛏️"}]},
-  {conj:"after", sentence:"Wash the dishes after you finish dinner.", plain:"Wash the dishes after you finish dinner.", q:"When do you wash the dishes?", choices:[{t:"After you finish dinner",pic:"🍽️",ok:true},{t:"Before you cook dinner",pic:"🍳"},{t:"While you are at school",pic:"🏫"}]},
-  {conj:"when", sentence:"When winter comes, snow falls from the sky.", plain:"When winter comes, snow falls from the sky.", q:"When does snow fall from the sky?", choices:[{t:"When winter comes",pic:"❄️",ok:true},{t:"When summer comes",pic:"🌞"},{t:"When you eat breakfast",pic:"🥞"}]},
-  {conj:"if", sentence:"If you practice every day, you will get better and better.", plain:"If you practice every day, you will get better and better.", q:"What happens IF you practice every day?", choices:[{t:"You will get better and better",pic:"⭐",ok:true},{t:"You will forget everything",pic:"🤔"},{t:"Nothing will ever change",pic:"🪨"}]},
-  {conj:"although", sentence:"Although she was tired, Ana finished her homework.", plain:"Although she was tired, Ana finished her homework.", q:"What did Ana do ALTHOUGH she was tired?", choices:[{t:"She finished her homework",pic:"📚",ok:true},{t:"She went straight to sleep",pic:"😴"},{t:"She played video games all night",pic:"🎮"}]}
+  {conj:"before", sentence:"Before school, choose the girl with the pink backpack.", plain:"Before school, choose the girl with the pink backpack.", q:"Which girl has the PINK backpack?", choices:[{t:"Pink backpack",pic:"👧🩷🎒",ok:true},{t:"Blue backpack",pic:"👧💙🎒"},{t:"Yellow backpack",pic:"👧💛🎒"},{t:"Green backpack",pic:"👧💚🎒"}]},
+  {conj:"because", sentence:"Because it is raining, choose the boy with the umbrella.", plain:"Because it is raining, choose the boy with the umbrella.", q:"Which boy has the UMBRELLA?", choices:[{t:"Umbrella",pic:"👦☂️",ok:true},{t:"Cap",pic:"👦🧢"},{t:"Sunglasses",pic:"👦🕶️"},{t:"Backpack",pic:"👦🎒"}]},
+  {conj:"after", sentence:"After lunch, choose the cat with the red bow.", plain:"After lunch, choose the cat with the red bow.", q:"Which cat has the RED bow?", choices:[{t:"Red bow",pic:"🐱❤️🎀",ok:true},{t:"Blue bow",pic:"🐱💙🎀"},{t:"Yellow bow",pic:"🐱💛🎀"},{t:"Green bow",pic:"🐱💚🎀"}]},
+  {conj:"when", sentence:"When it is sunny, choose the girl wearing sunglasses.", plain:"When it is sunny, choose the girl wearing sunglasses.", q:"Which girl is wearing SUNGLASSES?", choices:[{t:"Sunglasses",pic:"👧🕶️",ok:true},{t:"Cap",pic:"👧🧢"},{t:"Bow",pic:"👧🎀"},{t:"Sun hat",pic:"👧👒"}]},
+  {conj:"if", sentence:"If you are going to the beach, choose the boy with the beach ball.", plain:"If you are going to the beach, choose the boy with the beach ball.", q:"Which boy has the BEACH BALL?", choices:[{t:"Beach ball",pic:"👦🏐",ok:true},{t:"Basketball",pic:"👦🏀"},{t:"Soccer ball",pic:"👦⚽"},{t:"Tennis ball",pic:"👦🎾"}]},
+  {conj:"although", sentence:"Although it is cold, choose the dog with the blue scarf.", plain:"Although it is cold, choose the dog with the blue scarf.", q:"Which dog has the BLUE scarf?", choices:[{t:"Blue scarf",pic:"🐶💙🧣",ok:true},{t:"Red scarf",pic:"🐶❤️🧣"},{t:"Yellow scarf",pic:"🐶💛🧣"},{t:"Green scarf",pic:"🐶💚🧣"}]},
+  {conj:"so that", sentence:"Choose the bunny holding the carrot, so that it can have a snack.", plain:"Choose the bunny holding the carrot, so that it can have a snack.", q:"Which bunny is holding the CARROT?", choices:[{t:"Carrot",pic:"🐰🥕",ok:true},{t:"Flower",pic:"🐰🌸"},{t:"Balloon",pic:"🐰🎈"},{t:"Book",pic:"🐰📖"}]},
+  {conj:"because", sentence:"Because she is going swimming, choose the girl with the swim ring.", plain:"Because she is going swimming, choose the girl with the swim ring.", q:"Which girl has the SWIM RING?", choices:[{t:"Swim ring",pic:"👧🛟",ok:true},{t:"Basketball",pic:"👧🏀"},{t:"Backpack",pic:"👧🎒"},{t:"Teddy bear",pic:"👧🧸"}]},
+  {conj:"before", sentence:"Before bed, choose the boy holding the toothbrush.", plain:"Before bed, choose the boy holding the toothbrush.", q:"Which boy is holding the TOOTHBRUSH?", choices:[{t:"Toothbrush",pic:"👦🪥",ok:true},{t:"Book",pic:"👦📖"},{t:"Teddy bear",pic:"👦🧸"},{t:"Cup of milk",pic:"👦🥛"}]},
+  {conj:"after", sentence:"After the party, choose the clown with the green balloon.", plain:"After the party, choose the clown with the green balloon.", q:"Which clown has the GREEN balloon?", choices:[{t:"Green balloon",pic:"🤡💚🎈",ok:true},{t:"Red balloon",pic:"🤡❤️🎈"},{t:"Blue balloon",pic:"🤡💙🎈"},{t:"Yellow balloon",pic:"🤡💛🎈"}]},
+  {conj:"when", sentence:"When it snows, choose the penguin with the orange hat.", plain:"When it snows, choose the penguin with the orange hat.", q:"Which penguin has the ORANGE hat?", choices:[{t:"Orange hat",pic:"🐧🧡🎩",ok:true},{t:"Blue hat",pic:"🐧💙🎩"},{t:"Purple hat",pic:"🐧💜🎩"},{t:"Green hat",pic:"🐧💚🎩"}]},
+  {conj:"if", sentence:"If it is your birthday, choose the cake with three candles.", plain:"If it is your birthday, choose the cake with three candles.", q:"Which cake has THREE candles?", choices:[{t:"3 candles",pic:"🎂🕯️🕯️🕯️",ok:true},{t:"1 candle",pic:"🎂🕯️"},{t:"2 candles",pic:"🎂🕯️🕯️"},{t:"4 candles",pic:"🎂🕯️🕯️🕯️🕯️"}]},
+  {conj:"although", sentence:"Although the sun is out, choose the frog with the umbrella.", plain:"Although the sun is out, choose the frog with the umbrella.", q:"Which frog has the UMBRELLA?", choices:[{t:"Umbrella",pic:"🐸☂️",ok:true},{t:"Top hat",pic:"🐸🎩"},{t:"Sunglasses",pic:"🐸🕶️"},{t:"Flower",pic:"🐸🌸"}]},
+  {conj:"so that", sentence:"Choose the monkey with the banana, so that it can eat a snack.", plain:"Choose the monkey with the banana, so that it can eat a snack.", q:"Which monkey has the BANANA?", choices:[{t:"Banana",pic:"🐵🍌",ok:true},{t:"Apple",pic:"🐵🍎"},{t:"Grapes",pic:"🐵🍇"},{t:"Peanuts",pic:"🐵🥜"}]},
+  {conj:"because", sentence:"Because she loves to read, choose the girl with the book.", plain:"Because she loves to read, choose the girl with the book.", q:"Which girl has the BOOK?", choices:[{t:"Book",pic:"👧📖",ok:true},{t:"Paint palette",pic:"👧🎨"},{t:"Soccer ball",pic:"👧⚽"},{t:"Violin",pic:"👧🎻"}]},
+  {conj:"before", sentence:"Before you go outside, choose the bear with the yellow rain boots.", plain:"Before you go outside, choose the bear with the yellow rain boots.", q:"Which bear has the YELLOW boots?", choices:[{t:"Yellow boots",pic:"🐻💛👢",ok:true},{t:"Red boots",pic:"🐻❤️👢"},{t:"Blue boots",pic:"🐻💙👢"},{t:"Green boots",pic:"🐻💚👢"}]},
+  {conj:"after", sentence:"After school, choose the girl riding the red bike.", plain:"After school, choose the girl riding the red bike.", q:"Which girl is riding the RED bike?", choices:[{t:"Red bike",pic:"👧❤️🚲",ok:true},{t:"Blue bike",pic:"👧💙🚲"},{t:"Green bike",pic:"👧💚🚲"},{t:"Yellow bike",pic:"👧💛🚲"}]},
+  {conj:"when", sentence:"When the music plays, choose the girl with the microphone.", plain:"When the music plays, choose the girl with the microphone.", q:"Which girl has the MICROPHONE?", choices:[{t:"Microphone",pic:"👧🎤",ok:true},{t:"Guitar",pic:"👧🎸"},{t:"Drum",pic:"👧🥁"},{t:"Trumpet",pic:"👧🎺"}]},
+  {conj:"if", sentence:"If the wind is blowing, choose the kid flying the purple kite.", plain:"If the wind is blowing, choose the kid flying the purple kite.", q:"Which kid is flying the PURPLE kite?", choices:[{t:"Purple kite",pic:"🧒💜🪁",ok:true},{t:"Red kite",pic:"🧒❤️🪁"},{t:"Blue kite",pic:"🧒💙🪁"},{t:"Green kite",pic:"🧒💚🪁"}]},
+  {conj:"although", sentence:"Although it is summer, choose the snowman with the carrot nose.", plain:"Although it is summer, choose the snowman with the carrot nose.", q:"Which snowman has the CARROT nose?", choices:[{t:"Carrot nose",pic:"⛄🥕",ok:true},{t:"Top hat",pic:"⛄🎩"},{t:"Scarf",pic:"⛄🧣"},{t:"Mittens",pic:"⛄🧤"}]}
 ];
 
 var PRAISE = ["Amazing! 🌟","You got it! 🎉","Super work! ⭐","Way to go! 🏆","Brilliant! 💡","Fantastic! 🌈"];
@@ -300,8 +304,9 @@ function showRound(){
   choices.forEach(function(c){
     var b=document.createElement("button");
     b.type="button"; b.className="choice"; b.disabled=true;
-    b.innerHTML='<span class="pic" aria-hidden="true">'+c.pic+'</span><span></span>';
-    b.querySelector("span:last-child").textContent=c.t;
+    b.setAttribute("aria-label",c.t);
+    b.innerHTML='<span class="pic" aria-hidden="true">'+c.pic+'</span><span class="cap"></span>';
+    b.querySelector(".cap").textContent=c.t;
     b.addEventListener("click",function(){ pick(b,c); });
     box.appendChild(b);
   });
