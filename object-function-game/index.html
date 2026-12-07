@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Object Function Game — What Is It For?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#e8f6ff;
+        --bg-dot:#cfeeff;
+        --card:#ffffff;
+        --ink:#17324a;
+        --ink-soft:#44617a;
+        --coral:#ff6b4a;
+        --coral-dark:#e8502f;
+        --teal:#0fb5a8;
+        --teal-dark:#078f86;
+        --sun:#ffc93c;
+        --sun-soft:#fff3cf;
+        --green:#2fbf71;
+        --green-soft:#e2f8ec;
+        --red-soft:#ffe9e4;
+        --choice-bg:#f2f9ff;
+        --choice-border:#cfe6f5;
+        --locked-bg:#eef2f5;
+        --shadow:0 10px 30px rgba(23,50,74,.14);
+        --radius-card:28px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#10222f;
+          --bg-dot:#1a3446;
+          --card:#1c3547;
+          --ink:#f2f8fc;
+          --ink-soft:#bcd4e4;
+          --choice-bg:#25465c;
+          --choice-border:#38627e;
+          --locked-bg:#2a4152;
+          --sun-soft:#4a3f1c;
+          --green-soft:#173f2c;
+          --red-soft:#4a2c26;
+          --shadow:0 10px 30px rgba(0,0,0,.4);
+        }
+      }
+      *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:
+          radial-gradient(var(--bg-dot) 2.2px, transparent 2.3px) 0 0/26px 26px,
+          var(--bg);
+        color:var(--ink);
+        min-height:100vh;
+      }
+      button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+      button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+      .wrap{max-width:680px;margin:0 auto;padding:16px 16px 40px}
+
+      /* ---------- Top bar ---------- */
+      .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+      .pill{
+        display:inline-flex;align-items:center;gap:6px;
+        background:var(--card);border-radius:999px;
+        padding:10px 16px;font-weight:900;font-size:17px;
+        box-shadow:0 3px 10px rgba(23,50,74,.10);
+        min-height:44px;
+      }
+      .pill.score{margin-left:auto;background:var(--sun);color:#4a3200}
+      .progress{
+        flex:1 1 100%;height:16px;border-radius:999px;
+        background:var(--card);box-shadow:inset 0 0 0 2px var(--choice-border);
+        overflow:hidden;
+      }
+      .progress > div{
+        height:100%;width:0%;border-radius:999px;
+        background:repeating-linear-gradient(45deg,var(--teal) 0 14px,#12c6b9 14px 28px);
+        transition:width .45s ease;
+      }
+
+      /* ---------- Cards & screens ---------- */
+      .card{
+        background:var(--card);border-radius:var(--radius-card);
+        box-shadow:var(--shadow);padding:22px 18px 24px;text-align:center;
+        position:relative;overflow:hidden;
+      }
+      .hidden{display:none !important}
+
+      h1,h2{font-family:"Fredoka","Nunito",sans-serif;margin:0;line-height:1.15}
+      .big-title{font-size:clamp(30px,7vw,42px);font-weight:700}
+      .subtitle{font-size:19px;font-weight:800;color:var(--ink-soft);margin:10px 6px 0;line-height:1.45}
+
+      /* ---------- Start screen ---------- */
+      .start-emoji{font-size:84px;line-height:1.1;margin:6px 0 2px}
+      .steps{display:flex;flex-direction:column;gap:10px;margin:22px auto 6px;max-width:440px;text-align:left}
+      .step{display:flex;align-items:center;gap:12px;background:var(--choice-bg);border:2px solid var(--choice-border);border-radius:18px;padding:12px 14px;font-size:18px;font-weight:900}
+      .step .num{
+        flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        background:var(--sun);color:#4a3200;font-family:"Fredoka",sans-serif;font-size:20px;font-weight:700;
+      }
+      .btn-main{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        min-height:68px;padding:14px 34px;margin-top:20px;
+        border-radius:999px;background:var(--coral);color:#fff;
+        font-family:"Fredoka",sans-serif;font-size:26px;font-weight:600;
+        box-shadow:0 6px 0 var(--coral-dark),0 12px 22px rgba(232,80,47,.28);
+        transition:transform .12s ease, box-shadow .12s ease;
+        width:100%;max-width:440px;
+      }
+      .btn-main:active{transform:translateY(4px);box-shadow:0 2px 0 var(--coral-dark),0 6px 12px rgba(232,80,47,.25)}
+
+      /* ---------- Game screen ---------- */
+      .pic-stage{
+        background:var(--sun-soft);border-radius:24px;
+        padding:14px 10px 10px;margin-bottom:6px;position:relative;
+      }
+      .pic-emoji{font-size:clamp(104px,30vw,148px);line-height:1.15;display:block}
+      .pic-svg{display:flex;justify-content:center;padding:6px 0}
+      .obj-name{font-family:"Fredoka",sans-serif;font-size:clamp(32px,8vw,42px);font-weight:700;margin-top:2px}
+      .question{font-family:"Fredoka",sans-serif;font-size:clamp(25px,6.4vw,32px);font-weight:600;margin:14px 0 4px}
+      .hear-btn{
+        display:inline-flex;align-items:center;gap:8px;min-height:48px;
+        padding:10px 20px;border-radius:999px;margin-top:8px;
+        background:var(--choice-bg);border:2px solid var(--choice-border);
+        font-size:18px;font-weight:900;color:var(--ink);
+      }
+      .hear-btn:active{transform:scale(.97)}
+
+      .say-box{
+        margin:18px auto 0;max-width:520px;
+        background:#eafaf7;border:2px dashed var(--teal);border-radius:20px;padding:14px;
+      }
+      @media (prefers-color-scheme: dark){.say-box{background:#173a38}}
+      .say-prompt{font-size:19px;font-weight:900;margin:0 0 10px}
+      .say-prompt .bubble{font-size:22px}
+      .btn-say{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        width:100%;min-height:66px;padding:12px 20px;border-radius:18px;
+        background:var(--teal);color:#fff;
+        font-family:"Fredoka",sans-serif;font-size:25px;font-weight:600;
+        box-shadow:0 5px 0 var(--teal-dark);
+        transition:transform .12s ease, box-shadow .12s ease;
+      }
+      .btn-say:active{transform:translateY(3px);box-shadow:0 2px 0 var(--teal-dark)}
+      .btn-say.done{background:var(--green);box-shadow:0 5px 0 #1e9e57;font-size:22px}
+
+      .choices{display:flex;flex-direction:column;gap:12px;margin-top:18px;position:relative}
+      .choices.locked::after{
+        content:"🔒 Say it out loud first!";
+        position:absolute;inset:auto 0 -6px 0;margin:auto;width:fit-content;height:fit-content;
+        background:var(--ink);color:#fff;font-weight:900;font-size:16px;
+        padding:9px 16px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25);
+        pointer-events:none;
+      }
+      .choice{
+        min-height:72px;padding:14px 18px;border-radius:20px;width:100%;
+        background:var(--choice-bg);border:3px solid var(--choice-border);
+        font-size:clamp(20px,5.4vw,24px);font-weight:900;color:var(--ink);
+        display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+        transition:transform .12s ease, background .15s ease, border-color .15s ease, opacity .2s ease;
+      }
+      .choice:not(:disabled):active{transform:scale(.98)}
+      .choice:disabled{cursor:default}
+      .choices.locked .choice{opacity:.45;filter:grayscale(.35)}
+      .choice.wrong-pick{background:var(--red-soft);border-color:#ffb4a2;opacity:.75;text-decoration:line-through}
+      .choice.right-pick{background:var(--green-soft);border-color:var(--green)}
+      .choices.unlocked .choice{animation:pop .3s ease both}
+      .choices.unlocked .choice:nth-child(2){animation-delay:.05s}
+      .choices.unlocked .choice:nth-child(3){animation-delay:.1s}
+      @keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}
+
+      .feedback{
+        margin-top:18px;border-radius:20px;padding:16px;font-size:21px;font-weight:900;line-height:1.4;min-height:24px;
+      }
+      .feedback.good{background:var(--green-soft);border:2px solid var(--green)}
+      .feedback.try{background:var(--red-soft);border:2px solid #ffb4a2}
+      .btn-next{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        width:100%;max-width:440px;min-height:66px;padding:12px 24px;margin-top:16px;
+        border-radius:999px;background:var(--coral);color:#fff;
+        font-family:"Fredoka",sans-serif;font-size:25px;font-weight:600;
+        box-shadow:0 5px 0 var(--coral-dark);
+      }
+      .btn-next:active{transform:translateY(3px);box-shadow:0 2px 0 var(--coral-dark)}
+
+      /* ---------- End screen ---------- */
+      .end-stars{font-size:52px;letter-spacing:4px;margin:8px 0 2px;line-height:1.2}
+      .end-score{font-family:"Fredoka",sans-serif;font-size:clamp(28px,7vw,38px);font-weight:700}
+      .end-msg{font-size:20px;font-weight:800;color:var(--ink-soft);line-height:1.45;margin:10px 8px 0}
+
+      /* ---------- Confetti stars ---------- */
+      .burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+      .burst span{position:absolute;font-size:30px;animation:burstFly 1s ease-out forwards}
+      @keyframes burstFly{
+        0%{transform:translate(0,0) scale(.5) rotate(0deg);opacity:1}
+        100%{transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(160deg);opacity:0}
+      }
+      .wiggle{animation:wiggle .45s ease}
+      @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- Top bar -->
+      <div class="topbar" id="topbar">
+        <span class="pill" id="roundPill">⭐ Ready to play</span>
+        <span class="pill score" id="scorePill">⭐ Score: 0</span>
+        <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+      </div>
+
+      <!-- START SCREEN -->
+      <section class="card" id="startScreen">
+        <div class="start-emoji" aria-hidden="true">🧸🪥📖</div>
+        <h1 class="big-title">What Is It For?</h1>
+        <p class="subtitle">Look at the picture, say what it is for out loud, then tap your answer!</p>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><span>👀 Look at the big picture</span></div>
+          <div class="step"><span class="num">2</span><span>🗣️ Say the answer out loud</span></div>
+          <div class="step"><span class="num">3</span><span>👆 Tap “I said it!” and pick your answer</span></div>
+        </div>
+        <button class="btn-main" id="startBtn" type="button">▶️ Let’s Play!</button>
+      </section>
+
+      <!-- GAME SCREEN -->
+      <section class="card hidden" id="gameScreen">
+        <div class="burst" id="burst" aria-hidden="true"></div>
+        <div class="pic-stage" id="picStage">
+          <span class="pic-emoji" id="picEmoji" aria-hidden="true"></span>
+          <span class="pic-svg hidden" id="picSvg" aria-hidden="true">
+            <!-- Towel illustration -->
+            <svg width="150" height="140" viewBox="0 0 150 140" role="img" aria-label="Towel">
+              <rect x="12" y="14" width="126" height="9" rx="4.5" fill="#a9743f"/>
+              <circle cx="14" cy="18" r="8" fill="#8a5a2e"/><circle cx="136" cy="18" r="8" fill="#8a5a2e"/>
+              <path d="M38 23 h74 v88 a10 10 0 0 1 -10 10 h-54 a10 10 0 0 1 -10 -10 z" fill="#2ec4b6"/>
+              <rect x="38" y="48" width="74" height="11" fill="#ffffff" opacity=".85"/>
+              <rect x="38" y="86" width="74" height="11" fill="#ffffff" opacity=".85"/>
+              <path d="M38 23 h14 v98 h-4 a10 10 0 0 1 -10 -10 z" fill="#25ab9e"/>
+            </svg>
+          </span>
+          <div class="obj-name" id="objName">Toothbrush</div>
+        </div>
+
+        <div class="question">What is it for? 🤔</div>
+        <button class="hear-btn" id="hearBtn" type="button">🔊 Hear the question</button>
+
+        <div class="say-box" id="sayBox">
+          <p class="say-prompt"><span class="bubble">💬</span> First — say it out loud: <br/>“A toothbrush is for…”</p>
+          <button class="btn-say" id="sayBtn" type="button">🗣️ I said it!</button>
+        </div>
+
+        <div class="choices locked" id="choices" role="group" aria-label="Answer choices"></div>
+
+        <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+        <button class="btn-next hidden" id="nextBtn" type="button">Next ➡️</button>
+      </section>
+
+      <!-- END SCREEN -->
+      <section class="card hidden" id="endScreen">
+        <div class="end-stars" id="endStars" aria-hidden="true">⭐⭐⭐</div>
+        <h2 class="big-title">All Done! 🎉</h2>
+        <p class="end-score" id="endScore">You got 0 out of 20!</p>
+        <p class="end-msg" id="endMsg">Great playing!</p>
+        <button class="btn-main" id="againBtn" type="button">🔁 Play Again</button>
+      </section>
+    </main>
+
+    <script>
+      // ---------------- Data: 20 common objects ----------------
+      var ITEMS = [
+        { name:"Toothbrush", art:"🪥", article:"A",  use:"brushing your teeth",   correct:"Brush your teeth",      wrong:["Eat soup", "Draw a picture"] },
+        { name:"Spoon",      art:"🥄", article:"A",  use:"eating soup",           correct:"Eat soup",              wrong:["Brush your hair", "Talk to a friend"] },
+        { name:"Cup",        art:"🥤", article:"A",  use:"drinking water",        correct:"Drink water",           wrong:["Sit on it", "Cut paper"] },
+        { name:"Chair",      art:"🪑", article:"A",  use:"sitting on",            correct:"Sit on it",             wrong:["Drink from it", "Wear it on your head"] },
+        { name:"Bed",        art:"🛏️", article:"A",  use:"sleeping in",           correct:"Sleep in it",           wrong:["Drive it to school", "Eat it for lunch"] },
+        { name:"Book",       art:"📖", article:"A",  use:"reading a story",       correct:"Read a story",          wrong:["Wash your hands", "Brush your teeth"] },
+        { name:"Pencil",     art:"✏️", article:"A",  use:"writing and drawing",   correct:"Write and draw",        wrong:["Drink water", "Sleep in it"] },
+        { name:"Scissors",   art:"✂️", article:"",   use:"cutting paper",         correct:"Cut paper",             wrong:["Eat cereal", "Wear them as shoes"], plural:true },
+        { name:"Soap",       art:"🧼", article:"",   use:"washing your hands",    correct:"Wash your hands",       wrong:["Read a story", "Bounce like a ball"] },
+        { name:"Towel",      art:"svg", article:"A", use:"drying off",            correct:"Dry yourself off",     wrong:["Eat it", "Drive it"] },
+        { name:"Shoe",       art:"👟", article:"A",  use:"wearing on your feet",  correct:"Wear on your feet",     wrong:["Drink from it", "Read it"] },
+        { name:"Hat",        art:"🧢", article:"A",  use:"wearing on your head",  correct:"Wear on your head",     wrong:["Eat soup with it", "Kick it like a ball"] },
+        { name:"Umbrella",   art:"☂️", article:"An", use:"staying dry in the rain", correct:"Stay dry in the rain", wrong:["Cook dinner", "Brush your teeth"] },
+        { name:"Key",        art:"🔑", article:"A",  use:"unlocking a door",      correct:"Unlock a door",         wrong:["Eat it", "Wash your hair"] },
+        { name:"Phone",      art:"📱", article:"A",  use:"talking to a friend",   correct:"Talk to a friend",      wrong:["Wash your hair", "Cut paper"] },
+        { name:"Ball",       art:"⚽", article:"A",  use:"throwing and catching", correct:"Throw and catch it",    wrong:["Drink water", "Sleep in it"] },
+        { name:"Car",        art:"🚗", article:"A",  use:"driving to places",     correct:"Drive to places",       wrong:["Read a story", "Wear it on your feet"] },
+        { name:"Plate",      art:"🍽️", article:"A",  use:"putting food on",       correct:"Put food on it",        wrong:["Brush your hair", "Unlock a door"] },
+        { name:"Brush",      art:"🪮", article:"A",  use:"brushing your hair",    correct:"Brush your hair",       wrong:["Eat soup", "Talk to a friend"] },
+        { name:"Backpack",   art:"🎒", article:"A",  use:"carrying your things",  correct:"Carry your things",     wrong:["Drink from it", "Cut paper"] }
+      ];
+
+      var PRAISE = ["Great job! 🎉","You did it! 🌟","Super work! 🎉","Way to go! 🌟","Amazing! 🎉","That’s right! 🌟"];
+
+      // ---------------- State ----------------
+      var order = [];       // shuffled items for this game
+      var idx = 0;          // current round index
+      var score = 0;        // first-try correct count
+      var unlocked = false; // choices unlocked after "I said it!"
+      var answered = false; // correct answer picked
+      var firstTry = true;  // no wrong pick yet this round
+      var audioCtx = null;
+
+      // ---------------- Helpers ----------------
+      function shuffle(arr){
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function el(id){ return document.getElementById(id); }
+      function current(){ return order[idx]; }
+
+      function sentenceFor(item){
+        if (item.plural) return "Scissors are for " + item.use + ".";
+        if (!item.article) return item.name + " is for " + item.use + ".";
+        return item.article + " " + item.name.toLowerCase() + " is for " + item.use + ".";
+      }
+      function sayPromptFor(item){
+        if (item.plural) return "“Scissors are for…”";
+        if (!item.article) return "“" + item.name + " is for…”";
+        return "“" + item.article + " " + item.name.toLowerCase() + " is for…”";
+      }
+
+      function speak(text){
+        try{
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.rate = 0.95; u.pitch = 1.1;
+          window.speechSynthesis.speak(u);
+        }catch(e){}
+      }
+
+      function tone(freq, start, dur){
+        try{
+          if (!audioCtx) return;
+          var o = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          o.type = "sine"; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.0001, audioCtx.currentTime + start);
+          g.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + start + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + start + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(audioCtx.currentTime + start);
+          o.stop(audioCtx.currentTime + start + dur + 0.05);
+        }catch(e){}
+      }
+      function happySound(){ tone(523,0,0.18); tone(659,0.12,0.18); tone(784,0.24,0.3); }
+      function gentleSound(){ tone(330,0,0.2); tone(262,0.16,0.28); }
+      function initAudio(){
+        try{
+          if (!audioCtx){
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        }catch(e){}
+      }
+
+      function starBurst(){
+        var burst = el("burst");
+        burst.innerHTML = "";
+        var glyphs = ["⭐","🎉","🌟","💛"];
+        for (var i = 0; i < 10; i++){
+          var s = document.createElement("span");
+          s.textContent = glyphs[i % glyphs.length];
+          s.style.left = (38 + Math.random() * 24) + "%";
+          s.style.top = "26%";
+          s.style.setProperty("--dx", (Math.random() * 260 - 130) + "px");
+          s.style.setProperty("--dy", (Math.random() * -170 - 30) + "px");
+          burst.appendChild(s);
+        }
+        setTimeout(function(){ burst.innerHTML = ""; }, 1100);
+      }
+
+      // ---------------- Game flow ----------------
+      function updateTopbar(){
+        if (order.length){
+          el("roundPill").textContent = "🧩 Round " + Math.min(idx + 1, order.length) + " of " + order.length;
+          el("progressFill").style.width = ((idx) / order.length * 100) + "%";
+        }
+        el("scorePill").textContent = "⭐ Score: " + score;
+      }
+
+      function startGame(){
+        initAudio();
+        order = shuffle(ITEMS);
+        idx = 0; score = 0;
+        el("startScreen").classList.add("hidden");
+        el("endScreen").classList.add("hidden");
+        el("gameScreen").classList.remove("hidden");
+        renderRound();
+      }
+
+      function renderRound(){
+        var item = current();
+        unlocked = false; answered = false; firstTry = true;
+
+        // Picture
+        if (item.art === "svg"){
+          el("picEmoji").classList.add("hidden");
+          el("picSvg").classList.remove("hidden");
+        } else {
+          el("picSvg").classList.add("hidden");
+          var pe = el("picEmoji");
+          pe.classList.remove("hidden");
+          pe.textContent = item.art;
+        }
+        el("objName").textContent = item.name;
+
+        // Say-it prompt
+        el("sayBox").querySelector(".say-prompt").innerHTML =
+          '<span class="bubble">💬</span> First — say it out loud: <br/>' + sayPromptFor(item);
+        var sayBtn = el("sayBtn");
+        sayBtn.disabled = false;
+        sayBtn.classList.remove("done");
+        sayBtn.textContent = "🗣️ I said it!";
+
+        // Choices (shuffled positions, locked)
+        var choices = shuffle([item.correct].concat(item.wrong));
+        var box = el("choices");
+        box.innerHTML = "";
+        box.className = "choices locked";
+        choices.forEach(function(text){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice";
+          b.textContent = text;
+          b.disabled = true;
+          b.setAttribute("data-correct", text === item.correct ? "1" : "0");
+          b.addEventListener("click", function(){ pickChoice(b); });
+          box.appendChild(b);
+        });
+
+        el("feedback").className = "feedback hidden";
+        el("feedback").textContent = "";
+        var nextBtn = el("nextBtn");
+        nextBtn.classList.add("hidden");
+        nextBtn.textContent = (idx === order.length - 1) ? "Finish 🏁" : "Next ➡️";
+
+        updateTopbar();
+        window.scrollTo(0, 0);
+      }
+
+      function unlockChoices(){
+        if (unlocked) return;
+        initAudio();
+        unlocked = true;
+        var sayBtn = el("sayBtn");
+        sayBtn.classList.add("done");
+        sayBtn.textContent = "🎉 Great talking! Now pick your answer 👇";
+        sayBtn.disabled = true;
+        var box = el("choices");
+        box.className = "choices unlocked";
+        var btns = box.querySelectorAll(".choice");
+        for (var i = 0; i < btns.length; i++) btns[i].disabled = false;
+        tone(659, 0, 0.15); tone(880, 0.1, 0.2);
+      }
+
+      function pickChoice(btn){
+        if (!unlocked || answered) return;
+        initAudio();
+        var item = current();
+        var fb = el("feedback");
+        if (btn.getAttribute("data-correct") === "1"){
+          answered = true;
+          btn.classList.add("right-pick");
+          var btns = el("choices").querySelectorAll(".choice");
+          for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+          if (firstTry) score++;
+          var praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+          fb.className = "feedback good";
+          fb.textContent = praise + " " + sentenceFor(item);
+          el("nextBtn").classList.remove("hidden");
+          el("progressFill").style.width = ((idx + 1) / order.length * 100) + "%";
+          updateScoreOnly();
+          happySound();
+          starBurst();
+          speak(sentenceFor(item));
+        } else {
+          firstTry = false;
+          btn.classList.add("wrong-pick");
+          btn.disabled = true;
+          fb.className = "feedback try";
+          fb.textContent = "Good try! 💪 Look at the picture and try again.";
+          gentleSound();
+          var stage = el("picStage");
+          stage.classList.remove("wiggle");
+          void stage.offsetWidth;
+          stage.classList.add("wiggle");
+        }
+      }
+
+      function updateScoreOnly(){
+        el("scorePill").textContent = "⭐ Score: " + score;
+      }
+
+      function nextRound(){
+        initAudio();
+        if (idx >= order.length - 1){ showEnd(); return; }
+        idx++;
+        renderRound();
+      }
+
+      function showEnd(){
+        el("gameScreen").classList.add("hidden");
+        el("endScreen").classList.remove("hidden");
+        el("roundPill").textContent = "🏁 All done!";
+        el("progressFill").style.width = "100%";
+        updateScoreOnly();
+        el("endScore").textContent = "You got " + score + " out of " + order.length + " on the first try!";
+        var stars, msg;
+        if (score >= 18){ stars = "⭐⭐⭐"; msg = "Wow, superstar! You really know what things are for! 🌟"; }
+        else if (score >= 12){ stars = "⭐⭐"; msg = "Great playing! You know so many things! Keep it up! 💛"; }
+        else if (score >= 6){ stars = "⭐"; msg = "Good work! Every game makes you stronger. Play again to find even more! 💪"; }
+        else { stars = "🌟"; msg = "You finished the whole game — that’s what counts! Play again and keep learning! 💛"; }
+        el("endStars").textContent = stars;
+        el("endMsg").textContent = msg;
+        happySound();
+        speak("All done! Great playing!");
+        window.scrollTo(0, 0);
+      }
+
+      // ---------------- Wiring ----------------
+      el("startBtn").addEventListener("click", startGame);
+      el("againBtn").addEventListener("click", startGame);
+      el("sayBtn").addEventListener("click", unlockChoices);
+      el("nextBtn").addEventListener("click", nextRound);
+      el("hearBtn").addEventListener("click", function(){
+        initAudio();
+        var item = current();
+        speak("What is " + (item.plural ? "scissors" : (item.article ? item.article.toLowerCase() + " " : "") + item.name.toLowerCase()) + " for?");
+      });
+    </script>
+  </body>
+</html>
