@@ -209,7 +209,7 @@
   .btn-again{background:var(--coral);color:#fff;box-shadow:0 6px 0 var(--coral-dark)}
   .btn-again:active{box-shadow:0 2px 0 var(--coral-dark)}
 </style>
-</head>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Qualitative Concepts"></head>
 <body>
 <div class="wrap">
 
@@ -218,7 +218,7 @@
     <div class="hero">
       <div class="hero-emoji" aria-hidden="true">🍋 🧸 🐘</div>
       <h1>Qualitative Concepts Game</h1>
-      <p class="subtitle">For <strong>Isabella Roman</strong> — practice describing words: taste, touch, size, temperature, wet &amp; dry, and same vs. different.</p>
+      <p class="subtitle">Practice describing words: taste, touch, size, temperature, wet &amp; dry, and same vs. different.</p>
       <div><span class="goal-pill">🎯 Goal: 90% accuracy &nbsp;•&nbsp; 20 rounds</span></div>
 
       <div class="concepts" aria-label="Concepts in this game">
@@ -565,16 +565,16 @@
     var msgEl = document.getElementById("final-msg");
     if(pct >= 90){
       starsEl.textContent = "⭐⭐⭐"; trophyEl.textContent = "🏆";
-      msgEl.textContent = "Wow, Isabella! You hit your goal — 90%! You are a qualitative concepts superstar! 🌟";
+      msgEl.textContent = "Wow! You hit your goal — 90%! You are a qualitative concepts superstar! 🌟";
     }else if(pct >= 70){
       starsEl.textContent = "⭐⭐☆"; trophyEl.textContent = "🎉";
-      msgEl.textContent = "Great work, Isabella! You're so close to your 90% goal — play again and practice a little more!";
+      msgEl.textContent = "Great work! You're so close to your 90% goal — play again and practice a little more!";
     }else if(pct >= 50){
       starsEl.textContent = "⭐☆☆"; trophyEl.textContent = "🌈";
-      msgEl.textContent = "Good effort, Isabella! These words take practice. Let's play again and grow those stars!";
+      msgEl.textContent = "Good effort! These words take practice. Let's play again and grow those stars!";
     }else{
       starsEl.textContent = "☆☆☆"; trophyEl.textContent = "💪";
-      msgEl.textContent = "You tried your best, Isabella! Every round is practice. Let's play again together!";
+      msgEl.textContent = "You tried your best! Every round is practice. Let's play again together!";
     }
 
     var rows = document.getElementById("breakdown-rows");
