@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Main Idea Jeopardy: Nonfiction</title>
+<title>Who, What &amp; Inferences Jeopardy: Nonfiction</title>
 <meta name="theme-color" content="#07194d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Main Idea Jeopardy">
+<meta name="apple-mobile-web-app-title" content="Who What Inferences">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
@@ -108,17 +108,17 @@
 
   <section id="startScreen" class="start">
     <div class="card">
-      <img class="cover" src="icon.png" alt="Main Idea Jeopardy Nonfiction cover art">
-      <h1>Main Idea Jeopardy</h1>
+      <img class="cover" src="icon.png" alt="Who What and Inferences Jeopardy Nonfiction cover art">
+      <h1>Who, What &amp; Inferences Jeopardy</h1>
       <div class="sub">Nonfiction</div>
-      <p class="how">Pick a square. Read the true facts. Say the main idea out loud, tap <strong>“I said it!”</strong>, then pick the best main idea. Earn up to $7,500!</p>
+      <p class="how">Pick a square. Read the true facts. $100 is a WHO question, $200 is a WHAT question, and $300–$500 are INFERENCE questions. Say your answer out loud, tap <strong>“I said it!”</strong>, then pick the best answer. Earn up to $7,500!</p>
       <button class="big-btn" id="playBtn" type="button">▶ Play</button>
     </div>
   </section>
 
   <section id="boardScreen" hidden>
     <div class="topbar">
-      <div class="title">Main Idea Jeopardy</div>
+      <div class="title">Who, What &amp; Inferences</div>
       <div class="pill">Score: $<span id="score">0</span></div>
       <div class="pill"><span id="doneCount">0</span> / 25</div>
     </div>
@@ -129,8 +129,8 @@
     <div class="card clue-card">
       <div class="clue-head" id="clueHead"></div>
       <div class="passage" id="passage"></div>
-      <div class="question">What is the main idea?</div>
-      <p class="say" id="sayPrompt">🗣️ Say the main idea out loud first!</p>
+      <div class="question" id="question"></div>
+      <p class="say" id="sayPrompt">🗣️ Say your answer out loud first!</p>
       <div class="center"><button class="big-btn" id="saidBtn" type="button">I said it! ✓</button></div>
       <div class="choices" id="choices"></div>
       <div class="feedback" id="feedback"></div>
@@ -140,7 +140,7 @@
 
   <section id="finalScreen" class="start" hidden>
     <div class="card">
-      <img class="cover" src="icon.png" alt="Main Idea Jeopardy Nonfiction cover art">
+      <img class="cover" src="icon.png" alt="Who What and Inferences Jeopardy Nonfiction cover art">
       <h1>Great Game!</h1>
       <div class="final-score" id="finalScore"></div>
       <p class="final-line" id="finalLine"></p>
@@ -153,114 +153,114 @@
 "use strict";
 const CATEGORIES = [
   { name: "Bees & Bugs", clues: [
-    { value: 100,
+    { value: 100, type: "WHO",
       passage: "Honeybees fly from flower to flower to drink sweet nectar. As they fly, pollen sticks to their fuzzy bodies. When they visit the next flower, some pollen rubs off. This helps flowers make seeds and fruit.",
-      choices: ["Pollen sticks to a bee's fuzzy body.", "Honeybees help flowers by carrying pollen from flower to flower.", "Bees like to drink sweet juice at breakfast."],
-      answer: 1 },
-    { value: 200,
+      question: "Who carries pollen from flower to flower?",
+      choices: ["Honeybees", "Spiders", "Gardeners"], answer: 0 },
+    { value: 200, type: "WHAT",
       passage: "A honeybee hive is a busy home. One queen bee lays eggs. Thousands of worker bees collect food, build honeycomb, and guard the hive. Every bee has a job that helps the hive live.",
-      choices: ["Bees in a hive each have jobs that help the whole hive.", "A queen bee is the biggest bee in the hive.", "Spiders build webs to catch flies."],
-      answer: 0 },
-    { value: 300,
-      passage: "Ants are strong for their size. One ant can lift food that is much heavier than its own body. Ants work together to carry big pieces back to their nest. Teamwork helps ants bring home lots of food.",
-      choices: ["Ants live in nests under the ground.", "Butterflies start out as caterpillars.", "Ants use their strength and teamwork to carry food home."],
-      answer: 2 },
-    { value: 400,
-      passage: "Fireflies make their own light in their bodies. They flash their lights at night to talk to other fireflies. Each kind of firefly has its own flashing pattern. The flashes help fireflies find each other in the dark.",
-      choices: ["Fireflies flash lights to find and talk to each other.", "Fireflies only come out on warm summer nights.", "Flashlights help people see in the dark."],
-      answer: 0 },
-    { value: 500,
-      passage: "Some bugs help gardens, and some bugs hurt them. Ladybugs eat tiny bugs that chew on plants. Bees carry pollen so plants can grow fruit. Gardeners are glad to see helpful bugs because they protect plants and help them grow.",
-      choices: ["Ladybugs are red with black spots.", "Helpful bugs protect garden plants and help them grow.", "All bugs should be kept out of gardens."],
-      answer: 1 }
+      question: "What does the queen bee do?",
+      choices: ["She guards the hive.", "She lays eggs.", "She collects nectar from flowers."], answer: 1 },
+    { value: 300, type: "INFERENCE",
+      passage: "Ants are strong for their size. One ant can lift food that is much heavier than its own body. Ants work together to carry big pieces back to their nest.",
+      question: "What can you infer about ants working together?",
+      choices: ["They can bring home food that is too big for one ant alone.", "They do not like working with other ants.", "They only carry food at night."], answer: 0 },
+    { value: 400, type: "INFERENCE",
+      passage: "Fireflies make their own light in their bodies. They flash their lights at night to talk to other fireflies. Each kind of firefly has its own flashing pattern.",
+      question: "Why would different flashing patterns be helpful?",
+      choices: ["They make the night sky brighter.", "They help fireflies find the right kind of firefly.", "They scare away the Moon."], answer: 1 },
+    { value: 500, type: "INFERENCE",
+      passage: "Some bugs help gardens, and some bugs hurt them. Ladybugs eat tiny bugs that chew on plants. Bees carry pollen so plants can grow fruit.",
+      question: "What would a gardener probably think about ladybugs and bees?",
+      choices: ["They should be chased out of the garden.", "They are welcome because they help the plants.", "They only come to gardens to sleep."], answer: 1 }
   ]},
   { name: "Technology", clues: [
-    { value: 100,
+    { value: 100, type: "WHO",
       passage: "A computer follows steps called a program. The program tells the computer what to do. Games, videos, and drawing apps all run on programs. Without a program, a computer would not know what to do.",
-      choices: ["Computers need programs to tell them what to do.", "Some computer games are very fun to play.", "A keyboard has many letter keys."],
-      answer: 0 },
-    { value: 200,
-      passage: "The internet connects computers all over the world. People use it to send messages, watch videos, and learn new things. A message can travel across the world in seconds. The internet helps people share and learn fast.",
-      choices: ["Videos can be funny or serious.", "Trains carry people from city to city.", "The internet connects people so they can share and learn quickly."],
-      answer: 2 },
-    { value: 300,
-      passage: "Robots can do jobs that are hard or dangerous for people. Some robots build cars in factories. Others explore deep oceans or faraway planets. Robots help people do work in places people cannot easily go.",
-      choices: ["Robots help people with hard, dangerous, or faraway jobs.", "Factory robots are often painted bright colors.", "Cars have four wheels and a steering wheel."],
-      answer: 0 },
-    { value: 400,
+      question: "What tells a computer what to do?",
+      choices: ["A program", "A keyboard", "A chair"], answer: 0 },
+    { value: 200, type: "WHAT",
+      passage: "The internet connects computers all over the world. People use it to send messages, watch videos, and learn new things. A message can travel across the world in seconds.",
+      question: "What can the internet do very fast?",
+      choices: ["Grow plants in a garden", "Send a message across the world", "Build a house"], answer: 1 },
+    { value: 300, type: "INFERENCE",
+      passage: "Robots can do jobs that are hard or dangerous for people. Some robots build cars in factories. Others explore deep oceans or faraway planets.",
+      question: "Why is it helpful to send a robot to a dangerous place?",
+      choices: ["Robots like danger.", "People can stay safer while the job still gets done.", "Dangerous places are always fun."], answer: 1 },
+    { value: 400, type: "INFERENCE",
       passage: "Tablets and phones have touch screens. When you tap or swipe, the screen feels where your finger touched. It sends a signal to the computer inside. Then the app does what you asked, like opening a game or turning a page.",
-      choices: ["Phones should be charged every night.", "Touch screens sense your finger so apps know what to do.", "Swiping is faster than tapping."],
-      answer: 1 },
-    { value: 500,
-      passage: "Engineers test new technology many times before people use it. They look for problems and fix them. They also check that it is safe. Testing helps make sure new tools work well and do not hurt anyone.",
-      choices: ["Engineers wear hard hats on building sites.", "New phones come out every year.", "Engineers test new technology to make it work well and stay safe."],
-      answer: 2 }
+      question: "What happens right after you tap a touch screen?",
+      choices: ["The screen sends a signal to the computer inside.", "The phone turns into a tablet.", "The app closes right away."], answer: 0 },
+    { value: 500, type: "INFERENCE",
+      passage: "Engineers test new technology many times before people use it. They look for problems and fix them. They also check that it is safe.",
+      question: "What can you infer about technology that has been tested a lot?",
+      choices: ["It will probably have fewer problems when people use it.", "It never needs to be fixed.", "It is always the most expensive kind."], answer: 0 }
   ]},
   { name: "Ocean Animals", clues: [
-    { value: 100,
+    { value: 100, type: "WHO",
       passage: "Dolphins are smart ocean animals. They talk to each other with clicks and whistles. They swim and hunt in groups called pods. Working together helps dolphins find food and stay safe.",
-      choices: ["Dolphins can jump high out of the water.", "Dolphins live and work together in groups.", "Whales are the biggest animals in the ocean."],
-      answer: 1 },
-    { value: 200,
-      passage: "Sea turtles lay their eggs on sandy beaches. The mother digs a hole, lays her eggs, and covers them with sand. Weeks later, baby turtles hatch and crawl to the sea. The sand keeps the eggs safe and warm until they hatch.",
-      choices: ["Sea turtles bury their eggs in sand to keep them safe until they hatch.", "Baby turtles are very small when they hatch.", "Crabs walk sideways on the beach."],
-      answer: 0 },
-    { value: 300,
-      passage: "An octopus has eight arms covered with suckers. It can squeeze through tiny spaces because it has no bones. It can also change color to hide. These tricks help the octopus escape from hungry animals.",
-      choices: ["Octopuses have three hearts.", "Sharks have very sharp teeth.", "An octopus uses its body tricks to hide and escape."],
-      answer: 2 },
-    { value: 400,
-      passage: "Coral reefs are underwater homes made by tiny animals. Fish, crabs, and sea stars live in and around the coral. The reef gives them food and places to hide. Many ocean animals need coral reefs to live.",
-      choices: ["Coral can be pink, orange, or purple.", "Coral reefs give many ocean animals food and shelter.", "Sea stars can grow back a lost arm."],
-      answer: 1 },
-    { value: 500,
-      passage: "Sharks have been swimming in the oceans for a very long time, even before dinosaurs. Most sharks do not bother people. They hunt fish and other sea animals. Sharks help keep the ocean in balance by eating weak and sick animals.",
-      choices: ["Sharks help keep the ocean healthy and in balance.", "Some sharks can smell a drop of blood far away.", "Dinosaurs lived on land long ago."],
-      answer: 0 }
+      question: "Who swims and hunts in groups called pods?",
+      choices: ["Sea turtles", "Dolphins", "Crabs"], answer: 1 },
+    { value: 200, type: "WHAT",
+      passage: "Sea turtles lay their eggs on sandy beaches. The mother digs a hole, lays her eggs, and covers them with sand. Weeks later, baby turtles hatch and crawl to the sea.",
+      question: "What does the mother sea turtle do with her eggs?",
+      choices: ["She buries them in the sand.", "She carries them on her back.", "She puts them in the water."], answer: 0 },
+    { value: 300, type: "INFERENCE",
+      passage: "An octopus has eight arms covered with suckers. It can squeeze through tiny spaces because it has no bones. It can also change color to hide.",
+      question: "Why would it be hard for a hungry animal to catch an octopus?",
+      choices: ["Octopuses are too loud.", "Octopuses can hide and slip away through tiny spaces.", "Octopuses sleep all day."], answer: 1 },
+    { value: 400, type: "INFERENCE",
+      passage: "Coral reefs are underwater homes made by tiny animals. Fish, crabs, and sea stars live in and around the coral. The reef gives them food and places to hide.",
+      question: "What would happen to many reef animals if the coral disappeared?",
+      choices: ["They would lose food and hiding places.", "They would grow bigger right away.", "They would move to the beach."], answer: 0 },
+    { value: 500, type: "INFERENCE",
+      passage: "Most sharks do not bother people. They hunt fish and other sea animals. Sharks help keep the ocean in balance by eating weak and sick animals.",
+      question: "What can you infer about sharks in the ocean?",
+      choices: ["They only eat people.", "They help other ocean animals stay healthier.", "They do not need food."], answer: 1 }
   ]},
   { name: "Space", clues: [
-    { value: 100,
-      passage: "The Moon goes around Earth about once every month. Sunlight shines on the Moon, so it looks bright at night. As the Moon moves, the bright part we see changes shape. That is why the Moon looks different on different nights.",
-      choices: ["The Moon is made of gray rock and dust.", "The Moon looks different each night because we see different parts of its lit side.", "Stars twinkle in the night sky."],
-      answer: 1 },
-    { value: 200,
-      passage: "The Sun is a star that gives Earth light and heat. Plants use sunlight to grow. Sunlight also helps keep Earth warm enough for people and animals. Without the Sun, Earth would be dark and frozen.",
-      choices: ["The Sun looks yellow in the sky.", "Sunglasses protect your eyes on bright days.", "The Sun gives Earth the light and heat that living things need."],
-      answer: 2 },
-    { value: 300,
-      passage: "Astronauts on the space station float because they are falling around Earth. They exercise every day to keep their muscles and bones strong. They eat food from pouches and sleep in sleeping bags tied to the wall. Life in space is very different from life on Earth.",
-      choices: ["Astronauts eat food from pouches.", "Astronauts live and work in space in special ways because they float.", "Rockets are tall and pointy."],
-      answer: 1 },
-    { value: 400,
-      passage: "Mars is a cold, rocky planet covered in red dust. Robot rovers drive on Mars and take pictures. They test the rocks and soil to learn about the planet. Scientists hope the rovers will show if Mars ever had water and tiny living things.",
-      choices: ["Rovers explore Mars to learn about its rocks, soil, and past water.", "Mars dust makes the planet look red.", "Earth has one moon."],
-      answer: 0 },
-    { value: 500,
+    { value: 100, type: "WHO",
+      passage: "The Moon goes around Earth about once every month. Sunlight shines on the Moon, so it looks bright at night. As the Moon moves, the bright part we see changes shape.",
+      question: "What goes around Earth about once every month?",
+      choices: ["The Sun", "The Moon", "A rocket"], answer: 1 },
+    { value: 200, type: "WHAT",
+      passage: "The Sun is a star that gives Earth light and heat. Plants use sunlight to grow. Sunlight also helps keep Earth warm enough for people and animals.",
+      question: "What does the Sun give Earth?",
+      choices: ["Light and heat", "Rain and snow", "Sand and rocks"], answer: 0 },
+    { value: 300, type: "INFERENCE",
+      passage: "Astronauts on the space station float because they are falling around Earth. They exercise every day to keep their muscles and bones strong. They eat food from pouches and sleep in sleeping bags tied to the wall.",
+      question: "Why do astronauts need to exercise every day in space?",
+      choices: ["Floating can make their muscles and bones weaker.", "Exercise makes the space station move faster.", "They have nothing else to do."], answer: 0 },
+    { value: 400, type: "INFERENCE",
+      passage: "Mars is a cold, rocky planet covered in red dust. Robot rovers drive on Mars and take pictures. They test the rocks and soil to learn about the planet.",
+      question: "How do rovers help scientists learn about Mars?",
+      choices: ["Scientists can study Mars without traveling there.", "Rovers bring Mars back to Earth.", "Rovers make Mars warmer."], answer: 0 },
+    { value: 500, type: "INFERENCE",
       passage: "Telescopes help scientists see far into space. Some telescopes sit on mountains where the air is clear. Others float in space above Earth's air. They take pictures of stars and planets that are too far away for our eyes to see.",
-      choices: ["Mountains are tall and rocky.", "Cameras take pictures of birthdays.", "Telescopes let scientists see and study faraway stars and planets."],
-      answer: 2 }
+      question: "Why might a telescope in space see better than one on the ground?",
+      choices: ["It is closer to the stars.", "Earth's air is not in its way.", "It never needs pictures."], answer: 1 }
   ]},
   { name: "Human Body", clues: [
-    { value: 100,
-      passage: "Your heart is a muscle that pumps blood all day and night. The blood carries oxygen to every part of your body. When you run, your heart beats faster to send more oxygen. Your heart keeps your whole body working.",
-      choices: ["Your heart pumps blood and oxygen to your whole body.", "You can feel your heartbeat in your chest.", "Running makes you breathe hard."],
-      answer: 0 },
-    { value: 200,
+    { value: 100, type: "WHO",
+      passage: "Your heart is a muscle that pumps blood all day and night. The blood carries oxygen to every part of your body. When you run, your heart beats faster to send more oxygen.",
+      question: "What pumps blood through your body?",
+      choices: ["Your heart", "Your stomach", "Your elbow"], answer: 0 },
+    { value: 200, type: "WHAT",
       passage: "Bones hold your body up and protect soft parts inside. Your skull protects your brain. Your ribs protect your heart and lungs. Without bones, your body would be floppy like jelly.",
-      choices: ["Babies have more bones than grown-ups.", "Bones support your body and protect the parts inside.", "Jelly is a wiggly dessert."],
-      answer: 1 },
-    { value: 300,
-      passage: "Sleep helps your body and brain recharge. While you sleep, your body grows and fixes itself. Your brain sorts out what you learned during the day. Kids who sleep well can think, learn, and play better.",
-      choices: ["Dreams happen while you sleep.", "Pajamas keep you cozy at night.", "Sleep helps your body grow and your brain learn."],
-      answer: 2 },
-    { value: 400,
-      passage: "Your brain sends messages to your whole body. It tells your legs to run and your hands to catch. It also helps you think, remember, and feel. The brain is like the control center of the body.",
-      choices: ["Your brain controls your body, thoughts, and feelings.", "Memories can be happy or sad.", "Catching a ball takes practice."],
-      answer: 0 },
-    { value: 500,
-      passage: "Washing your hands with soap kills germs you cannot see. Germs can make you sick if they get into your mouth or nose. Scrubbing for about twenty seconds cleans your hands well. Clean hands help keep you and your friends healthy.",
-      choices: ["Soap comes in many colors and smells.", "Washing your hands well kills germs and helps keep everyone healthy.", "Twenty seconds is not very long."],
-      answer: 1 }
+      question: "What does your skull do?",
+      choices: ["It helps you taste food.", "It protects your brain.", "It pumps your blood."], answer: 1 },
+    { value: 300, type: "INFERENCE",
+      passage: "Sleep helps your body and brain recharge. While you sleep, your body grows and fixes itself. Your brain sorts out what you learned during the day.",
+      question: "Why might you remember a lesson better after a good night's sleep?",
+      choices: ["Your brain sorted out what you learned while you slept.", "Sleep makes lessons disappear.", "Your pillow teaches you at night."], answer: 0 },
+    { value: 400, type: "INFERENCE",
+      passage: "Your brain sends messages to your whole body. It tells your legs to run and your hands to catch. It also helps you think, remember, and feel.",
+      question: "What can you infer about your brain and your body?",
+      choices: ["Your brain helps all the parts of your body work together.", "Your legs decide what to do by themselves.", "Your brain only works when you are running."], answer: 0 },
+    { value: 500, type: "INFERENCE",
+      passage: "Washing your hands with soap kills germs you cannot see. Germs can make you sick if they get into your mouth or nose. Scrubbing for about twenty seconds cleans your hands well.",
+      question: "Why does washing your hands also help your friends?",
+      choices: ["Soap makes hands smell nice.", "Fewer germs on your hands means fewer germs spread to others.", "Friends like clean towels."], answer: 1 }
   ]}
 ];
 
@@ -313,7 +313,8 @@ function openClue(ci, row, tile, key) {
   const cat = CATEGORIES[ci];
   const clue = cat.clues[row];
   current = { cat, clue, tile, key, answered: false };
-  $("clueHead").textContent = cat.name + " — $" + clue.value;
+  $("clueHead").textContent = cat.name + " — $" + clue.value + " • " + clue.type;
+  $("question").textContent = clue.question;
   $("passage").textContent = clue.passage;
   $("feedback").textContent = "";
   $("feedback").className = "feedback";
@@ -342,7 +343,7 @@ function openClue(ci, row, tile, key) {
 
 $("saidBtn").addEventListener("click", () => {
   $("saidBtn").hidden = true;
-  $("sayPrompt").textContent = "Now pick the best main idea! 👇";
+  $("sayPrompt").textContent = "Now pick the best answer! 👇";
   document.querySelectorAll(".choice").forEach(b => { b.disabled = false; });
 });
 
@@ -371,7 +372,7 @@ function pick(btn, choice) {
     document.querySelectorAll(".choice").forEach(b => {
       if (b.textContent.slice(2).trim() === correctText) b.classList.add("right");
     });
-    fb.textContent = "Good try! The main idea is: " + correctText;
+    fb.textContent = "Good try! The answer is: " + correctText;
     fb.className = "feedback bad";
   }
   $("score").textContent = score.toLocaleString();
@@ -384,8 +385,8 @@ $("backBtn").addEventListener("click", () => {
   if (done >= 25) {
     const pct = Math.round(correctCount / 25 * 100);
     $("finalScore").textContent = "$" + score.toLocaleString();
-    $("finalLine").textContent = "You got " + correctCount + " out of 25 main ideas right — that's " + pct + "%! " +
-      (pct >= 90 ? "Main idea superstar! 🌟" : pct >= 70 ? "Great reading! 🎉" : "Good job — play again to beat your score! 💪");
+    $("finalLine").textContent = "You got " + correctCount + " out of 25 questions right — that's " + pct + "%! " +
+      (pct >= 90 ? "Superstar! 🌟" : pct >= 70 ? "Great reading! 🎉" : "Good job — play again to beat your score! 💪");
     show("finalScreen");
   } else {
     show("boardScreen");
