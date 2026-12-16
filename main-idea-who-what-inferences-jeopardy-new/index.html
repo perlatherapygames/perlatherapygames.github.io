@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Main Idea Jeopardy</title><meta name="theme-color" content="#07194d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Main Idea Jeopardy">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#fff;background:radial-gradient(circle at 15% 10%,rgba(255,209,102,.3),transparent 28rem),linear-gradient(145deg,#04113d,#0a2a7a 55%,#123f9e);min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:16px}h1{text-align:center;color:#ffd166;font-size:clamp(34px,7vw,64px);margin:10px 0;text-transform:uppercase;text-shadow:0 4px 0 #8a5a00}
+.sub{text-align:center;font-size:clamp(16px,3vw,22px);margin-bottom:14px}.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.pill{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 18px;font-weight:bold;font-size:18px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cat{background:#ffd166;color:#07194d;font-weight:900;text-align:center;padding:16px 6px;border-radius:14px;font-size:clamp(15px,3vw,26px);text-transform:uppercase}
+.tile{background:#123f9e;border:3px solid #6fb1ff;color:#ffd166;font-size:clamp(24px,5vw,44px);font-weight:900;padding:clamp(18px,4vw,34px) 4px;border-radius:14px;cursor:pointer}
+.tile:active{transform:scale(.97)}.tile.done{background:#334155;color:#94a3b8;border-color:#475569;cursor:default}
+.card{background:#fff;color:#14213d;border-radius:24px;padding:clamp(18px,4vw,36px);max-width:860px;margin:20px auto;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.tag{color:#b45309;font-weight:900;text-transform:uppercase;letter-spacing:.05em}.passage{font-size:clamp(20px,3.5vw,28px);line-height:1.45;background:#fef3c7;border-radius:16px;padding:18px}
+.q{font-size:clamp(21px,3.5vw,30px);font-weight:bold}.choice{display:block;width:100%;text-align:left;font-size:clamp(18px,3vw,24px);padding:16px;margin:10px 0;border-radius:14px;border:3px solid #93c5fd;background:#eff6ff;cursor:pointer}
+.choice.right{background:#bbf7d0;border-color:#16a34a}.choice.wrong{background:#fecaca;border-color:#dc2626}.choice:disabled{opacity:.85}
+.btn{background:#ffd166;color:#07194d;border:0;border-radius:999px;padding:15px 30px;font-size:20px;font-weight:900;cursor:pointer}.feedback{font-size:22px;font-weight:bold;min-height:30px}
+.center{text-align:center}.say{font-style:italic;color:#475569}
+</style></head><body><div class="wrap">
+<h1>⭐ Main Idea Jeopardy ⭐</h1><div class="sub">Read the passage. Pick a tile. Say your answer out loud!</div>
+<div class="bar"><span class="pill">Score: <span id="score">0</span></span><span class="pill">Correct: <span id="correct">0</span> / <span id="answered">0</span></span><span class="pill"><span id="pct">0</span>%</span><button class="btn" onclick="resetGame()">↻ New Game</button></div>
+<div id="board" class="board"></div><div id="play"></div>
+</div>
+<script>
+const DATA={
+"Main Idea":[
+[100,"Mia planted tomato seeds. She watered them every day. Soon green sprouts popped up, and by summer she picked red tomatoes.","What is the main idea?",["Mia grew tomatoes from seeds.","Tomatoes are always red.","Mia likes summer best."],0],
+[200,"Bees fly from flower to flower collecting nectar. As they move, pollen sticks to their bodies and helps new plants grow.","What is the main idea?",["Bees are afraid of flowers.","Bees help plants grow by carrying pollen.","Nectar tastes sweet."],1],
+[300,"The library added beanbags, a reading corner, and Saturday story time. Now more kids visit every week to read and listen to stories.","What is the main idea?",["Beanbags are soft.","Saturday is the best day.","New reading spaces brought more kids to the library."],2],
+[400,"Leo practiced piano ten minutes every morning. At first the song was slow and bumpy. After a month, he played it smoothly at the recital.","What is the main idea?",["Practice helped Leo play the song well.","Pianos have many keys.","Recitals are in the morning."],0],
+[500,"Rivers carry rainwater to the sea. Along the way, the water picks up soil and drops it on the banks, slowly changing the shape of the land.","What is the main idea?",["The sea is salty.","Rivers move water and soil, changing the land.","Rain only falls on rivers."],1]],
+"Who":[
+[100,"Nurse Rosa checked Sam's temperature. Then she gave him a sticker for being brave.","Who checked Sam's temperature?",["Sam","A sticker","Nurse Rosa"],2],
+[200,"Coach Ben blew the whistle. The team ran to the bench for water.","Who blew the whistle?",["Coach Ben","The team","The bench"],0],
+[300,"Grandma June taught Ava to knead dough. Ava rolled it flat while Grandma heated the pan.","Who taught Ava to knead dough?",["Ava","Grandma June","The pan"],1],
+[400,"Firefighter Lee climbed the ladder. Captain Park held it steady while Lee rescued the cat.","Who held the ladder steady?",["Firefighter Lee","The cat","Captain Park"],2],
+[500,"Dr. Patel listened to Noah's lungs. Then the nurse, Mr. Ortiz, measured Noah's height.","Who measured Noah's height?",["Mr. Ortiz","Dr. Patel","Noah"],0]],
+"What":[
+[100,"Ella put on her rain boots and grabbed an umbrella before walking to school.","What did Ella grab?",["A snow shovel","An umbrella","A beach towel"],1],
+[200,"The baker mixed flour, eggs, and sugar, then poured the batter into a pan.","What did the baker pour into the pan?",["Soup","Sand","Batter"],2],
+[300,"Jayden packed his backpack with a notebook, pencils, and his lunchbox.","What did Jayden pack his things in?",["His backpack","A suitcase","A shopping cart"],0],
+[400,"The zookeeper filled the trough with hay and fresh water for the goats.","What did the zookeeper give the goats?",["Pizza and soda","Hay and fresh water","Seeds and nuts"],1],
+[500,"After the storm, workers cleared fallen branches and fixed the broken fence at the park.","What did the workers fix?",["The swimming pool","A broken window","The broken fence"],2]],
+"Inferences":[
+[100,"Tom wore a coat, hat, and gloves. His breath made little clouds in the air.","How is the weather?",["Very cold","Very hot","Rainy and warm"],0],
+[200,"Sara's stomach growled. She looked at the clock and hurried to the cafeteria.","Why did Sara hurry to the cafeteria?",["She was late for art.","She was hungry.","She lost her book."],1],
+[300,"The puppy hid under the bed when thunder boomed. It shook and whined.","How does the puppy feel?",["Sleepy and calm","Proud","Scared of the thunder"],2],
+[400,"Ben studied his spelling words every night. On Friday, he smiled when the teacher handed back his test.","What probably happened?",["Ben did well on the test.","Ben forgot his pencil.","The test was cancelled."],0],
+[500,"Maya packed a swimsuit, sunscreen, and a towel. She put on sunglasses and ran toward the sand.","Where is Maya going?",["To the mountains","To the beach","To school"],1]]};
+let score=0,correct=0,answered=0,done=new Set();
+function render(){const b=document.getElementById('board');b.innerHTML='';
+Object.keys(DATA).forEach(c=>{let d=document.createElement('div');d.className='cat';d.textContent=c;b.appendChild(d)});
+for(let r=0;r<5;r++)Object.keys(DATA).forEach(c=>{let v=DATA[c][r][0],k=c+v,btn=document.createElement('button');btn.className='tile'+(done.has(k)?' done':'');btn.textContent=done.has(k)?'✓':'$'+v;btn.disabled=done.has(k);btn.onclick=()=>play(c,r);b.appendChild(btn)});
+document.getElementById('score').textContent=score;document.getElementById('correct').textContent=correct;document.getElementById('answered').textContent=answered;
+document.getElementById('pct').textContent=answered?Math.round(correct/answered*100):0;
+if(answered===20)document.getElementById('play').innerHTML=`<div class="card center"><h2>🎉 Game Over!</h2><p class="q">Score: ${score} &nbsp;•&nbsp; ${correct}/20 correct (${Math.round(correct/20*100)}%)</p><button class="btn" onclick="resetGame()">Play Again</button></div>`;}
+function play(c,r){let[v,p,q,ch,a]=DATA[c][r];window.scrollTo({top:0,behavior:'smooth'});
+document.getElementById('play').innerHTML=`<div class="card"><div class="tag">${c} • $${v}</div><p class="passage">${p}</p><p class="q">${q}</p><p class="say">Say your answer out loud, then tap it!</p>
+${ch.map((x,i)=>`<button class="choice" onclick="pick(this,'${c}',${r},${i})">${'ABC'[i]}. ${x}</button>`).join('')}<p class="feedback" id="fb"></p></div>`;}
+function pick(el,c,r,i){let[v,p,q,ch,a]=DATA[c][r];document.querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;if(j===a)b.classList.add('right')});
+answered++;done.add(c+v);if(i===a){correct++;score+=v;document.getElementById('fb').textContent='✅ Correct! +$'+v}else{el.classList.add('wrong');document.getElementById('fb').textContent='❌ Good try! The answer is '+'ABC'[a]+'.'}
+document.getElementById('fb').innerHTML+=`<br><br><button class="btn" onclick="document.getElementById('play').innerHTML='';render()">Back to Board</button>`;renderKeep();}
+function renderKeep(){let html=document.getElementById('play').innerHTML;render();if(answered<20)document.getElementById('play').innerHTML=html;}
+function resetGame(){score=0;correct=0;answered=0;done.clear();document.getElementById('play').innerHTML='';render();}
+render();
+</script></body></html>
